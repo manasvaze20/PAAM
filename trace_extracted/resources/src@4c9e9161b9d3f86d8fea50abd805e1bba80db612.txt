@@ -1,0 +1,345 @@
+const { test, expect } = require("@playwright/test");
+const PANApplicationForm = require("../pages/PANApplicationForm");
+const ExcelTestDataManager = require("../pages/ExcelTestDataManager");
+
+// ==================== CONFIGURATION ====================
+const INPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
+const OUTPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP_Results.xlsx';
+
+// Initialize Excel data manager
+const dataManager = new ExcelTestDataManager(INPUT_EXCEL_FILE, OUTPUT_EXCEL_FILE);
+let testData = [];
+
+// ==================== LOAD TEST DATA (synchronous) ====================
+try {
+  testData = dataManager.loadTestData();
+  // If FILTER_FIELDS env var is set, only keep rows where the 'Field' column matches
+  const filter = process.env.FILTER_FIELDS;
+  if (filter && typeof filter === 'string' && filter.trim()) {
+    const wanted = filter.split(',').map(s => s.trim());
+    const originalCount = testData.length;
+    testData = testData.filter(r => wanted.includes((r['Field'] || '').toString().trim()));
+    console.log(`🔎 FILTER: keeping ${testData.length} of ${originalCount} rows for fields: ${wanted.join(', ')}`);
+  }
+  console.log(`\n📊 TEST SUITE INITIALIZED`);
+  console.log(`📋 Total test cases: ${testData.length}`);
+} catch (error) {
+  console.error(`❌ Failed to load test data: ${error.message}`);
+  throw error;
+}
+
+// ==================== MAIN TEST SUITE ====================
+test.describe('NSDL PAN Application - Non-Individual (AOP) Form Automation', () => {
+  
+  // Test all cases
+  testData.forEach((row, index) => {
+    test(`TC${index + 1} - ${row['Test_case_no'] || 'Test Case'} - ${row['PanType'] || 'Unknown'}`, async ({ page }) => {
+      let testResult = {
+        status: 'FAIL',
+        errorMessage: ''
+      };
+
+      try {
+        // Initialize Page Object Model
+        const form = new PANApplicationForm(page);
+
+        // Build structured test data
+        const testDataObject = dataManager.buildTestDataObject(row);
+
+        // GLOBAL DIALOG HANDLER - captures all dialog messages as they appear and takes screenshots
+        let lastDialogMessage = null;
+        page.on('dialog', async dialog => {
+          try {
+            lastDialogMessage = dialog.message();
+            console.log(`🎯 Dialog captured: "${lastDialogMessage}"`);
+            
+            // Take screenshot of the error dialog
+            await form.takeScreenshot(`TC${index + 1}-error-dialog`);
+            
+            await dialog.accept();
+          } catch (dErr) {
+            console.log('⚠️ Error handling dialog:', dErr.message);
+          }
+        });
+
+        console.log(`\n🔄 Executing TC${index + 1}: ${testDataObject.testCaseNo}`);
+
+        // ==================== STEP 1: NAVIGATE & PERMISSION ====================
+        await form.navigateToForm();
+        const pageTitle = await form.getPageTitle();
+        console.log(`✅ Page Loaded: ${pageTitle}`);
+
+        await form.handlePermissionDialog();
+        console.log(`✅ Permission dialog handled`);
+
+        // ==================== STEP 2: BASIC APPLICANT DETAILS ====================
+        console.log(`📝 Filling basic applicant details...`);
+        
+        await form.selectPANType(testDataObject.panType);
+        console.log(`  ✓ PAN Type: ${testDataObject.panType}`);
+
+        await form.selectCategory(testDataObject.category);
+        console.log(`  ✓ Category: ${testDataObject.category}`);
+
+        await form.fillLastName(testDataObject.lastName);
+        console.log(`  ✓ Last Name: ${testDataObject.lastName}`);
+
+        await form.fillDateOfBirth(testDataObject.dob);
+        console.log(`  ✓ DOB: ${testDataObject.dob}`);
+
+        // Wait and check if dialog error appears after DOB Tab (from global handler)
+        await page.waitForTimeout(500);
+        if (lastDialogMessage) {
+          const msg = `Dialog: ${lastDialogMessage}`;
+          console.log(`❌ TC${index + 1} FAILED on DOB tab - ${msg}`);
+          await form.captureScreenshot(testDataObject.testCaseNo, 'dialog-dob-tab');
+          testResult.status = 'FAIL';
+          testResult.errorMessage = msg;
+          dataManager.updateTestResult(index, testResult);
+          expect(msg).toBeNull();
+          return;
+        }
+
+        // If no dialog, check for inline errors that may appear on Tab after DOB
+        const inlineErrAfterDOB = await form.captureInlineErrors(500);
+        if (inlineErrAfterDOB) {
+          const msg = `Inline: ${inlineErrAfterDOB}`;
+          console.log(`❌ TC${index + 1} FAILED on DOB tab - ${msg}`);
+          await form.captureScreenshot(testDataObject.testCaseNo, 'inline-dob-tab');
+          testResult.status = 'FAIL';
+          testResult.errorMessage = msg;
+          dataManager.updateTestResult(index, testResult);
+          expect(msg).toBeNull();
+          return;
+        }
+
+        await form.fillEmail(testDataObject.email);
+        console.log(`  ✓ Email: ${testDataObject.email}`);
+
+        await form.fillMobileNumber(testDataObject.mobileNumber);
+        console.log(`  ✓ Mobile: ${testDataObject.mobileNumber}`);
+
+        if (testDataObject.consent) {
+          await form.checkConsent();
+          console.log(`  ✓ Consent checked`);
+        } else {
+          console.log(`  - Consent not required for this row`);
+        }
+
+        // ==================== STEP 3: CAPTURE ERRORS & SUBMIT ====================
+        console.log(`📤 Submitting basic form...`);
+        
+        // Clear any previous dialog message and submit form
+        lastDialogMessage = null;
+        await form.submitForm();
+        // Wait longer to allow dialog handler to capture any dialog that appears
+        await page.waitForTimeout(1500);
+
+        let capturedError = lastDialogMessage ? `Dialog: ${lastDialogMessage}` : null;
+
+        // If no dialog, check inline errors shown in the page (e.g., validation messages)
+        if (!capturedError) {
+          const inlineAfterSubmit = await form.captureInlineErrors(500);
+          if (inlineAfterSubmit) capturedError = `Inline: ${inlineAfterSubmit}`;
+        }
+
+        if (capturedError) {
+          console.log(`❌ TC${index + 1} FAILED - Error: ${capturedError}`);
+          await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-basic-submit');
+          testResult.status = 'FAIL';
+          testResult.errorMessage = capturedError;
+
+          // Update Excel with failed result
+          dataManager.updateTestResult(index, testResult);
+          expect(capturedError).toBeDefined(); // Document the error
+        } else {
+          console.log(`✅ TC${index + 1} Basic form submitted successfully`);
+
+          // ==================== STEP 4: TOKEN SELECTION ====================
+          console.log(`🔐 Handling token selection...`);
+          
+          try {
+            // Try existing token option
+            await form.selectTokenOption('existing');
+            console.log(`  ✓ Token option selected`);
+
+            await form.submitTokenForm('#submitForm11');
+            console.log(`  ✓ Token form submitted`);
+
+            await form.waitForPageLoad();
+
+            // ==================== STEP 5: APPLICANT DETAILS ====================
+            console.log(`📋 Filling applicant details...`);
+            
+            await form.fillApplicantDetails({
+              eVerification: true,
+              epan: true,
+              regNumber: testDataObject.regNumber
+            });
+            console.log(`  ✓ Applicant details filled`);
+
+            // ==================== STEP 6: CONTACT & OTHER DETAILS ====================
+            console.log(`📞 Filling contact and other details...`);
+            
+            await form.fillContactAndOtherDetails({
+              incomeCheckbox: testDataObject.incomeCheckbox,
+              addCommCheckbox: testDataObject.addComm
+            });
+            console.log(`  ✓ Contact details filled`);
+
+            // ==================== STEP 7: REGISTERED OFFICE ADDRESS ====================
+            console.log(`🏢 Filling registered office address...`);
+            
+            lastDialogMessage = null;
+            await form.fillRegisteredAddress(testDataObject.regAddress);
+            
+            // Wait and check for any dialog errors after registered address
+            await page.waitForTimeout(800);
+            if (lastDialogMessage) {
+              const msg = `Dialog: ${lastDialogMessage}`;
+              console.log(`❌ TC${index + 1} FAILED on registered address - ${msg}`);
+              await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-reg-address');
+              testResult.status = 'FAIL';
+              testResult.errorMessage = msg;
+              dataManager.updateTestResult(index, testResult);
+              expect(msg).toBeNull();
+              return;
+            }
+            
+            console.log(`  ✓ Registered address filled`);
+
+            // ==================== STEP 8: OPERATING ADDRESS ====================
+            console.log(`🏭 Filling operating address...`);
+            
+            lastDialogMessage = null;
+            await form.fillOperatingAddress(testDataObject.opAddress);
+            
+            // Wait and check for any dialog errors after operating address
+            await page.waitForTimeout(800);
+            if (lastDialogMessage) {
+              const msg = `Dialog: ${lastDialogMessage}`;
+              console.log(`❌ TC${index + 1} FAILED on operating address - ${msg}`);
+              await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-op-address');
+              testResult.status = 'FAIL';
+              testResult.errorMessage = msg;
+              dataManager.updateTestResult(index, testResult);
+              expect(msg).toBeNull();
+              return;
+            }
+            
+            console.log(`  ✓ Operating address filled`);
+
+            // ==================== STEP 9: TELEPHONE DETAILS ====================
+            console.log(`☎️ Filling telephone details...`);
+            
+            // Reset dialog capture
+            lastDialogMessage = null;
+            await form.fillTelephoneDetails(testDataObject.telephone);
+            
+            // Wait and check for any dialog errors after telephone fields
+            await page.waitForTimeout(800);
+            if (lastDialogMessage) {
+              const msg = `Dialog: ${lastDialogMessage}`;
+              console.log(`❌ TC${index + 1} FAILED on telephone details - ${msg}`);
+              await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-telephone');
+              testResult.status = 'FAIL';
+              testResult.errorMessage = msg;
+              dataManager.updateTestResult(index, testResult);
+              expect(msg).toBeNull();
+              return;
+            }
+            
+            console.log(`  ✓ Telephone details filled`);
+
+            // ==================== STEP 10: REPRESENTATIVE AUTHORITY ====================
+            console.log(`👤 Filling representative authority details...`);
+            
+            // Reset dialog capture
+            lastDialogMessage = null;
+            await form.fillRepresentativeAuthority(testDataObject.ra);
+            
+            // Wait and check for any dialog errors after RA fields
+            await page.waitForTimeout(800);
+            if (lastDialogMessage) {
+              const msg = `Dialog: ${lastDialogMessage}`;
+              console.log(`❌ TC${index + 1} FAILED on RA details - ${msg}`);
+              await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-ra-details');
+              testResult.status = 'FAIL';
+              testResult.errorMessage = msg;
+              dataManager.updateTestResult(index, testResult);
+              expect(msg).toBeNull();
+              return;
+            }
+            
+            console.log(`  ✓ RA details filled`);
+
+            // ==================== STEP 11: FINAL SUBMISSION ====================
+            console.log(`📤 Submitting final form...`);
+            
+            // Clear previous dialog and submit final form
+            lastDialogMessage = null;
+            await form.submitForm();
+            await page.waitForTimeout(1500);  // Longer wait for dialogs to appear
+            let finalError = lastDialogMessage ? `Dialog: ${lastDialogMessage}` : null;
+
+            if (!finalError) {
+              const inlineAfterFinal = await form.captureInlineErrors(500);
+              if (inlineAfterFinal) finalError = `Inline: ${inlineAfterFinal}`;
+            }
+
+            if (finalError) {
+              console.log(`❌ TC${index + 1} FAILED at final submission - Error: ${finalError}`);
+              await form.captureScreenshot(testDataObject.testCaseNo, 'error-on-final-submit');
+              testResult.status = 'FAIL';
+              testResult.errorMessage = finalError;
+            } else {
+              console.log(`✅ TC${index + 1} PASSED - Form submitted successfully`);
+              testResult.status = 'PASS';
+              testResult.errorMessage = '';
+            }
+
+            dataManager.updateTestResult(index, testResult);
+
+          } catch (innerError) {
+            console.log(`⚠️ TC${index + 1} - Error during form filling: ${innerError.message}`);
+            testResult.status = 'FAIL';
+            testResult.errorMessage = innerError.message;
+            dataManager.updateTestResult(index, testResult);
+          }
+        }
+
+      } catch (error) {
+        console.error(`❌ TC${index + 1} FAILED - Exception: ${error.message}`);
+        testResult.status = 'FAIL';
+        testResult.errorMessage = error.message;
+        dataManager.updateTestResult(index, testResult);
+      }
+
+      // Assert to mark test as passed/failed in Playwright
+      expect(testResult.status).toBe('PASS');
+    });
+  });
+});
+
+// ==================== CLEANUP & REPORTING ====================
+test.afterAll(() => {
+  try {
+    // Write all results to Excel
+    dataManager.writeResultsToExcel();
+    
+    // Print summary
+    const summary = dataManager.getSummaryStatistics();
+    console.log(`\n📊 TEST EXECUTION SUMMARY`);
+    console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+    console.log(`✅ Passed:       ${summary.passed}`);
+    console.log(`❌ Failed:       ${summary.failed}`);
+    console.log(`⏳ Not Executed: ${summary.notExecuted}`);
+    console.log(`📋 Total:        ${summary.total}`);
+    console.log(`📈 Pass Rate:    ${summary.passPercentage}%`);
+    console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+    console.log(`📁 Results saved to: ${OUTPUT_EXCEL_FILE}`);
+    
+  } catch (error) {
+    console.error(`❌ Error during cleanup: ${error.message}`);
+  }
+});

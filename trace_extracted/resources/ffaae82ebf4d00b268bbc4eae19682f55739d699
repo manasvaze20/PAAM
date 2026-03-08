@@ -1,0 +1,446 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4] [cursor=pointer]:
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - link [ref=e8]:
+        - /url: https://www.tinpan.proteantech.in
+      - text: 
+    - list [ref=e10]:
+      - listitem [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]:
+            - text: VAZE
+            - text: "Temporary Token number: 0054261200"
+          - generic [ref=e14]: 
+        - text: 
+  - generic [ref=e15]:
+    - list [ref=e17]:
+      - listitem [ref=e18]:
+        - link " Home" [ref=e19]:
+          - /url: endUserRegisterContact.html
+          - generic [ref=e20]: 
+          - text: Home
+      - listitem [ref=e21]: / Login
+    - generic [ref=e22]:
+      - 'heading "Online PAN application Application Type: New PAN - Indian Citizen (Form 49A) Category: ASSOCIATION OF PERSONS" [level=1] [ref=e24]':
+        - text: Online PAN application
+        - generic [ref=e25]: "Application Type: New PAN - Indian Citizen (Form 49A)"
+        - generic [ref=e26]: "Category: ASSOCIATION OF PERSONS"
+      - button " Save Draft" [ref=e29]:
+        - generic [ref=e30]: 
+        - text: Save Draft
+      - separator [ref=e31]
+      - text: 
+  - generic [ref=e35]:
+    - list [ref=e36]:
+      - listitem [ref=e37]:
+        - generic [ref=e38]: 1 
+        - generic [ref=e39]: Guidelines
+      - listitem [ref=e40]:
+        - generic [ref=e41]: 2 
+        - generic [ref=e42]: Personal Details
+      - listitem [ref=e43]:
+        - generic [ref=e44]: "3"
+        - generic [ref=e45]: Contact & other details
+      - listitem [ref=e46]:
+        - generic [ref=e47]: "4"
+        - generic [ref=e48]: AO Code
+      - listitem [ref=e49]:
+        - generic [ref=e50]: "5"
+        - generic [ref=e51]: Document details
+    - generic [ref=e52]:
+      - text: 
+      - group "Personal Details" [ref=e53]:
+        - generic [ref=e54]:
+          - heading "How do you want to submit your PAN application documents?" [level=5] [ref=e56]
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - radio "Aadhaar-based Online PAN Application  This mode uses your Aadhaar details for verification/eKYC (Name, Photo, Date of Birth, Gender & Address)." [disabled] [ref=e62]
+              - text: Aadhaar-based Online PAN Application
+              - 'generic "1. To avail this mode, Aadhaar is mandatory and details given in Aadhaar will be matched exactly with applicant''s full name, date of birth and gender mentioned in this form to authenticate Aadhaar. The photograph in Aadhaar would be printed on PAN. 2. Aadhaar authentication and Aadhaar validation (Aadhaar-based e-Sign) is done via One-Time Password (OTP) sent to the Aadhaar-linked mobile number. 3. There is no need to upload photograph, signature or any supporting documents. 4. Need help to check registered mobile number and email ID linked with Aadhaar, please click here: https://resident.uidai.gov.in/verify-email-mobile." [ref=e63]': 
+              - generic [ref=e64]: This mode uses your Aadhaar details for verification/eKYC (Name, Photo, Date of Birth, Gender & Address).
+            - generic [ref=e65]:
+              - radio "PAN Application with supporting documents (Scan, Upload and eSign)  This mode allows you to upload scanned images of your Photo, Signature and necessary supporting documents such as proof of identity, date of birth & address. Please Select" [disabled] [ref=e66]
+              - text: PAN Application with supporting documents (Scan, Upload and eSign)
+              - generic "Applicant needs to upload photo, signature and supporting documents as per prescribed format." [ref=e67]: 
+              - generic [ref=e68]: This mode allows you to upload scanned images of your Photo, Signature and necessary supporting documents such as proof of identity, date of birth & address.
+              - combobox [disabled] [ref=e69]:
+                - option "Please Select" [selected]
+            - generic [ref=e70]:
+              - radio "Fill PAN Application online and courier/speed post application along with supporting documents  This mode lets you fill application form online and courier or speed post the duly filled and signed form along with supporting documents to our Pune office address." [checked] [ref=e71]
+              - text: Fill PAN Application online and courier/speed post application along with supporting documents
+              - 'generic "Please note: Minor applicants and other category of applicants must fill the form online and submit it along with supporting documents to Protean office as the other two modes are not available as provided u/s 160 of Income Tax Act, 1961 where Representative Assessee (RA) is appointed by the applicant." [ref=e72]': 
+              - generic [ref=e73]: This mode lets you fill application form online and courier or speed post the duly filled and signed form along with supporting documents to our Pune office address.
+          - generic [ref=e74]:
+            - heading "Whether Physical PAN Card is required?" [level=5] [ref=e76]
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - generic [ref=e79]:
+                  - radio "Yes (Fees applicable)" [checked] [ref=e80]
+                  - generic [ref=e81]: "Yes"
+                  - link "(Fees applicable)" [ref=e82]:
+                    - /url: "#"
+                - generic [ref=e83]:
+                  - radio "No** (Fees applicable)" [ref=e84]
+                  - generic [ref=e85]: No**
+                  - link "(Fees applicable)" [ref=e86]:
+                    - /url: "#"
+              - paragraph [ref=e87]: "** Important Note: As you have selected for not availing physical PAN Card, your email ID will be required mandatorily. You will receive only digitally signed e-PAN Card at the email ID given in your application."
+          - generic [ref=e88]:
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - text: Aadhaar Number (Only for Individual)
+                - generic "1. In case AADHAAR number is provided, then proof of AADHAAR along with supporting documents is to be submitted to Protean. 2. In case applicant is 'MINOR', AADHAAR of minor should be mentioned in the application form. 3. AADHAAR no. would be authenticated using applicant's Full name, Date of Birth and Gender as mentioned in this" [ref=e93]: 
+              - generic [ref=e94]: Enter last four digits of Aadhaar
+              - table [ref=e95]:
+                - rowgroup [ref=e96]:
+                  - row "XXXXXXXX" [ref=e97]:
+                    - cell "XXXXXXXX" [ref=e98]:
+                      - textbox [ref=e99]: XXXXXXXX
+                    - cell [ref=e100]:
+                      - textbox [disabled] [ref=e101]
+            - text: 
+          - heading "Full Name of the Applicant " [level=5] [ref=e103]:
+            - text: Full Name of the Applicant
+            - generic "Initials are not permitted in first and last name. Applicant's proof of identity, proof of address and proof of date of birth should contain the exact name mentioned in this field" [ref=e104]: 
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - generic [ref=e108]:
+                - generic [ref=e109]: First Name
+                - textbox [disabled] [ref=e110]
+              - generic [ref=e112]:
+                - generic [ref=e113]: Middle Name
+                - textbox [disabled] [ref=e114]
+              - generic [ref=e116]:
+                - generic [ref=e117]: Last Name / Surname *
+                - textbox [ref=e118]: VAZE
+            - generic [ref=e119]:
+              - generic [ref=e121]:
+                - generic [ref=e122]: Date of Birth / Incorporation / Formation*
+                - generic [ref=e123]:
+                  - textbox [ref=e124]: 08/02/1993
+                  - generic [ref=e126]: 
+              - generic [ref=e129]:
+                - combobox [disabled] [ref=e130]
+                - combobox "Please Select" [disabled] [ref=e133]:
+                  - textbox "Please Select" [disabled] [ref=e134]
+                  - text: 
+            - generic [ref=e137]:
+              - generic [ref=e138]: Registration Number *
+              - textbox [ref=e139]: "23232423242"
+            - heading "Details of Parents (Applicable only for Individual applicants)" [level=5] [ref=e141]
+            - generic [ref=e143]:
+              - generic [ref=e145]:
+                - heading "Whether mother is a single parent and you wish to apply for PAN by furnishing the name of your mother only ?" [level=6] [ref=e146]
+                - text: (Please tick as applicable)
+                - text: If yes,please fill in mother's name in the appropriate space provided below.
+              - generic [ref=e148]:
+                - generic [ref=e149]:
+                  - radio "Yes" [disabled] [ref=e150]
+                  - text: "Yes"
+                - generic [ref=e151]:
+                  - radio "No" [disabled] [ref=e152]
+                  - text: "No"
+              - separator [ref=e154]
+              - heading "Father's Name (Even married women should fill in father's name only)" [level=6] [ref=e157]
+              - generic [ref=e159]:
+                - generic [ref=e160]: Father's First Name
+                - textbox [disabled] [ref=e161]
+              - generic [ref=e163]:
+                - generic [ref=e164]: Father's Middle Name
+                - textbox [disabled] [ref=e165]
+              - generic [ref=e167]:
+                - generic [ref=e168]: Father's Last Name / Surname*
+                - textbox [disabled] [ref=e169]
+              - separator [ref=e171]
+              - heading "Mother's Name (Optional)" [level=6] [ref=e174]
+              - generic [ref=e176]:
+                - generic [ref=e177]: Mother's First Name
+                - textbox [disabled] [ref=e178]
+              - generic [ref=e180]:
+                - generic [ref=e181]: Mother's Middle Name
+                - textbox [disabled] [ref=e182]
+              - generic [ref=e184]:
+                - generic [ref=e185]: Mother's Last Name / Surname
+                - textbox [disabled] [ref=e186]
+              - generic [ref=e188]:
+                - heading "Parents name to be printed on the PAN Card " [level=6] [ref=e189]:
+                  - text: Parents name to be printed on the PAN Card
+                  - generic "Select the name of either father or mother which you may like to be printed on PAN card (Select one only)" [ref=e190]: 
+                - text: 
+              - generic [ref=e192]:
+                - generic [ref=e193]:
+                  - radio "Father's Name" [disabled] [ref=e194]
+                  - text: Father's Name
+                - generic [ref=e195]:
+                  - radio "Mother's Name" [disabled] [ref=e196]
+                  - text: Mother's Name
+        - generic [ref=e197]:
+          - link " Back" [ref=e198]:
+            - /url: "#"
+            - generic [ref=e199]: 
+            - text: Back
+          - link "Next " [ref=e200]:
+            - /url: "#"
+            - text: Next
+            - generic [ref=e201]: 
+      - group "Contact & other details" [ref=e202]:
+        - heading "Source of Income*" [level=5] [ref=e204]
+        - generic [ref=e206]:
+          - generic [ref=e210]:
+            - checkbox "Salary" [disabled] [ref=e211]
+            - text: Salary
+          - generic [ref=e215]:
+            - checkbox "Income from Business / Profession" [ref=e216]
+            - text: Income from Business / Profession
+          - generic [ref=e220]:
+            - checkbox "Income from House property" [ref=e221]
+            - text: Income from House property
+          - generic [ref=e225]:
+            - checkbox "Income from Other sources" [ref=e226]
+            - text: Income from Other sources
+          - generic [ref=e230]:
+            - checkbox "Capital Gains" [ref=e231]
+            - text: Capital Gains
+          - generic [ref=e235]:
+            - checkbox "No income" [checked] [ref=e236]
+            - text: No income
+        - heading "Address for communication*" [level=5] [ref=e238]
+        - generic [ref=e240]:
+          - generic [ref=e242]:
+            - generic [ref=e243]: Please tick as applicable
+            - generic [ref=e244]:
+              - radio "Communication" [checked] [ref=e245]
+              - text: Communication
+            - generic [ref=e246]:
+              - radio "Office" [disabled] [ref=e247]
+              - text: Office
+          - paragraph [ref=e248]:
+            - text: Important instructions for paperless PAN application through e-KYC (Only For Individual)-
+            - text: 1. The address used in Aadhaar card would be used in PAN application as residence address and no need to fill residential address.
+            - text: 2. PAN card will be dispatched at address mentioned in Aadhaar.
+            - text: 3. If length of address as per Aadhaar database exceeds the length as specified by Income Tax Department then you will not be able to avail e-KYC service.
+        - heading "Communication Address" [level=5] [ref=e250]
+        - generic [ref=e252]:
+          - generic [ref=e254]:
+            - generic [ref=e255]: Flat / Room / Door / Block No.
+            - textbox [ref=e256]: FLAT
+          - generic [ref=e258]:
+            - generic [ref=e259]: Name of Premises/Building/Village
+            - textbox [ref=e260]: BUILDING
+          - generic [ref=e262]:
+            - generic [ref=e263]: Road/Street/Lane/Post Office
+            - textbox [ref=e264]: ROAD
+          - generic [ref=e266]:
+            - generic [ref=e267]: Area/Locality/Taluka/Sub-Division
+            - textbox [ref=e268]: CITY
+          - generic [ref=e270]:
+            - generic [ref=e271]: Town/City/District
+            - textbox [ref=e272]
+          - generic [ref=e274]:
+            - generic [ref=e275]: Country Name
+            - combobox [ref=e276]
+            - combobox "INDIA" [ref=e279]:
+              - textbox "INDIA" [ref=e280]
+              - text: 
+          - generic [ref=e282]:
+            - generic [ref=e283]: State/Union Territory
+            - combobox [ref=e284]
+            - combobox "MAHARASHTRA" [ref=e287]:
+              - textbox "MAHARASHTRA" [ref=e288]
+              - text: 
+          - generic [ref=e290]:
+            - generic [ref=e291]: Pin Code
+            - textbox [ref=e292]: "431003"
+          - generic [ref=e294]:
+            - generic [ref=e295]: Zip Code
+            - textbox [disabled] [ref=e296]
+        - heading "Office Address" [level=5] [ref=e298]
+        - generic [ref=e300]:
+          - generic [ref=e302]:
+            - generic [ref=e303]: Flat / Room / Door / Block No.
+            - textbox [ref=e304]: PROTEAN
+          - generic [ref=e306]:
+            - generic [ref=e307]: Name of Premises/Building/Village
+            - textbox [ref=e308]: 19TH FLOOR
+          - generic [ref=e310]:
+            - generic [ref=e311]: Road/Street/Lane/Post Office
+            - textbox [ref=e312]: ONE INTERNATIONAL
+          - generic [ref=e314]:
+            - generic [ref=e315]: Area/Locality/Taluka/Sub-Division
+            - textbox [ref=e316]: MUMBAI
+          - generic [ref=e318]:
+            - generic [ref=e319]: Town/City/District
+            - textbox [ref=e320]
+          - generic [ref=e322]:
+            - generic [ref=e323]: Country Name
+            - combobox [ref=e324]
+            - combobox "INDIA" [ref=e327]:
+              - textbox "INDIA" [ref=e328]
+              - text: 
+          - generic [ref=e330]:
+            - generic [ref=e331]: State/Union Territory
+            - combobox [ref=e332]
+            - combobox "MAHARASHTRA" [ref=e335]:
+              - textbox "MAHARASHTRA" [ref=e336]
+              - text: 
+          - generic [ref=e338]:
+            - generic [ref=e339]: Pin Code
+            - textbox [active] [ref=e340]: "431003"
+          - generic [ref=e342]:
+            - generic [ref=e343]: Zip Code
+            - textbox [disabled] [ref=e344]
+        - heading "Telephone Number & Email ID details*" [level=5] [ref=e346]
+        - generic [ref=e348]:
+          - generic [ref=e350]:
+            - generic [ref=e351]: Country code (ISD code)*
+            - combobox [ref=e352]
+            - combobox "INDIA (91)" [ref=e355]:
+              - textbox "INDIA (91)" [ref=e356]
+              - text: 
+          - generic [ref=e358]:
+            - generic [ref=e359]: Mobile Number
+            - textbox [ref=e360]: "8097548687"
+          - generic [ref=e362]:
+            - generic [ref=e363]: Area / STD Code
+            - textbox [ref=e364]
+          - generic [ref=e366]:
+            - generic [ref=e367]: Landline Number
+            - textbox [ref=e368]
+          - generic [ref=e370]:
+            - generic [ref=e371]: Email ID
+            - textbox [ref=e372]: RAHULPAWAR04@HOTMAIL.COM
+        - heading "Representative Assessee" [level=5] [ref=e374]
+        - generic [ref=e376]:
+          - generic [ref=e378]:
+            - generic [ref=e379]: Appointing Representative Assessee?
+            - generic [ref=e380]:
+              - radio "Yes" [checked] [ref=e381]
+              - text: "Yes"
+            - generic [ref=e382]:
+              - radio "No" [ref=e383]
+              - text: "No"
+          - separator [ref=e386]
+          - generic [ref=e388]:
+            - generic [ref=e390]:
+              - generic [ref=e391]: Choose?
+              - generic [ref=e392]:
+                - radio "PAN Number" [checked] [ref=e393]
+                - text: PAN Number
+              - generic [ref=e394]:
+                - radio "Aadhaar Number" [ref=e395]
+                - text: Aadhaar Number
+            - generic [ref=e397]:
+              - generic [ref=e398]: PAN Number
+              - textbox [ref=e399]
+            - generic [ref=e401]:
+              - generic [ref=e402]: Aadhaar Number
+              - textbox [ref=e403]
+            - 'heading "Full Name (Full expanded name : initials are not permitted)" [level=6] [ref=e407]'
+            - generic [ref=e408]:
+              - generic [ref=e410]:
+                - generic [ref=e411]: First Name
+                - textbox [disabled] [ref=e412]
+              - generic [ref=e414]:
+                - generic [ref=e415]: Middle Name
+                - textbox [disabled] [ref=e416]
+              - generic [ref=e418]:
+                - generic [ref=e419]: Last Name / Surname*
+                - textbox [ref=e420]
+              - separator [ref=e422]
+            - generic [ref=e423]:
+              - heading "Address*" [level=6] [ref=e426]
+              - generic [ref=e428]:
+                - generic [ref=e429]: Flat / Room / Door / Block No.
+                - textbox [ref=e430]
+              - generic [ref=e432]:
+                - generic [ref=e433]: Name of Premises/Building/Village
+                - textbox [ref=e434]
+              - generic [ref=e436]:
+                - generic [ref=e437]: Road/Street/Lane/Post Office
+                - textbox [ref=e438]
+              - generic [ref=e440]:
+                - generic [ref=e441]: Area/Locality/Taluka/Sub-Division
+                - textbox [ref=e442]
+              - generic [ref=e444]:
+                - generic [ref=e445]: Town/City/District
+                - textbox [ref=e446]
+              - generic [ref=e448]:
+                - generic [ref=e449]: Country Name
+                - combobox [ref=e450]
+                - combobox "-------- Select --------" [ref=e453]:
+                  - textbox "-------- Select --------" [ref=e454]
+                  - text: 
+              - generic [ref=e456]:
+                - generic [ref=e457]: State/Union Territory
+                - combobox [ref=e458]
+                - combobox [ref=e461]:
+                  - textbox
+                  - text: 
+              - generic [ref=e463]:
+                - generic [ref=e464]: Pin Code
+                - textbox [ref=e465]
+              - generic [ref=e467]:
+                - generic [ref=e468]: Zip Code
+                - textbox [ref=e469]
+            - separator [ref=e471]
+            - generic [ref=e472]:
+              - heading "Telephone Number & Email ID details" [level=6] [ref=e475]
+              - generic [ref=e477]:
+                - generic [ref=e478]: Country code (ISD code)*
+                - combobox [ref=e479]
+                - combobox "--- Select ---" [ref=e482]:
+                  - textbox "--- Select ---" [ref=e483]
+                  - text: 
+              - generic [ref=e485]:
+                - generic [ref=e486]: Area / STD Code
+                - textbox [ref=e487]
+              - generic [ref=e489]:
+                - generic [ref=e490]: Mobile Number*
+                - textbox [ref=e491]
+              - generic [ref=e493]:
+                - generic [ref=e494]: Landline Number
+                - textbox [ref=e495]
+              - generic [ref=e497]:
+                - generic [ref=e498]: Email ID*
+                - textbox [ref=e499]
+            - generic [ref=e500]:
+              - generic [ref=e502]:
+                - generic [ref=e503]: Proof of identity
+                - combobox [ref=e504]
+                - combobox "-------- Select --------" [ref=e507]:
+                  - textbox "-------- Select --------" [ref=e508]
+                  - text: 
+              - generic [ref=e510]:
+                - generic [ref=e511]: Proof of address
+                - combobox [ref=e512]
+                - combobox "-------- Select --------" [ref=e515]:
+                  - textbox "-------- Select --------" [ref=e516]
+                  - text: 
+        - generic [ref=e517]:
+          - link " Back" [ref=e518]:
+            - /url: "#"
+            - generic [ref=e519]: 
+            - text: Back
+          - link "Next " [ref=e520]:
+            - /url: "#"
+            - text: Next
+            - generic [ref=e521]: 
+      - text:                   
+  - paragraph [ref=e526]:
+    - text: Got a question or need assistance? Our dedicated customer care team is ready to help! Just give us a call at
+    - strong [ref=e527]: 020-27218080
+    - text: any day between
+    - strong [ref=e528]: 7 am to 11 pm
+    - text: . We're here for you!
+  - link "" [ref=e530]:
+    - /url: "#top"
+    - generic [ref=e531]: 
+  - generic [ref=e532]:
+    - text: Copyright 2024 | Powered by
+    - link "Protean eGov Technologies Limited" [ref=e533]:
+      - /url: https://www.proteantech.in/
+    - text: – Building nationally critical and population scale Digital Public Infrastructure for the nation.
+```

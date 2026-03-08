@@ -1,0 +1,553 @@
+const { expect } = require("@playwright/test");
+
+class PANApplicationForm {
+  constructor(page) {
+    this.page = page;
+    
+    // ==================== BASIC APPLICANT DETAILS ====================
+    this.panTypeDropdown = page.locator('#type');
+    this.categoryDropdown = page.locator('#cat_applicant1');
+    this.lastNameField = page.locator('#l_name_end');
+    this.dateOfBirthField = page.locator('#date_of_birth_reg');
+    this.emailField = page.locator('#email_id2');
+    this.mobileNumberField = page.locator('#rvContactNo');
+    this.consentCheckbox = page.locator('#consent');
+    this.submitButton = page.locator('#submitForm');
+    this.allowAllButton = page.locator('button:has-text("Allow all")');
+
+    // ==================== COMMUNICATION ADDRESS ====================
+    // Communication address flat/door input — prefer actual page id `#cFlat`,
+    // include fallbacks in case of alternate ids/names in different builds
+    this.regAddr1Field = page.locator('#cFlat, #C_addr1, input[name="rvCommAddFlat"]');
+    // Use actual page ids when available (#cName, #cRoad, #cArea) with fallbacks
+    this.regAddr2Field = page.locator('#cName, #C_addr2');
+    this.regAddr3Field = page.locator('#cRoad, #C_addr3');
+    this.regAddr4Field = page.locator('#cArea, #C_addr4');
+    // use common page ids for town/area with fallbacks
+    this.regTownField = page.locator('#cArea, #C_town, #cTown');
+    this.regCountryDropdown = page.locator('#country_name_comm');
+    this.regStateDropdown = page.locator('#state_communication');
+    this.regPincodeField = page.locator('#comm_pin_code');
+    this.regZipCodeField = page.locator('#comm_zip_code');
+
+    // ==================== OFFICE ADDRESS ====================
+    // Use common page ids for operating address with fallbacks to older ids
+    this.opAddr1Field = page.locator('#oFlat, #O_addr1');
+    this.opAddr2Field = page.locator('#oName, #O_addr2');
+    this.opAddr3Field = page.locator('#oRoad, #O_addr3');
+    this.opAddr4Field = page.locator('#oArea, #O_addr4');
+    this.opTownField = page.locator('#oArea, #O_town, #oTown');
+    this.opCountryDropdown = page.locator('#country_name_ofc');
+    this.opStateDropdown = page.locator('#state_office');
+    this.opPincodeField = page.locator('#O_PinCode, #ofc_pin_code');
+    this.opZipCodeField = page.locator('#O_Zip Code');
+
+    // ==================== TELEPHONE & EMAIL ====================
+    this.countryCodeDropdown = page.locator('#tel_num_isdcode');
+    this.areaSTDCodeField = page.locator('#Area_STD Code');
+    this.landlineNumberField = page.locator('#tel_num');
+    this.emailIdField = page.locator('#email_id');
+
+    // ==================== REPRESENTATIVE AUTHORITY (RA) FIELDS ====================
+    this.raPANField = page.locator('#ra_pan_Id');
+    this.raAadhaarField = page.locator('#ra_aadhaar');
+    this.raFirstNameField = page.locator('#ra_first_name');
+    this.raMiddleNameField = page.locator('#ra_middle_name');
+    this.raLastNameField = page.locator('#ra_last_name');
+    this.raAddr1Field = page.locator('#ra_addr1');
+    this.raAddr2Field = page.locator('#ra_addr2');
+    this.raAddr3Field = page.locator('#ra_addr3');
+    this.raAddr4Field = page.locator('#ra_addr4');
+    this.raTownField = page.locator('#ra_town');
+    this.raCountryDropdown = page.locator('#ra_country');
+    this.raStateDropdown = page.locator('#ra_state');
+    this.raPincodeField = page.locator('#ra_pincode, #ra_address_Pincode_Id');
+    this.raCountryCodeDropdown = page.locator('#ra_country_code');
+    this.raAreaSTDCodeField = page.locator('#ra_area_std');
+    this.raLandlineField = page.locator('#ra_landline');
+    this.raMobileField = page.locator('#ra_mobile');
+    this.raEmailField = page.locator('#ra_email');
+
+    // ==================== CHECKBOXES & RADIOS ====================
+    this.incomeCheckbox = page.locator('#no_income');
+    this.addCommCheckbox = page.locator('#add_comm_ca');
+    this.newTokenRadio = page.locator('#NewToken');
+    this.existingTokenRadio = page.locator('input[type="radio"][value="0054261200"]');
+    this.eVerificationCheckbox = page.locator('#eVerfication1');
+    this.epanCheckbox = page.locator('#appli_epan_op1_y');
+    this.repAseCheckbox = page.locator('#rep_ase_yes');
+
+    // ==================== OTHER FIELDS ====================
+    this.regNumberField = page.locator('#reg_num');
+    this.areaCodeField = page.locator('#AreaCode');
+    this.aoTypeDropdown = page.locator('#AOType');
+    this.rangeCodeField = page.locator('#Range_Code');
+    this.aoNumberField = page.locator('#AO_no');
+    this.declarationNameField = page.locator('#Declaration_Name');
+    this.declarationField = page.locator('#Declaration');
+    this.placeField = page.locator('#Place');
+    this.nameField = page.locator('#Name');
+    this.designationField = page.locator('#Designation');
+
+    // ==================== PROOF DOCUMENTS ====================
+    this.proofOfIdentityInput = page.locator('#POI');
+    this.proofOfAddressInput = page.locator('#POA');
+    this.proofOfDOBInput = page.locator('#POB');
+    this.raProofOfIdentityInput = page.locator('#RA_POI');
+    this.raProofOfAddressInput = page.locator('#RA_POA');
+  }
+
+  // Forcefully make an element visible by clearing common hiding attributes/styles
+  async forceShowElement(selector) {
+    try {
+      await this.page.evaluate((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+
+        const markVisible = (e) => {
+          try {
+            e.style.setProperty('display', '', 'important');
+            e.style.setProperty('visibility', 'visible', 'important');
+            e.style.setProperty('opacity', '1', 'important');
+            e.removeAttribute('hidden');
+            e.removeAttribute('aria-hidden');
+            e.classList && e.classList.remove('hidden');
+            e.classList && e.classList.remove('d-none');
+            e.style.zIndex = '2147483647';
+            if (!e.style.position) e.style.position = 'relative';
+          } catch (err) {
+            // ignore per-element errors
+          }
+        };
+
+        // Apply changes to element and several ancestor levels
+        let node = el;
+        for (let i = 0; i < 6 && node; i++) {
+          markVisible(node);
+          node = node.parentElement;
+        }
+        // Also try to remove modal overlays if present
+        const overlays = document.querySelectorAll('.modal-backdrop, .overlay, .ui-widget-overlay');
+        overlays.forEach(o => {
+          try { o.style.setProperty('display','none','important'); o.remove(); } catch(e){}
+        });
+      }, selector);
+      // allow layout to stabilize
+      await this.page.waitForTimeout(120);
+      return true;
+    } catch (err) {
+      console.log('⚠️ forceShowElement failed for', selector, err.message);
+      return false;
+    }
+  }
+
+  // ==================== NAVIGATION & PAGE SETUP ====================
+  async navigateToForm() {
+    await this.page.goto("https://172.19.75.158/paam/endUserRegisterContact.html", {
+      waitUntil: 'networkidle'
+    });
+  }
+
+  async handlePermissionDialog() {
+    try {
+      if (await this.allowAllButton.isVisible()) {
+        await this.allowAllButton.click();
+      }
+    } catch (error) {
+      console.log("No permission dialog found");
+    }
+  }
+
+  // ==================== BASIC APPLICANT DETAILS ====================
+  async selectPANType(panType) {
+    await this.panTypeDropdown.selectOption(panType);
+  }
+
+  async selectCategory(category) {
+    await this.categoryDropdown.selectOption(category);
+  }
+
+  async fillLastName(lastName) {
+    if (lastName) {
+      await this.lastNameField.fill(String(lastName));
+    }
+  }
+
+  async fillDateOfBirth(dob) {
+    if (dob) {
+      await this.dateOfBirthField.fill(String(dob)).then(() => 
+        this.page.keyboard.press('Tab')
+      );
+    }
+  }
+
+  async fillEmail(email) {
+    if (email) {
+      await this.emailField.fill(String(email));
+    }
+  }
+
+  async fillMobileNumber(mobileNumber) {
+    if (mobileNumber) {
+      await this.mobileNumberField.fill(String(mobileNumber));
+    }
+  }
+
+  async checkConsent() {
+    try {
+      await this.consentCheckbox.check({ timeout: 5000 });
+    } catch (e) {
+      // Fallback: set checked via DOM in case element is not interactable/visible
+      try {
+        await this.page.evaluate(() => {
+          const el = document.querySelector('#consent');
+          if (el) el.checked = true;
+        });
+      } catch (_) {
+        // ignore
+      }
+    }
+  }
+
+  // ==================== COMMUNICATION ADDRESS ====================
+  async fillRegisteredAddress(addressData) {
+    // Ensure regAddr1 is visible and scrolled into view before filling to avoid
+    // timing/visibility issues observed in CI/headless runs.
+    // Try to force-show the element early to mitigate hidden/overlay issues
+    await this.forceShowElement('#cFlat, #C_addr1, input[name="rvCommAddFlat"]');
+    try {
+      await this.page.waitForSelector('#cFlat, #C_addr1, input[name="rvCommAddFlat"]', { state: 'visible', timeout: 60000 });
+      await this.regAddr1Field.scrollIntoViewIfNeeded();
+    } catch (err) {
+      console.log('⚠️ regAddr1 visibility wait failed:', err.message);
+      // Proceed and attempt to fill anyway; caller will catch any fill errors.
+    }
+
+    // If the field is not visible after waiting, try a DOM fallback to make it visible.
+    try {
+      const visible = await this.regAddr1Field.isVisible();
+      if (!visible) {
+        await this.forceShowElement('#cFlat, #C_addr1, input[name="rvCommAddFlat"]');
+      }
+    } catch (e) {
+      // ignore
+    }
+
+    if (addressData.addr1) await this.regAddr1Field.fill(String(addressData.addr1));
+    if (addressData.addr2) await this.regAddr2Field.fill(String(addressData.addr2));
+    if (addressData.addr3) await this.regAddr3Field.fill(String(addressData.addr3));
+    if (addressData.addr4) await this.regAddr4Field.fill(String(addressData.addr4));
+    if (addressData.town) await this.regTownField.fill(String(addressData.town));
+    if (addressData.country) {
+      await this.regCountryDropdown.selectOption(addressData.country);
+      await this.page.waitForTimeout(3000);
+    }
+    if (addressData.state) {
+      await this.regStateDropdown.selectOption(addressData.state);
+      await this.page.waitForTimeout(3000);
+    }
+    if (addressData.pincode) await this.regPincodeField.fill(String(addressData.pincode));
+    if (addressData.zipCode) await this.regZipCodeField.fill(String(addressData.zipCode));
+  }
+
+  // ==================== OFFICE ADDRESS ====================
+  async fillOperatingAddress(addressData) {
+    // Ensure opAddr1 is visible and scrolled into view before filling
+    // Force-show operating address field early
+    await this.forceShowElement('#oFlat, #O_addr1');
+    try {
+      await this.page.waitForSelector('#oFlat, #O_addr1', { state: 'visible', timeout: 60000 });
+      await this.opAddr1Field.scrollIntoViewIfNeeded();
+    } catch (err) {
+      console.log('⚠️ opAddr1 visibility wait failed:', err.message);
+    }
+
+    // DOM fallback to make field visible if necessary
+    try {
+      const visible = await this.opAddr1Field.isVisible();
+      if (!visible) {
+        await this.forceShowElement('#oFlat, #O_addr1');
+      }
+    } catch (e) {
+      // ignore
+    }
+
+    if (addressData.addr1) await this.opAddr1Field.fill(String(addressData.addr1));
+    if (addressData.addr2) await this.opAddr2Field.fill(String(addressData.addr2));
+    if (addressData.addr3) await this.opAddr3Field.fill(String(addressData.addr3));
+    if (addressData.addr4) await this.opAddr4Field.fill(String(addressData.addr4));
+    if (addressData.town) await this.opTownField.fill(String(addressData.town));
+    if (addressData.country) {
+      await this.opCountryDropdown.selectOption(addressData.country);
+      await this.page.waitForTimeout(3000);
+    }
+    if (addressData.state) {
+      await this.opStateDropdown.selectOption(addressData.state);
+      await this.page.waitForTimeout(3000);
+    }
+    if (addressData.pincode) await this.opPincodeField.fill(String(addressData.pincode));
+    if (addressData.zipCode) await this.opZipCodeField.fill(String(addressData.zipCode));
+  }
+
+  // ==================== TELEPHONE & EMAIL ====================
+  async fillTelephoneDetails(telData) {
+    if (telData.countryCode) {
+      await this.countryCodeDropdown.selectOption(telData.countryCode);
+      await this.page.waitForTimeout(3000);
+    }
+    if (telData.areaSTDCode) await this.areaSTDCodeField.fill(String(telData.areaSTDCode));
+    if (telData.landline) await this.landlineNumberField.fill(String(telData.landline));
+    if (telData.email) await this.emailIdField.fill(String(telData.email));
+  }
+
+  // ==================== REPRESENTATIVE AUTHORITY ====================
+  async fillRepresentativeAuthority(raData) {
+    if (raData.pan) await this.raPANField.fill(String(raData.pan));
+    if (raData.aadhaar) await this.raAadhaarField.fill(String(raData.aadhaar));
+    if (raData.firstName) await this.raFirstNameField.fill(String(raData.firstName));
+    if (raData.middleName) await this.raMiddleNameField.fill(String(raData.middleName));
+    if (raData.lastName) await this.raLastNameField.fill(String(raData.lastName));
+    
+    if (raData.address) {
+      if (raData.address.addr1) await this.raAddr1Field.fill(String(raData.address.addr1));
+      if (raData.address.addr2) await this.raAddr2Field.fill(String(raData.address.addr2));
+      if (raData.address.addr3) await this.raAddr3Field.fill(String(raData.address.addr3));
+      if (raData.address.addr4) await this.raAddr4Field.fill(String(raData.address.addr4));
+      if (raData.address.town) await this.raTownField.fill(String(raData.address.town));
+      if (raData.address.country) {
+        await this.raCountryDropdown.selectOption(raData.address.country);
+        await this.page.waitForTimeout(3000);
+      }
+      if (raData.address.state) {
+        await this.raStateDropdown.selectOption(raData.address.state);
+        await this.page.waitForTimeout(3000);
+      }
+      if (raData.address.pincode) await this.raPincodeField.fill(String(raData.address.pincode));
+    }
+
+    if (raData.telephone) {
+      if (raData.telephone.countryCode) {
+        await this.raCountryCodeDropdown.selectOption(raData.telephone.countryCode);
+        await this.page.waitForTimeout(3000);
+      }
+      if (raData.telephone.areaSTDCode) await this.raAreaSTDCodeField.fill(String(raData.telephone.areaSTDCode));
+      if (raData.telephone.landline) await this.raLandlineField.fill(String(raData.telephone.landline));
+      if (raData.telephone.mobile) await this.raMobileField.fill(String(raData.telephone.mobile));
+      if (raData.telephone.email) await this.raEmailField.fill(String(raData.telephone.email));
+    }
+  }
+
+  // ==================== FORM SUBMISSION ====================
+  async submitForm() {
+    await this.submitButton.click();
+  }
+
+  async captureFormErrors() {
+    return new Promise((resolve) => {
+      let error = null;
+      
+      const dialogHandler = async (dialog) => {
+        error = dialog.message();
+        console.log(`❌ ERROR CAPTURED: "${error}"`);
+        await dialog.accept();
+        this.page.removeListener('dialog', dialogHandler);
+        resolve(error);
+      };
+
+      this.page.on('dialog', dialogHandler);
+
+      // Timeout after 5 seconds if no dialog appears
+      setTimeout(() => {
+        this.page.removeListener('dialog', dialogHandler);
+        resolve(null);
+      }, 5000);
+    });
+  }
+
+  // Capture inline validation messages displayed in the page (non-dialog)
+  async captureInlineErrors(timeout = 1000) {
+    // Wait briefly for inline errors to appear
+    await this.page.waitForTimeout(timeout);
+
+    const selectors = [
+      '.error',
+      '.err',
+      '.field-error',
+      '.validation-error',
+      'span.error',
+      'div.error',
+      '.text-danger',
+      '[role="alert"]',
+      '.input-error',
+      '.has-error .help-block'
+    ];
+
+    const messages = await this.page.evaluate((selectors) => {
+      const texts = new Set();
+      for (const sel of selectors) {
+        try {
+          const nodes = Array.from(document.querySelectorAll(sel));
+          for (const n of nodes) {
+            const style = window.getComputedStyle(n);
+            if (style && style.display === 'none') continue;
+            const text = (n.innerText || n.textContent || '').trim();
+            // Skip if text is only asterisk, whitespace, or symbols
+            if (text && text.length > 1 && !/^[\s*]+$/.test(text)) {
+              texts.add(text);
+            }
+          }
+        } catch (e) {
+          // ignore selector errors
+        }
+      }
+
+      // aria-invalid fields
+      const invalidNodes = Array.from(document.querySelectorAll('[aria-invalid="true"]'));
+      for (const n of invalidNodes) {
+        // try to get associated message via aria-describedby
+        const desc = n.getAttribute('aria-describedby');
+        if (desc) {
+          const el = document.getElementById(desc);
+          if (el) {
+            const t = (el.innerText || el.textContent || '').trim();
+            if (t && t.length > 1 && !/^[\s*]+$/.test(t)) {
+              texts.add(t);
+            }
+          }
+        }
+      }
+
+      return Array.from(texts);
+    }, selectors);
+
+    if (messages && messages.length) {
+      const joined = messages.join(' | ');
+      console.log(`❌ INLINE ERRORS CAPTURED: "${joined}"`);
+      return joined;
+    }
+    return null;
+  }
+
+  // ==================== UTILITY METHODS ====================
+  async waitForPageLoad(timeout = 3000) {
+    await this.page.waitForTimeout(timeout);
+  }
+
+  async getPageTitle() {
+    return await this.page.title();
+  }
+
+  async selectTokenOption(option) {
+    if (option === 'new') {
+      await this.newTokenRadio.click();
+    } else if (option === 'existing') {
+      await this.existingTokenRadio.check();
+    }
+  }
+
+  async submitTokenForm(submitButtonSelector = '#submitForm11') {
+    await this.page.locator(submitButtonSelector).click();
+  }
+
+  async fillApplicantDetails(detailsData) {
+    if (detailsData.eVerification) await this.eVerificationCheckbox.check();
+    if (detailsData.epan) await this.epanCheckbox.check();
+    if (detailsData.regNumber) await this.regNumberField.fill(String(detailsData.regNumber));
+  }
+
+  async fillContactAndOtherDetails(detailsData) {
+    if (detailsData.incomeCheckbox) {
+      try {
+        await this.incomeCheckbox.check({ timeout: 5000 });
+      } catch (e) {
+        await this.page.evaluate(() => {
+          const el = document.querySelector('#no_income');
+          if (el) el.checked = true;
+        });
+      }
+    }
+    if (detailsData.addCommCheckbox) {
+      try {
+        await this.addCommCheckbox.check({ timeout: 5000 });
+      } catch (e) {
+        await this.page.evaluate(() => {
+          const el = document.querySelector('#add_comm_ca');
+          if (el) el.checked = true;
+        });
+      }
+    }
+  }
+
+  // Capture screenshot of the page
+  async takeScreenshot(filename) {
+    try {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, -5);
+      const screenshotName = `${filename}-${timestamp}.png`;
+      const screenshotsDir = './test-results/screenshots';
+      
+      // Create directory if it doesn't exist
+      const fs = require('fs');
+      if (!fs.existsSync(screenshotsDir)) {
+        fs.mkdirSync(screenshotsDir, { recursive: true });
+      }
+      
+      await this.page.screenshot({ path: `${screenshotsDir}/${screenshotName}` });
+      console.log(`📸 Screenshot saved: ${screenshotName}`);
+      return screenshotName;
+    } catch (error) {
+      console.log(`⚠️ Failed to take screenshot: ${error.message}`);
+      return null;
+    }
+  }
+
+  // Fill a field and check for dialog errors that appear after Tab (for validation)
+  async fillFieldWithDialogCheck(locator, value, dialogCallback) {
+    if (!value) return null;
+    
+    try {
+      await locator.fill(String(value));
+      await this.page.keyboard.press('Tab');
+      
+      // Wait briefly for any dialog to appear
+      await this.page.waitForTimeout(800);
+      
+      // Dialog callback will be called by global handler if dialog appeared
+      // Return true if dialog was captured
+      return null;  // Dialog handler will capture it
+    } catch (error) {
+      return error.message;
+    }
+  }
+
+  async fillDeclaration(declarationData) {
+    if (declarationData.name) await this.declarationNameField.fill(String(declarationData.name));
+    if (declarationData.declaration) await this.declarationField.fill(String(declarationData.declaration));
+    if (declarationData.place) await this.placeField.fill(String(declarationData.place));
+    if (declarationData.designation) await this.designationField.fill(String(declarationData.designation));
+  }
+
+  // ==================== SCREENSHOT CAPTURE ====================
+  async captureScreenshot(testCaseNo, errorType = 'error') {
+    try {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').split('-').slice(0, -1).join('-');
+      const filename = `error-${testCaseNo}-${errorType}-${timestamp}.png`;
+      const filepath = `./test-results/error-screenshots/${filename}`;
+      
+      // Create directory if it doesn't exist
+      const fs = require('fs');
+      const dir = './test-results/error-screenshots';
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+
+      await this.page.screenshot({ path: filepath });
+      console.log(`📸 Screenshot saved: ${filepath}`);
+      return filepath;
+    } catch (error) {
+      console.log(`⚠️ Failed to capture screenshot: ${error.message}`);
+      return null;
+    }
+  }
+}
+
+module.exports = PANApplicationForm;

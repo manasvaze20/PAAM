@@ -16,9 +16,9 @@ reporter : 'html',
     baseURL: 'https://172.19.75.158/paam/endUserRegisterContact.html', // Example baseURL
     ignoreHTTPSErrors: true, // This ignores HTTPS errors during navigation
     // Trace configuration, etc.
-    trace:'on',
+    trace: 'off',
     screenshots:'on',
-    video:'on',
+    video:'off',
 
   },
 

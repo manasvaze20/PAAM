@@ -13,7 +13,7 @@ reporter : 'html',
  },
  use: {
     // Other shared options (e.g., baseURL, headless, viewport)...
-    baseURL: 'https://172.19.75.158/paam/endUserRegisterContact.html', // Example baseURL
+   baseURL: 'https://172.19.75.207/paam/endUserRegisterContact.html',
     ignoreHTTPSErrors: true, // This ignores HTTPS errors during navigation
     // Trace configuration, etc.
     trace: 'off',
@@ -25,4 +25,3 @@ reporter : 'html',
 
 });
 module.exports = config
-

@@ -13,6 +13,7 @@
     "@types/node": "^25.0.9"
   },
   "dependencies": {
+    "pdfjs-dist": "^5.5.207",
     "xlsx": "^0.18.5"
   }
 }

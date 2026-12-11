@@ -59,7 +59,7 @@ test.describe('Fullform Tests with Error Reporting', () => {
       });
 
       // Fresh page load
-      await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html", {
+      await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html", {
         waitUntil: 'networkidle'
       });
 

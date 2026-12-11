@@ -81,7 +81,7 @@ test('Fullform Flow', async ({ page }) => {
     const Designation = row['Designation'];
 
 
-    await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html");
+    await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html");
     console.log(await page.title());
     //await page.getByText('Allow all').click();
     const AllowAll = page.locator('button:has-text("Allow all")');

@@ -26,7 +26,7 @@ test.describe('Fullform Tests', () => {
       console.log(`Test data - Last Name: ${data.Last_name}`);
 
       // Fresh page load each test
-      await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html", {
+      await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html", {
         waitUntil: 'networkidle'
       });
 

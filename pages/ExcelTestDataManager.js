@@ -20,6 +20,44 @@ class ExcelTestDataManager {
     return new Set([362, 363, 364, 365, 366, 367, 392]);
   }
 
+  static get PERSISTED_RESULT_COLUMNS() {
+    return [
+      'TestResult',
+      'ActualError',
+      'ExecutedAt',
+      'Acknowledgement_Number',
+      'Downloaded_PDF_Path'
+    ];
+  }
+
+  static isBlankCellValue(value) {
+    return value === undefined || value === null || String(value).trim() === '';
+  }
+
+  // Format ExecutedAt timestamp as local date with 12-hour time
+  // Example: "10-03-2026 05:45:12 PM"
+  static formatExecutedAtTimestamp() {
+    const now = new Date();
+
+    const pad2 = (n) => n.toString().padStart(2, '0');
+
+    const day = pad2(now.getDate());
+    const month = pad2(now.getMonth() + 1);
+    const year = now.getFullYear();
+
+    let hours = now.getHours();
+    const minutes = pad2(now.getMinutes());
+    const seconds = pad2(now.getSeconds());
+
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    if (hours === 0) hours = 12;
+
+    const hour12 = pad2(hours);
+
+    return `${day}-${month}-${year} ${hour12}:${minutes}:${seconds} ${ampm}`;
+  }
+
   // Load test data from Excel file
   loadTestData() {
     try {
@@ -81,6 +119,39 @@ class ExcelTestDataManager {
         }
         if (!row['RA_Middle_Name'] && row['RA_Middle Name']) {
           row['RA_Middle_Name'] = row['RA_Middle Name'];
+        }
+        if (
+          !row['Taxpayer Identification Number'] &&
+          (
+            row['Taxpayer Identification Number '] ||
+            row['Taxpayer Identification Number in the country of residence'] ||
+            row['TIN']
+          )
+        ) {
+          row['Taxpayer Identification Number'] =
+            row['Taxpayer Identification Number '] ||
+            row['Taxpayer Identification Number in the country of residence'] ||
+            row['TIN'];
+        }
+        if (
+          !row['Taxpayer Identification Number in the country of residence'] &&
+          (row['Taxpayer Identification Number'] || row['TIN'])
+        ) {
+          row['Taxpayer Identification Number in the country of residence'] =
+            row['Taxpayer Identification Number'] || row['TIN'];
+        }
+        if (!row['Country of Citizenship'] && row['Citizenship Country']) {
+          row['Country of Citizenship'] = row['Citizenship Country'];
+        }
+        if (
+          !row['Country code (ISD code for Landline number)'] &&
+          (row['Country code (ISD code for Landline Number)'] || row['Landline ISD Code'])
+        ) {
+          row['Country code (ISD code for Landline number)'] =
+            row['Country code (ISD code for Landline Number)'] || row['Landline ISD Code'];
+        }
+        if (!row['Choose?'] && (row['Choose'] || row['Choose ?'] || row['Choose ? '])) {
+          row['Choose?'] = row['Choose'] || row['Choose ?'] || row['Choose ? '];
         }
 
         // Trim string values to remove accidental whitespace
@@ -161,7 +232,7 @@ class ExcelTestDataManager {
       this.testData[rowIndex]['TestResult'] = testResult.status; // 'PASS' or 'FAIL'
       const errorText = testResult.errorMessage || '';
       this.testData[rowIndex]['ActualError'] = errorText;
-      this.testData[rowIndex]['ExecutedAt'] = new Date().toISOString();
+      this.testData[rowIndex]['ExecutedAt'] = ExcelTestDataManager.formatExecutedAtTimestamp();
 
       console.log(`✅ Row ${rowIndex + 1} Updated - Status: ${testResult.status}, Error: ${testResult.errorMessage || 'None'}`);
       return true;
@@ -175,13 +246,14 @@ class ExcelTestDataManager {
   async writeResultsToExcel() {
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
     const maxAttempts = 5;
-    // Prepare workbook once so fallback can reuse it if needed
-    const newWorksheet = xlsx.utils.json_to_sheet(this.testData);
-    const newWorkbook = xlsx.utils.book_new();
-    xlsx.utils.book_append_sheet(newWorkbook, newWorksheet, this.workbook.SheetNames[0]);
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
+        const mergedRows = this.mergeRowsWithExistingOutput(this.testData);
+        const newWorksheet = xlsx.utils.json_to_sheet(mergedRows);
+        const newWorkbook = xlsx.utils.book_new();
+        xlsx.utils.book_append_sheet(newWorkbook, newWorksheet, this.workbook.SheetNames[0]);
+
         // Write to primary results file
         xlsx.writeFile(newWorkbook, this.outputFilePath);
         console.log(`✅ Results written to: ${this.outputFilePath}`);
@@ -206,6 +278,59 @@ class ExcelTestDataManager {
     return false;
   }
 
+  loadRowsFromWorkbook(filePath) {
+    try {
+      if (!filePath || !fs.existsSync(filePath)) {
+        return [];
+      }
+
+      const workbook = xlsx.readFile(filePath);
+      const sheetName = workbook.SheetNames[0];
+      if (!sheetName) {
+        return [];
+      }
+
+      return xlsx.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: '' });
+    } catch (error) {
+      console.log(`⚠️ Could not load existing output workbook for merge: ${error.message}`);
+      return [];
+    }
+  }
+
+  mergeRowsWithExistingOutput(currentRows) {
+    const rows = Array.isArray(currentRows) ? currentRows : [];
+    const existingRows = this.loadRowsFromWorkbook(this.outputFilePath);
+
+    if (!existingRows.length) {
+      return rows;
+    }
+
+    const maxRows = Math.max(rows.length, existingRows.length);
+    const mergedRows = [];
+
+    for (let index = 0; index < maxRows; index += 1) {
+      const currentRow = rows[index] || {};
+      const existingRow = existingRows[index] || {};
+      const mergedRow = {
+        ...existingRow,
+        ...currentRow,
+      };
+
+      for (const columnName of ExcelTestDataManager.PERSISTED_RESULT_COLUMNS) {
+        if (
+          ExcelTestDataManager.isBlankCellValue(currentRow[columnName]) &&
+          !ExcelTestDataManager.isBlankCellValue(existingRow[columnName])
+        ) {
+          mergedRow[columnName] = existingRow[columnName];
+        }
+      }
+
+      mergedRows.push(mergedRow);
+    }
+
+    return mergedRows;
+  }
+
   // Build test data object from row
   buildTestDataObject(row) {
     return {
@@ -215,10 +340,13 @@ class ExcelTestDataManager {
       title: row['Title'] || '',
       lastName: row['Last_name'] || '',
       firstName: row['First_name'] || '',
+        middleName: row['Middle_name'] || '',
       dob: row['DOB'] || row['DateOfBirth'] || '',
       email: row['Email_ID'] || '',
       mobileNumber: String(row['Mobile_Number'] || ''),
       consent: row['Consent'] || false,
+        submissionMethod: row['Submission_Method'] || '',
+        submissionOption: row['Submission_Option'] || '',
       
       // Registered Office Address (Communication Address)
       regAddress: {
@@ -240,21 +368,66 @@ class ExcelTestDataManager {
         addr2: row['O_addr2'] || '',
         addr3: row['O_addr3'] || '',
         addr4: row['O_addr4'] || '',
-        town: row['O_town'] || '',
+        town: row['O_town'] || row['O_District'] || '',
         country: row['O_Country_Name'] || '',
         state: row['O_state'] || '',
         pincode: row['O_PinCode'] || '',
         zipCode: row['O_Zip Code'] || ''
       },
 
+      // Individual 49A-specific details
+      individual49A: {
+        aadhaarFirstEight: row['Enter Aadhaar first eight digits.'] || '',
+        aadhaarLastFour: row['Enter last four digits of Aadhaar'] || '',
+        aadhaarName: row['Name as per Aadhaar'] || '',
+        gender: row['Gender'] || '',
+        singleParentFlag: row['Single parent flag'] || '',
+        singleParentNameSelection:
+          row['Please select the name to be input for single parent(Mother/Father)'] || '',
+        father: {
+          firstName: row['Father First name'] || '',
+          middleName: row['Father Middle name'] || '',
+          lastName: row['Father Last name'] || ''
+        },
+        mother: {
+          firstName: row['Mother first name'] || '',
+          middleName: row['Mother middle name'] || '',
+          lastName: row['Mother last name'] || ''
+        },
+        parentNameOnCard: row["Select parent's name to be printed on the PAN Card"] || '',
+        communicationAddressType: row['Add_of_com'] || '',
+        residentialStatus: row['Residential Status'] || '',
+        passportNumber: row['Passport Number'] || '',
+        taxpayerIdentificationNumber:
+          row['Taxpayer Identification Number in the country of residence'] ||
+          row['Taxpayer Identification Number'] ||
+          row['TIN'] ||
+          '',
+      },
+
+      // Residence Address
+      residenceAddress: {
+        addr1: row['R_addr1'] || '',
+        addr2: row['R_addr2'] || '',
+        addr3: row['R_addr3'] || '',
+        addr4: row['R_addr4'] || '',
+        town: row['R_District'] || row['R_town'] || '',
+        country: row['R_Country_Name'] || '',
+        state: row['R_state'] || '',
+        pincode: row['R_PinCode'] || '',
+        zipCode: row['R_Zip Code'] || ''
+      },
+
       // Telephone Details
       telephone: {
-        // For 49AA flows, the landline ISD is stored under
-        // "Country code (ISD code for Landline number)". Fall back
-        // to the legacy Country_Code header used in older sheets.
+        // Main telephone country code / ISD (top dropdown) comes from
+        // the Country_Code column (AH). The separate landline-specific
+        // dropdown is mapped below from its dedicated header (AJ).
         countryCode:
-          row['Country code (ISD code for Landline number)'] ||
           row['Country_Code'] ||
+          '',
+        landlineCountryCode:
+          row['Country code (ISD code for Landline number)'] ||
           '',
         areaSTDCode: row['Area_STD Code'] || '',
         // Landline test data:
@@ -269,9 +442,10 @@ class ExcelTestDataManager {
         landline:
           row['Landline_Number'] ||
           row['Landline Number'] ||
-          row['Appointing Representative Assessee?'] ||
           '',
-        email: row['Email_ID'] || ''
+        // The main application form pre-fills #email_id as readonly,
+        // so the post-token telephone section must ignore Excel Email_ID.
+        email: row['Email_ID_1'] || ''
       },
 
       // Representative Authority
@@ -280,6 +454,7 @@ class ExcelTestDataManager {
         // header "RA_PAN" (currently column AN in your sheet).
         pan: row['RA_PAN'] || '',
         aadhaar: row['RA_Aadhaar'] || '',
+        choose: row['Choose?'] || row['Choose'] || '',
         firstName: row['RA_First_Name'] || row['RA_First Name'] || '',
         middleName: row['RA_Middle_Name'] || row['RA_Middle Name'] || '',
         lastName: row['RA_Last_Name'] || '',
@@ -304,7 +479,8 @@ class ExcelTestDataManager {
           town: row['Town/City/District (RA)'] || row['RA City'] || '',
           country: row['Country Name (RA)'] || '',
           state: row['State/Union Territory (RA)'] || '',
-          pincode: row['Pin Code (RA)'] || row['RA PIN Code'] || ''
+          pincode: row['Pin Code (RA)'] || row['RA PIN Code'] || '',
+          zipCode: row['Zip Code (RA)'] || row['RA Zip Code'] || ''
         },
         telephone: {
           countryCode: row['Country code (ISD code) (RA)'] || '',
@@ -319,24 +495,36 @@ class ExcelTestDataManager {
 
       // Other Details
       // 49AA-specific identifiers
-      tinNumber: row['Taxpayer Identification Number'] || row['TIN'] || '',
+      tinNumber:
+        row['Taxpayer Identification Number in the country of residence'] ||
+        row['Taxpayer Identification Number'] ||
+        row['TIN'] ||
+        '',
       countryOfCitizenship: row['Country of Citizenship'] || '',
       regNumber: row['Reg_no'] || '',
       incomeCheckbox: row['Income_checkbox'] || false,
       addComm: row['Add_of_com'] || false,
       appointingRepresentative: row['AppointingRepresentative'] || false,
+      appointingRepresentativeRaw:
+        row['Appointing Representative Assessee?'] || row['AppointingRepresentative'] || '',
+      physicalPanCardRequired:
+        row['Whether Physical PAN Card is required?'] ||
+        row['Choose from the options below'] ||
+        row['Choose from the options below*'] ||
+        '',
       areaCode: row['Area code'] || '',
       aoType: row['AO type'] || '',
       rangeCode: row['Range code'] || '',
       aoNumber: row['AO No.'] || '',
-      poi: row['Proof of identity'] || '',
-      poa: row['Proof of address'] || '',
+      poi: row['Proof of identity_1'] || row['Proof of identity'] || '',
+      poa: row['Proof of address_1'] || row['Proof of address'] || '',
       pob: row['Proof of date of birth'] || '',
       
       // Declaration
       declarationName: row['Declaration Name'] || '',
       declaration: row['Declaration'] || '',
       place: row['Place'] || '',
+      declarationDate: row['date'] || row['Date'] || '',
       name: row['Name'] || '',
       designation: row['Designation'] || ''
     };

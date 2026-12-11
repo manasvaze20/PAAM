@@ -24,6 +24,13 @@ const FIELD_FILTER_ALIASES = {
   ],
 };
 
+// These legacy 49AA fields are no longer present in the latest UI.
+// Keep them out of the generated test set even if older Excel sheets
+// still contain rows for them.
+const REMOVED_49AA_FIELDS = new Set([
+  "Country of Citizenship",
+]);
+
 // Optional per-run overrides so different Playwright processes can
 // safely write to separate Excel files and/or focus on specific
 // Test_case_no ranges without changing core logic.
@@ -104,6 +111,18 @@ try {
     });
     console.log(
       `🎯 TC RANGE: keeping ${mapped.length} of ${beforeRange} rows within [${tcMin ?? "-∞"}, ${tcMax ?? "+∞"}]`
+    );
+  }
+
+  const beforeRemovedFieldFilter = mapped.length;
+  mapped = mapped.filter(
+    (r) => !REMOVED_49AA_FIELDS.has((r["Field"] || "").toString().trim())
+  );
+  if (mapped.length !== beforeRemovedFieldFilter) {
+    console.log(
+      `🧹 49AA FLOW UPDATE: ignoring ${beforeRemovedFieldFilter - mapped.length} row(s) for removed field(s): ${Array.from(
+        REMOVED_49AA_FIELDS
+      ).join(", ")}`
     );
   }
 
@@ -235,8 +254,6 @@ function getFieldValue(currentFieldName, testDataObject) {
     case "TIN":
     case "Taxpayer Identification Number":
       return testDataObject && testDataObject.tinNumber;
-    case "Country of Citizenship":
-      return testDataObject && testDataObject.countryOfCitizenship;
     default:
       return null;
   }
@@ -968,7 +985,7 @@ test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
 
           console.log("  ✓ Telephone details filled");
 
-          // ==================== STEP 6A: TIN & COUNTRY OF CITIZENSHIP (49AA) ====================
+          // ==================== STEP 6A: TIN DETAILS (49AA) ====================
           // These controls live on the same page as telephone and RA
           // details, *after* token navigation. Populate them here so
           // the original basic-contact flow remains unchanged.
@@ -979,12 +996,9 @@ test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
           const isTinBlank = !tinValue && tinValue !== 0;
 
           lastDialogMessage = null;
-          await form.fillTinAndCitizenship(
-            testDataObject.tinNumber,
-            testDataObject.countryOfCitizenship
-          );
+          await form.fillTinAndCitizenship(testDataObject.tinNumber, null);
 
-          // After filling TIN & Citizenship, check for validation
+          // After filling TIN, check for validation
           // errors and apply early-exit logic for TIN test cases,
           // using the value sourced from column AN.
           try {

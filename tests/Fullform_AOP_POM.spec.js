@@ -293,6 +293,7 @@ test.describe('NSDL PAN Application - Non-Individual (AOP) Form Automation', () 
 
             await form.fillApplicantDetails({
               eVerification: true,
+              category: testDataObject.category,
               epan: true,
               regNumber: testDataObject.regNumber
             });

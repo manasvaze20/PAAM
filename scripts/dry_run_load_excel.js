@@ -1,10 +1,10 @@
 const ExcelTestDataManager = require('../pages/ExcelTestDataManager');
 
-const INPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
+const INPUT_EXCEL_FILE = './testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx';
 
 (async () => {
   try {
-    const mgr = new ExcelTestDataManager(INPUT_EXCEL_FILE, './data/dry_run_output.xlsx');
+    const mgr = new ExcelTestDataManager(INPUT_EXCEL_FILE, './output excel/dry_run_output.xlsx');
     const data = mgr.loadTestData();
     console.log(`\n✅ Loaded ${data.length} rows from ${INPUT_EXCEL_FILE}\n`);
 

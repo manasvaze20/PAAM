@@ -24,7 +24,10 @@ class ExcelTestDataManager {
     return [
       'TestResult',
       'ActualError',
+      'Expected_Result',
+      'Assertion',
       'ExecutedAt',
+      'Token_Number',
       'Acknowledgement_Number',
       'Downloaded_PDF_Path'
     ];

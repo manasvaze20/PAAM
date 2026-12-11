@@ -1,27 +1,22 @@
-import { defineConfig, devices } from '@playwright/test';
+// @ts-check
+const { defineConfig } = require("@playwright/test");
 
-const config = ({
-testDir: './tests',
-timeout : 30*60*1000, // 30 minutes to allow full dry-run of 672 rows
-expect : {
-timeout: 40*1000,
-},
-reporter : 'html',
- use: {
-
-  browserName : 'chromium'
- },
- use: {
-    // Other shared options (e.g., baseURL, headless, viewport)...
-   baseURL: 'https://172.19.75.207/paam/endUserRegisterContact.html',
-    ignoreHTTPSErrors: true, // This ignores HTTPS errors during navigation
-    // Trace configuration, etc.
-    trace: 'off',
-    screenshots:'on',
-    video:'off',
-
+module.exports = defineConfig({
+  testDir: "./tests",
+  timeout: 30 * 60 * 1000, // 30 minutes per test case (full PAN flow incl. payment)
+  expect: {
+    timeout: 40 * 1000,
   },
-
-
+  // list: console progress · html: playwright-report/ · mis-reporter: MIS HTML report,
+  // run summary and merged output Excel in "output excel/MIS/<spec>_<date>/" after every run.
+  // A --reporter option on the command line replaces these; add ./reporters/mis-reporter.js to it to keep the MIS.
+  reporter: [["list"], ["html", { open: "never" }], ["./reporters/mis-reporter.js"]],
+  use: {
+    browserName: "chromium",
+    baseURL: "https://172.19.75.207/paam/endUserRegisterContact.html",
+    ignoreHTTPSErrors: true, // self-signed UAT certificate
+    trace: "off",
+    screenshot: "only-on-failure",
+    video: "off",
+  },
 });
-module.exports = config

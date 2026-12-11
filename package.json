@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:sanity": "playwright test tests/SanityFlows --workers=1 --headed",
+    "mis": "node scripts/mis-report.js",
+    "mis:recover": "node scripts/mis-report.js --recover",
+    "test-cases": "node scripts/generate-test-cases.js",
+    "test-cases:check": "node scripts/generate-test-cases.js --check"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,6 +19,7 @@
     "@types/node": "^25.0.9"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
     "pdfjs-dist": "^5.5.207",
     "xlsx": "^0.18.5"
   }

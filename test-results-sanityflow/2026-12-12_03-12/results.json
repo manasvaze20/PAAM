@@ -1,0 +1,2860 @@
+{
+ "meta": {
+  "title": "SanityFlow Run: New Non-Individual Foreign 49AA (Form 96)",
+  "pageTitle": "SanityFlow UAT Run MIS",
+  "eyebrow": "NSDL PAAM · PAN application · SanityFlow · UAT",
+  "environment": "UAT (172.19.75.207/paam)",
+  "scope": "72 SanityFlow test cases (AckGen-Fullform49AANonIndividual 72)",
+  "scopeShort": "SanityFlow test cases",
+  "execution": "Playwright, Chromium headed, 1 worker, started from the terminal",
+  "skipNote": "Not run (the run was stopped before this test)",
+  "verdictNote": "",
+  "causeNote": "Each test asserts its Excel \"Expected Error message\" (acknowledgement number generated).",
+  "reportBase": "SanityFlow_UAT",
+  "rerunNote": "(the rerun is stored in its own folder in test-results-sanityflow)",
+  "footer": [],
+  "period": "12 Dec 2026"
+ },
+ "runs": [
+  {
+   "log": "npx playwright test tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js --headed --workers=1",
+   "started": "12 Dec 2026, 03:12",
+   "startedISO": "2026-12-11T21:42:22.000Z",
+   "day": "12 Dec",
+   "stamp": "2026-12-12",
+   "durationMin": 21.4,
+   "scope": "All 72 test cases in scope",
+   "label": "SanityFlow run",
+   "note": "Run stopped after 14 of 72 test cases (interrupted)",
+   "parsed": "run-0/parsed.json",
+   "outputExcel": [
+    "run-0/output-excel/FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx"
+   ],
+   "evidence": "run-0/evidence/"
+  }
+ ],
+ "rows": [
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_01",
+   "id": "AOP_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137863"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    102
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 2
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137863"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_02",
+   "id": "AOP_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137874"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 3
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137874"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_03",
+   "id": "AOP_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137885"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 4
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137885"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_04",
+   "id": "AOP_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137896"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 5
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137896"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_05",
+   "id": "AOP_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Failed"
+   ],
+   "reasons": [
+    "The flow stopped before the expected result could be checked: Exception: Confirmation page loaded without usable confirm control. URL: https://172.19.75.207/paam/fullFormSave.html?ID=-400550643 Visibl"
+   ],
+   "causes": [
+    "Investigate"
+   ],
+   "wheres": [
+    "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2416"
+   ],
+   "actuals": [
+    "Exception: Confirmation page loaded without usable confirm control. URL: https://172.19.75.207/paam/fullFormSave.html?ID=-400550643 Visible controls: [{\"id\":\"saveForm\",\"name\":\"formAction\",\"type\":\"submit\",\"text\":\"Save Draft\"},{\"id\":\"\",\"name\":\"\",\"type\":\"a\",\"text\":\"Back\"},{\"id\":\"\",\"name\":\"\",\"type\":\"a\",\"text\":\"Next\"}]"
+   ],
+   "evidence": [
+    "run-0/evidence/AOP_AOP_TC_05"
+   ],
+   "durations": [
+    138
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 6
+    }
+   ],
+   "final": "Failed",
+   "lastActual": "Exception: Confirmation page loaded without usable confirm control. URL: https://172.19.75.207/paam/fullFormSave.html?ID=-400550643 Visible controls: [{\"id\":\"saveForm\",\"name\":\"formAction\",\"type\":\"submit\",\"text\":\"Save Draft\"},{\"id\":\"\",\"name\":\"\",\"type\":\"a\",\"text\":\"Back\"},{\"id\":\"\",\"name\":\"\",\"type\":\"a\",\"text\":\"Next\"}]"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_06",
+   "id": "AOP_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137900"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    90
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 7
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137900"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_07",
+   "id": "AOP_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137911"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 8
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137911"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AOP|AOP_TC_08",
+   "id": "AOP_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AOP",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "AOP",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137922"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 9
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137922"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_01",
+   "id": "BOI_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137933"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    90
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 10
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137933"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_02",
+   "id": "BOI_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137944"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 11
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137944"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_03",
+   "id": "BOI_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137955"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 12
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137955"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_04",
+   "id": "BOI_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Failed"
+   ],
+   "reasons": [
+    "Timed out waiting for a page element"
+   ],
+   "causes": [
+    "Investigate"
+   ],
+   "wheres": [
+    "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2453"
+   ],
+   "actuals": [
+    "Exception: locator.click: Timeout 20000ms exceeded."
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    102
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 13
+    }
+   ],
+   "final": "Failed",
+   "lastActual": "Exception: locator.click: Timeout 20000ms exceeded."
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_05",
+   "id": "BOI_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137970"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    84
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 14
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137970"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_06",
+   "id": "BOI_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Passed"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    "Acknowledgement generated: 882016100137981"
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    90
+   ],
+   "outputs": [
+    {
+     "file": "FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx",
+     "row": 15
+    }
+   ],
+   "final": "Passed",
+   "lastActual": "Acknowledgement generated: 882016100137981"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_07",
+   "id": "BOI_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|BOI|BOI_TC_08",
+   "id": "BOI_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "BOI",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "BOI",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_01",
+   "id": "TRUST_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_02",
+   "id": "TRUST_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_03",
+   "id": "TRUST_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_04",
+   "id": "TRUST_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_05",
+   "id": "TRUST_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_06",
+   "id": "TRUST_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_07",
+   "id": "TRUST_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|TRUST|TRUST_TC_08",
+   "id": "TRUST_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "TRUST",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "TRUST",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_01",
+   "id": "HUF_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_02",
+   "id": "HUF_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_03",
+   "id": "HUF_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_04",
+   "id": "HUF_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_05",
+   "id": "HUF_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_06",
+   "id": "HUF_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_07",
+   "id": "HUF_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|HUF|HUF_TC_08",
+   "id": "HUF_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "HUF",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "HUF",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_01",
+   "id": "AJP_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_02",
+   "id": "AJP_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_03",
+   "id": "AJP_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_04",
+   "id": "AJP_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_05",
+   "id": "AJP_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_06",
+   "id": "AJP_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_07",
+   "id": "AJP_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|AJP|AJP_TC_08",
+   "id": "AJP_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "AJP",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "AJP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_01",
+   "id": "LA_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_02",
+   "id": "LA_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_03",
+   "id": "LA_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_04",
+   "id": "LA_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_05",
+   "id": "LA_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_06",
+   "id": "LA_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_07",
+   "id": "LA_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LA|LA_TC_08",
+   "id": "LA_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LA",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "LA",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_01",
+   "id": "LLP_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_02",
+   "id": "LLP_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_03",
+   "id": "LLP_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_04",
+   "id": "LLP_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_05",
+   "id": "LLP_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_06",
+   "id": "LLP_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_07",
+   "id": "LLP_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|LLP|LLP_TC_08",
+   "id": "LLP_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "LLP",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "LLP",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 58)",
+   "id": "GOV_TC_01 (row 58)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 59)",
+   "id": "GOV_TC_01 (row 59)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 60)",
+   "id": "GOV_TC_01 (row 60)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 61)",
+   "id": "GOV_TC_01 (row 61)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 62)",
+   "id": "GOV_TC_01 (row 62)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 63)",
+   "id": "GOV_TC_01 (row 63)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 64)",
+   "id": "GOV_TC_01 (row 64)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|GOV|GOV_TC_01 (row 65)",
+   "id": "GOV_TC_01 (row 65)",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "GOV",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "GOV",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_01",
+   "id": "FIRM_TC_01",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "RA-Aadhaar and Source of Income - Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_02",
+   "id": "FIRM_TC_02",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "RA-PAN and Source of income - House property",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_03",
+   "id": "FIRM_TC_03",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "RA-Aadhaar and Source of income - No Income",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_04",
+   "id": "FIRM_TC_04",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_05",
+   "id": "FIRM_TC_05",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "Address of communication is Office (Indian) Capital Gains - RA-PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_06",
+   "id": "FIRM_TC_06",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "Address of communication is RA (Indian)/ RA_PAN",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_07",
+   "id": "FIRM_TC_07",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "Address of communication is Communication(Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  },
+  {
+   "key": "AckGen-Fullform49AANonIndividual|FIRM|FIRM_TC_08",
+   "id": "FIRM_TC_08",
+   "spec": "AckGen-Fullform49AANonIndividual",
+   "specPath": "tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js",
+   "block": "FIRM",
+   "title": "Address of communication is Office (Foreign)",
+   "expected": "Acknowledge number should be generated",
+   "login": "FIRM",
+   "customer": "",
+   "results": [
+    "Skipped"
+   ],
+   "reasons": [
+    ""
+   ],
+   "causes": [
+    ""
+   ],
+   "wheres": [
+    ""
+   ],
+   "actuals": [
+    ""
+   ],
+   "evidence": [
+    ""
+   ],
+   "durations": [
+    0
+   ],
+   "outputs": [
+    null
+   ],
+   "final": "Skipped",
+   "lastActual": "",
+   "skipRun": 0,
+   "skipNote": "Not run (the run was stopped before this test)"
+  }
+ ]
+}

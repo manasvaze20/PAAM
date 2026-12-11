@@ -7,7 +7,7 @@ async function loadExcelData(filePath) {
   const worksheet = workbook.Sheets[sheetName];
   return XLSX.utils.sheet_to_json(worksheet);
 }
-const excelPath = "data/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
+const excelPath = "testdata/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
 
 test.describe('Fullform Tests', () => {
   //0Dynamic tests per Excel row

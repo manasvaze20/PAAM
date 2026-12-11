@@ -2,8 +2,8 @@ const path = require('path');
 const ExcelTestDataManager = require('../pages/ExcelTestDataManager');
 
 // Build absolute paths so the script can be run from project root
-const INPUT_EXCEL_FILE = path.join(__dirname, '..', 'data', 'FullForm_Non_Individual_AOP-(49A).xlsx');
-const OUTPUT_EXCEL_FILE = path.join(__dirname, '..', 'data', 'FullForm_Non_Individual_AOP_Results_sample.xlsx');
+const INPUT_EXCEL_FILE = path.join(__dirname, '..', 'testdata', 'New Non-individual (Form 94)', 'FullForm_Non_Individual_AOP-(49A).xlsx');
+const OUTPUT_EXCEL_FILE = path.join(__dirname, '..', 'output excel', 'FullForm_Non_Individual_AOP_Results_sample.xlsx');
 
 (function main() {
   try {

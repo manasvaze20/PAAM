@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const xlsx = require('xlsx');
 
-const workbook = xlsx.readFile('./data/FullForm_Non_Individual_AOP-(49A).xlsx');
+const workbook = xlsx.readFile('./testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx');
 const sheetName = workbook.SheetNames[0];
 const sheet = workbook.Sheets[sheetName];
 const data = xlsx.utils.sheet_to_json(sheet);

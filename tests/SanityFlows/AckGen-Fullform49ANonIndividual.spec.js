@@ -1,66 +1,15 @@
-const { test, expect } = require("@playwright/test");
-const PANApplicationForm = require("../pages/PANApplicationForm");
-const ExcelTestDataManager = require("../pages/ExcelTestDataManager");
+const { test } = require("@playwright/test");
+const PANApplicationForm = require("../../pages/PANApplicationForm");
+const ExcelTestDataManager = require("../../pages/ExcelTestDataManager");
+const { expect, createTestCases } = require("../../utils/testCases");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const xlsx = require("xlsx");
 
-function buildStableRunOutputPath(baseFilePath) {
-  const resolvedBasePath = path.resolve(baseFilePath);
-  const parsedPath = path.parse(resolvedBasePath);
-  const stateDir = path.join(process.cwd(), "test-results", "run-state");
-  const stateFilePath = path.join(
-    stateDir,
-    `${parsedPath.name.replace(/[^a-z0-9_-]+/gi, "_") || "ackgen"}.json`
-  );
-
-  fs.mkdirSync(stateDir, { recursive: true });
-
-  try {
-    if (fs.existsSync(stateFilePath)) {
-      const state = JSON.parse(fs.readFileSync(stateFilePath, "utf8"));
-      if (
-        state &&
-        state.parentPid === process.ppid &&
-        state.outputFilePath &&
-        path.dirname(state.outputFilePath) === parsedPath.dir
-      ) {
-        return state.outputFilePath;
-      }
-    }
-  } catch (error) {
-    console.log(`⚠️ Could not read run-state file for output path reuse: ${error.message}`);
-  }
-
-  const stableOutputPath = path.join(
-    parsedPath.dir,
-    `${parsedPath.name}_PPID${process.ppid}${parsedPath.ext || ".xlsx"}`
-  );
-
-  try {
-    fs.writeFileSync(
-      stateFilePath,
-      JSON.stringify(
-        {
-          parentPid: process.ppid,
-          outputFilePath: stableOutputPath,
-          updatedAt: new Date().toISOString(),
-        },
-        null,
-        2
-      )
-    );
-  } catch (error) {
-    console.log(`⚠️ Could not persist run-state output path: ${error.message}`);
-  }
-
-  return stableOutputPath;
-}
-
 // ==================== CONFIGURATION ====================
-const INPUT_EXCEL_FILE = "./data/FullFormACKGEN_Non_Individual_AOP-(49AA).xlsx";
+const INPUT_EXCEL_FILE = "./testdata/SanityFlows/FullFormACKGEN_Non_Individual_AOP-(49A).xlsx";
 
 // Allow running full suite or only specific fields (by Excel 'Field' column)
 const FILTER_FIELDS = process.env.FILTER_FIELDS;
@@ -76,13 +25,6 @@ const FIELD_FILTER_ALIASES = {
     "RA_Landline Number",
   ],
 };
-
-// These legacy 49AA fields are no longer present in the latest UI.
-// Keep them out of the generated test set even if older Excel sheets
-// still contain rows for them.
-const REMOVED_49AA_FIELDS = new Set([
-  "Country of Citizenship",
-]);
 
 // Optional per-run overrides so different Playwright processes can
 // safely write to separate Excel files and/or focus on specific
@@ -100,9 +42,12 @@ if (HUF_TC_MAX && !Number.isNaN(Number(HUF_TC_MAX))) {
 
 // For this run, always emit to a NEW Excel file so prior
 // consolidated results remain untouched.
-let OUTPUT_EXCEL_FILE = buildStableRunOutputPath(
-  "./data/FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run.xlsx"
-);
+const runTag = new Date().toISOString().replace(/[:.]/g, "-").split("T");
+const runDate = runTag[0];
+const runTime = (runTag[1] || "").slice(0, 8).replace(/-/g, "");
+const RUN_SUFFIX = `${runDate}_${runTime}`;
+
+let OUTPUT_EXCEL_FILE = `./output excel/FullFormACKGEN_Non_Individual_AOP_Results_Run_${RUN_SUFFIX}.xlsx`;
 if (FILTER_FIELDS && typeof FILTER_FIELDS === "string" && FILTER_FIELDS.trim()) {
   let safeSuffix = FILTER_FIELDS
     .split(",")
@@ -121,9 +66,7 @@ if (FILTER_FIELDS && typeof FILTER_FIELDS === "string" && FILTER_FIELDS.trim()) 
   }
 
   if (safeSuffix) {
-    OUTPUT_EXCEL_FILE = buildStableRunOutputPath(
-      `./data/FullFormACKGEN_Non_Individual_AOP_49AA_Results_${safeSuffix}.xlsx`
-    );
+    OUTPUT_EXCEL_FILE = `./output excel/FullFormACKGEN_Non_Individual_AOP_Results_${safeSuffix}.xlsx`;
   }
 }
 
@@ -180,18 +123,6 @@ try {
     );
   }
 
-  const beforeRemovedFieldFilter = mapped.length;
-  mapped = mapped.filter(
-    (r) => !REMOVED_49AA_FIELDS.has((r["Field"] || "").toString().trim())
-  );
-  if (mapped.length !== beforeRemovedFieldFilter) {
-    console.log(
-      `🧹 49AA FLOW UPDATE: ignoring ${beforeRemovedFieldFilter - mapped.length} row(s) for removed field(s): ${Array.from(
-        REMOVED_49AA_FIELDS
-      ).join(", ")}`
-    );
-  }
-
   // Apply optional field filter on top of resume logic
   if (FILTER_FIELDS && typeof FILTER_FIELDS === "string" && FILTER_FIELDS.trim()) {
     const rawWanted = FILTER_FIELDS.split(",").map((s) => s.trim());
@@ -236,10 +167,7 @@ const COMM_FIELDS = [
   "Communication Zip Code",
 ];
 
-const TELEPHONE_FIELDS = [
-  "Country code (ISD code for Landline number)",
-  "Landline Number",
-];
+const TELEPHONE_FIELDS = ["Landline Number"];
 
 const RA_FIELDS = [
   "RA_Area / STD Code",
@@ -285,8 +213,6 @@ function getFieldValue(currentFieldName, testDataObject) {
       return regAddress && regAddress.pincode;
     case "Communication Zip Code":
       return regAddress && regAddress.zipCode;
-    case "Country code (ISD code for Landline number)":
-      return telephone && telephone.landlineCountryCode;
     case "Landline Number":
       return telephone && telephone.landline;
     case "RA_Area / STD Code":
@@ -322,10 +248,6 @@ function getFieldValue(currentFieldName, testDataObject) {
       return ra && ra.middleName;
     case "RA_PAN":
       return ra && ra.pan;
-    case "TIN":
-    case "Taxpayer Identification Number":
-    case "Taxpayer Identification Number ":
-      return testDataObject && testDataObject.tinNumber;
     default:
       return null;
   }
@@ -561,7 +483,7 @@ async function extractAcknowledgementNumberFromPdf(pdfPath, dobValue) {
   const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const fileData = new Uint8Array(fs.readFileSync(pdfPath));
   const standardFontDataUrl = `${pathToFileURL(
-    path.resolve(__dirname, "..", "node_modules", "pdfjs-dist", "standard_fonts")
+    path.resolve(__dirname, "..", "..", "node_modules", "pdfjs-dist", "standard_fonts")
   ).href}/`;
   const loadingTask = pdfjsLib.getDocument({
     data: fileData,
@@ -842,7 +764,8 @@ async function advancePastConfirmationStep(page, index) {
     return;
   }
 
-  for (let reviewStep = 0; reviewStep < 6; reviewStep += 1) {
+  let stalledNextCount = 0;
+  for (let reviewStep = 0; reviewStep < 20; reviewStep += 1) {
     if (await hasDemandDraftStepAvailable(page)) {
       return;
     }
@@ -851,8 +774,11 @@ async function advancePastConfirmationStep(page, index) {
     if ((await confirmButton.count().catch(() => 0)) > 0) {
       console.log(`ℹ️ HUF_TC${index + 1} clicking #confirmSubmit on confirmation page.`);
       await confirmButton.click({ timeout: 10000 });
-      await page.waitForTimeout(1500);
+      await page.waitForTimeout(1500).catch(() => {});
       if (await hasDemandDraftStepAvailable(page)) {
+        return;
+      }
+      if (page.isClosed()) {
         return;
       }
       if (!/fullFormSave\.html/i.test(page.url())) {
@@ -866,11 +792,44 @@ async function advancePastConfirmationStep(page, index) {
       )
       .first();
     if ((await nextControl.count().catch(() => 0)) > 0) {
+      const beforeUrl = page.url();
       console.log(
         `ℹ️ HUF_TC${index + 1} advancing confirmation review step ${reviewStep + 1} with Next.`
       );
       await nextControl.click({ timeout: 10000 }).catch(() => {});
-      await page.waitForTimeout(1200);
+
+      await Promise.race([
+        page.waitForURL((url) => !/fullFormSave\.html/i.test(url.toString()), {
+          timeout: 2500,
+        }).catch(() => {}),
+        page.waitForTimeout(1200).catch(() => {}),
+      ]);
+
+      if (page.isClosed()) {
+        return;
+      }
+
+      if (await hasDemandDraftStepAvailable(page)) {
+        return;
+      }
+
+      if (!/fullFormSave\.html/i.test(page.url())) {
+        return;
+      }
+
+      if (page.url() === beforeUrl) {
+        stalledNextCount += 1;
+      } else {
+        stalledNextCount = 0;
+      }
+
+      if (stalledNextCount >= 3) {
+        console.log(
+          `⚠️ HUF_TC${index + 1} confirmation review appears stalled after repeated Next clicks.`
+        );
+        break;
+      }
+
       continue;
     }
 
@@ -900,9 +859,13 @@ async function advancePastConfirmationStep(page, index) {
       `ℹ️ HUF_TC${index + 1} clicking post-save fallback control: ${selector}`
     );
     await candidate.click({ timeout: 10000 }).catch(() => {});
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1500).catch(() => {});
 
     if (await hasDemandDraftStepAvailable(page)) {
+      return;
+    }
+
+    if (page.isClosed()) {
       return;
     }
 
@@ -964,13 +927,8 @@ async function captureAcknowledgementNumber(page) {
 }
 
 async function downloadAcknowledgementPdf(page, testCaseNo, acknowledgementNumber) {
-  const downloadsDir = path.join(
-    process.cwd(),
-    "test-results",
-    "downloads",
-    "acknowledgements"
-  );
-  fs.mkdirSync(downloadsDir, { recursive: true });
+  // <SanityFlow run folder>/acknowledgements/ (test-results-sanityflow/<yyyy-mm-dd_HH-MM>/acknowledgements/)
+  const downloadsDir = require("../../utils/mis/lib").ackPdfDir();
 
   await page.waitForTimeout(3000);
   const downloadButton = page
@@ -1004,13 +962,11 @@ async function downloadAcknowledgementPdf(page, testCaseNo, acknowledgementNumbe
 // Run all tests in this file in parallel across workers.
 test.describe.configure({ mode: "parallel" });
 
-test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
-  testData.forEach((row, index) => {
-    test(
-      `HUF_TC${index + 1} - ${(row["Field"] || "").toString().trim()} - ${
-        row["Test_case_no"] || "Test Case"
-      }`,
-      async ({ page }) => {
+// ==================== TEST CASE FLOW ====================
+// Runs one Excel row through the application flow and records the actual
+// result (TestResult / ActualError / Token / Acknowledgement) for that row.
+// The test cases below call it and then assert the expected result.
+async function executeTestCase(page, row, index) {
         let testResult = {
           status: "FAIL",
           errorMessage: "",
@@ -1399,9 +1355,13 @@ test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
           const normalizedCategory = String(testDataObject.category || "")
             .trim()
             .toUpperCase();
-          const skipRegNumber =
-            normalizedCategory === "GOVERNMENT" ||
-            normalizedCategory === "LOCAL AUTHORITY";
+          const skipRegNumberCategories = new Set([
+            "GOVERNMENT",
+            "LOCAL AUTHORITY",
+            "HUF",
+            "HINDU UNDIVIDED FAMILY",
+          ]);
+          const skipRegNumber = skipRegNumberCategories.has(normalizedCategory);
 
           if (!skipRegNumber && testDataObject.regNumber) {
             const regNumberValue = String(testDataObject.regNumber).trim();
@@ -1737,85 +1697,6 @@ test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
           }
 
           console.log("  ✓ Telephone details filled");
-
-          // ==================== STEP 6A: TIN DETAILS (49AA) ====================
-          const tinValue = getFieldValue(currentFieldName, testDataObject);
-          const isTinField =
-            currentFieldName === "TIN" ||
-            currentFieldName === "Taxpayer Identification Number" ||
-            currentFieldName === "Taxpayer Identification Number ";
-          const isTinBlank = !tinValue && tinValue !== 0;
-
-          lastDialogMessage = null;
-          await form.fillTinAndCitizenship(testDataObject.tinNumber, null);
-
-          try {
-            await page.waitForTimeout(800);
-          } catch (e) {
-            const msg = (e && e.message) || String(e);
-            if (
-              msg.includes("Target page, context or browser has been closed") ||
-              msg.toLowerCase().includes("page closed")
-            ) {
-              const envMsg =
-                "ENV: browser closed before TIN validation; field validation not executed";
-              console.log(
-                `⚠️ ${envMsg} for HUF_TC${index + 1} (Field: ${currentFieldName}) -> ${msg}`
-              );
-              testResult.status = "PASS";
-              testResult.errorMessage = envMsg;
-              dataManager.updateTestResult(excelRowIndex, testResult);
-              return;
-            }
-            throw e;
-          }
-
-          if (lastDialogMessage) {
-            const msg = `Dialog: ${lastDialogMessage}`;
-            console.log(`❌ HUF_TC${index + 1} TIN dialog error - ${msg}`);
-            await form.captureScreenshot(testDataObject.testCaseNo, "tin-dialog");
-
-            if (isTinField && !isTinBlank) {
-              testResult.status = "PASS";
-              testResult.errorMessage = msg;
-              dataManager.updateTestResult(excelRowIndex, testResult);
-              return;
-            }
-
-            testResult.status = "FAIL";
-            testResult.errorMessage = msg;
-            dataManager.updateTestResult(excelRowIndex, testResult);
-            return;
-          }
-
-          const inlineTinError = await form.captureInlineErrors(500);
-          if (inlineTinError) {
-            const msg = `Inline: ${inlineTinError}`;
-            console.log(`❌ HUF_TC${index + 1} TIN inline error - ${msg}`);
-            await form.captureScreenshot(testDataObject.testCaseNo, "tin-inline");
-
-            if (isTinField && !isTinBlank) {
-              testResult.status = "PASS";
-              testResult.errorMessage = msg;
-              dataManager.updateTestResult(excelRowIndex, testResult);
-              return;
-            }
-
-            testResult.status = "FAIL";
-            testResult.errorMessage = msg;
-            dataManager.updateTestResult(excelRowIndex, testResult);
-            return;
-          }
-
-          if (isTinField && !isTinBlank) {
-            console.log(
-              `✅ HUF_TC${index + 1} ${currentFieldName} field accepts the data`
-            );
-            testResult.status = "PASS";
-            testResult.errorMessage = "Field accepts the data";
-            dataManager.updateTestResult(excelRowIndex, testResult);
-            return;
-          }
 
           // ==================== STEP 7: REPRESENTATIVE AUTHORITY (RA) DETAILS ====================
           const raValue = getFieldValue(currentFieldName, testDataObject);
@@ -2372,9 +2253,447 @@ test.describe("NSDL PAN Application - HUF Fullform Field Validations", () => {
           dataManager.updateTestResult(excelRowIndex, testResult);
           throw error;
         }
-      }
-    );
+}
+
+// ==================== TEST CASES ====================
+// One test.describe block per Excel "Field"; one test per Excel row.
+// Each test runs executeTestCase() with the data of its row (runTestCase) and asserts
+// the row's "Expected Error message" (see utils/testCases.js).
+const { selected, runTestCase, coverRemainingRows } = createTestCases({
+  testData,
+  dataManager,
+  execute: executeTestCase,
+  runScopedResults,
+});
+
+test.describe("New Non-Individual 49A (Form 94) - Acknowledgement generation", { tag: "@Ackgen" }, () => {
+  // <generated-test-cases>
+  // Source: testdata/SanityFlows/FullFormACKGEN_Non_Individual_AOP-(49A).xlsx (80 rows, 10 blocks).
+  // Do not edit by hand: change the workbook, then run  node scripts/generate-test-cases.js
+  // Test_case_no repeated in the workbook (told apart by Excel row): AOP_TC_01 x2, AOP_TC_02 x2, AOP_TC_03 x2, AOP_TC_04 x2, AOP_TC_05 x2, AOP_TC_06 x2, AOP_TC_07 x2, AOP_TC_08 x2
+
+  test.describe("AOP", () => {
+    if (selected("AOP_TC_01", { row: 2 })) test("AOP_TC_01 (row 2) - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_01", { row: 2 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_02", { row: 3 })) test("AOP_TC_02 (row 3) - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_02", { row: 3 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_03", { row: 4 })) test("AOP_TC_03 (row 4) - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_03", { row: 4 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_04", { row: 5 })) test("AOP_TC_04 (row 5) - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_04", { row: 5 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_05", { row: 6 })) test("AOP_TC_05 (row 6) - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_05", { row: 6 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_06", { row: 7 })) test("AOP_TC_06 (row 7) - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_06", { row: 7 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_07", { row: 8 })) test("AOP_TC_07 (row 8) - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_07", { row: 8 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_08", { row: 9 })) test("AOP_TC_08 (row 9) - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_08", { row: 9 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
   });
+
+  test.describe("BOI", () => {
+    if (selected("BOI_TC_01")) test("BOI_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_02")) test("BOI_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_03")) test("BOI_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_04")) test("BOI_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_05")) test("BOI_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_06")) test("BOI_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_07")) test("BOI_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("BOI_TC_08")) test("BOI_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "BOI_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("TRUST", () => {
+    if (selected("TRUST_TC_01")) test("TRUST_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_02")) test("TRUST_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_03")) test("TRUST_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_04")) test("TRUST_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_05")) test("TRUST_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_06")) test("TRUST_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_07")) test("TRUST_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("TRUST_TC_08")) test("TRUST_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "TRUST_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("HUF", () => {
+    if (selected("HUF_TC_01")) test("HUF_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_02")) test("HUF_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_03")) test("HUF_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_04")) test("HUF_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_05")) test("HUF_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_06")) test("HUF_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_07")) test("HUF_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("HUF_TC_08")) test("HUF_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "HUF_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("AJP", () => {
+    if (selected("AJP_TC_01")) test("AJP_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_02")) test("AJP_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_03")) test("AJP_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_04")) test("AJP_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_05")) test("AJP_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_06")) test("AJP_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_07")) test("AJP_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AJP_TC_08")) test("AJP_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AJP_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("LA", () => {
+    if (selected("LA_TC_01")) test("LA_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_02")) test("LA_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_03")) test("LA_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_04")) test("LA_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_05")) test("LA_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_06")) test("LA_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_07")) test("LA_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LA_TC_08")) test("LA_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "LA_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("LLP", () => {
+    if (selected("LLP_TC_01")) test("LLP_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_02")) test("LLP_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_03")) test("LLP_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_04")) test("LLP_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_05")) test("LLP_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_06")) test("LLP_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_07")) test("LLP_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("LLP_TC_08")) test("LLP_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "LLP_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("GOV", () => {
+    if (selected("GOV_TC_01")) test("GOV_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_02")) test("GOV_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_03")) test("GOV_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_04")) test("GOV_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_05")) test("GOV_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_06")) test("GOV_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_07")) test("GOV_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("GOV_TC_08")) test("GOV_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "GOV_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("FIRM", () => {
+    if (selected("FIRM_TC_01")) test("FIRM_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_01");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_02")) test("FIRM_TC_02 - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_02");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_03")) test("FIRM_TC_03 - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_03");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_04")) test("FIRM_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_04");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_05")) test("FIRM_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_05");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_06")) test("FIRM_TC_06 - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_06");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_07")) test("FIRM_TC_07 - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_07");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("FIRM_TC_08")) test("FIRM_TC_08 - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "FIRM_TC_08");
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+
+  test.describe("Company", () => {
+    if (selected("AOP_TC_01", { row: 74 })) test("AOP_TC_01 (row 74) - RA-Aadhaar and Source of Income - Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_01", { row: 74 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_02", { row: 75 })) test("AOP_TC_02 (row 75) - RA-PAN and Source of income - House property", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_02", { row: 75 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_03", { row: 76 })) test("AOP_TC_03 (row 76) - RA-Aadhaar and Source of income - No Income", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_03", { row: 76 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_04", { row: 77 })) test("AOP_TC_04 (row 77) - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_04", { row: 77 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_05", { row: 78 })) test("AOP_TC_05 (row 78) - Address of communication is Office (Indian) Capital Gains - RA-PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_05", { row: 78 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_06", { row: 79 })) test("AOP_TC_06 (row 79) - Address of communication is RA (Indian)/ RA_PAN", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_06", { row: 79 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_07", { row: 80 })) test("AOP_TC_07 (row 80) - Address of communication is Communication(Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_07", { row: 80 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+
+    if (selected("AOP_TC_08", { row: 81 })) test("AOP_TC_08 (row 81) - Address of communication is Office (Foreign)", async ({ page }) => {
+      const result = await runTestCase(page, "AOP_TC_08", { row: 81 });
+      expect(result).toHaveExpectedResult("Acknowledge number should be generated");
+    });
+  });
+  // </generated-test-cases>
+
+  coverRemainingRows();
 });
 
 // Flush results to Excel after each test so that any partial

@@ -1,12 +1,13 @@
-const { test, expect } = require("@playwright/test");
+const { test } = require("@playwright/test");
 const PANApplicationForm = require("../pages/PANApplicationForm");
 const ExcelTestDataManager = require("../pages/ExcelTestDataManager");
+const { expect, createTestCases } = require("../utils/testCases");
 const crypto = require("crypto");
 const fs = require("fs");
 const xlsx = require("xlsx");
 
 // ==================== CONFIGURATION ====================
-const INPUT_EXCEL_FILE = "./data/CR_FullForm_Non_Individual_AOP-(49A).xlsx";
+const INPUT_EXCEL_FILE = "./testdata/CR - Non Individual/CR_FullForm_Non_Individual_AOP-(49A).xlsx";
 
 // Allow running full suite or only specific fields (by Excel 'Field' column)
 const FILTER_FIELDS = process.env.FILTER_FIELDS;
@@ -58,7 +59,7 @@ const runDate = runTag[0];
 const runTime = (runTag[1] || "").slice(0, 8).replace(/-/g, "");
 const RUN_SUFFIX = `${runDate}_${runTime}`;
 
-let OUTPUT_EXCEL_FILE = `./data/Fullform_CRNonIndividual49A_Automate_Results_Run_${RUN_SUFFIX}.xlsx`;
+let OUTPUT_EXCEL_FILE = `./output excel/Fullform_CRNonIndividual49A_Automate_Results_Run_${RUN_SUFFIX}.xlsx`;
 if (FILTER_FIELDS && typeof FILTER_FIELDS === "string" && FILTER_FIELDS.trim()) {
   let safeSuffix = FILTER_FIELDS
     .split(",")
@@ -77,7 +78,7 @@ if (FILTER_FIELDS && typeof FILTER_FIELDS === "string" && FILTER_FIELDS.trim()) 
   }
 
   if (safeSuffix) {
-    OUTPUT_EXCEL_FILE = `./data/Fullform_CRNonIndividual49A_Automate_Results_${safeSuffix}.xlsx`;
+    OUTPUT_EXCEL_FILE = `./output excel/Fullform_CRNonIndividual49A_Automate_Results_${safeSuffix}.xlsx`;
   }
 }
 
@@ -910,15 +911,11 @@ async function captureTokenNumber(page) {
 // Run all tests in this file in parallel across workers.
 test.describe.configure({ mode: "parallel" });
 
-test.describe(
-  "NSDL PAN Application - CRNonIndividual49A Fullform Field Validations",
-  () => {
-  testData.forEach((row, index) => {
-    test(
-      `CRNonIndividual49A_TC${index + 1} - ${normalizeFieldName(
-        row["Field"]
-      )} - ${row["Test_case_no"] || "Test Case"}`,
-      async ({ page }) => {
+// ==================== TEST CASE FLOW ====================
+// Runs one Excel row through the application flow and records the actual
+// result (TestResult / ActualError / Token / Acknowledgement) for that row.
+// The test cases below call it and then assert the expected result.
+async function executeTestCase(page, row, index) {
         let testResult = {
           status: "FAIL",
           errorMessage: "",
@@ -2093,9 +2090,2514 @@ test.describe(
           dataManager.updateTestResult(excelRowIndex, testResult);
           throw error;
         }
-      }
-    );
+}
+
+// ==================== TEST CASES ====================
+// One test.describe block per Excel "Field"; one test per Excel row.
+// Each test runs executeTestCase() with the data of its row (runTestCase) and asserts
+// the row's "Expected Error message" (see utils/testCases.js).
+const { selected, runTestCase, coverRemainingRows } = createTestCases({
+  testData,
+  dataManager,
+  execute: executeTestCase,
+});
+
+test.describe("CR Non-Individual 49A - Field validations", () => {
+  // <generated-test-cases>
+  // Source: testdata/CR - Non Individual/CR_FullForm_Non_Individual_AOP-(49A).xlsx (489 rows, 22 blocks).
+  // Do not edit by hand: change the workbook, then run  node scripts/generate-test-cases.js
+
+  test.describe("Last name", () => {
+    if (selected("CR_TC_01")) test("CR_TC_01 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_01");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_02")) test("CR_TC_02 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_02");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_03")) test("CR_TC_03 - Alphabets uppercase and lowercase combination", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_03");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_04")) test("CR_TC_04 - Multiple Single Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_04");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_05")) test("CR_TC_05 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_05");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_06")) test("CR_TC_06 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_06");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_07")) test("CR_TC_07 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_07");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_08")) test("CR_TC_08 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_08");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_09")) test("CR_TC_09 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_09");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_10")) test("CR_TC_10 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_10");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_11")) test("CR_TC_11 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_11");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_12")) test("CR_TC_12 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_12");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_13")) test("CR_TC_13 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_13");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_14")) test("CR_TC_14 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_14");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_15")) test("CR_TC_15 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_15");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_16")) test("CR_TC_16 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_16");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_17")) test("CR_TC_17 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_17");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_18")) test("CR_TC_18 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_18");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_19")) test("CR_TC_19 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_19");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_20")) test("CR_TC_20 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_20");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_21")) test("CR_TC_21 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_21");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_22")) test("CR_TC_22 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_22");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_23")) test("CR_TC_23 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_23");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_24")) test("CR_TC_24 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_24");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_25")) test("CR_TC_25 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_25");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_26")) test("CR_TC_26 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_26");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_27")) test("CR_TC_27 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_27");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_28")) test("CR_TC_28 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_28");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_29")) test("CR_TC_29 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_29");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_30")) test("CR_TC_30 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_30");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_31")) test("CR_TC_31 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_31");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_32")) test("CR_TC_32 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_32");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_33")) test("CR_TC_33 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_33");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_34")) test("CR_TC_34 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_34");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_35")) test("CR_TC_35 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_35");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_36")) test("CR_TC_36 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_36");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_37")) test("CR_TC_37 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_37");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_38")) test("CR_TC_38 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_38");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_39")) test("CR_TC_39 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_39");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_40")) test("CR_TC_40 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_40");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_41")) test("CR_TC_41 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_41");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_42")) test("CR_TC_42 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_42");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_43")) test("CR_TC_43 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_43");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_44")) test("CR_TC_44 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_44");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_45")) test("CR_TC_45 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_45");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_46")) test("CR_TC_46 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_46");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_47")) test("CR_TC_47 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_47");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_48")) test("CR_TC_48 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_48");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_49")) test("CR_TC_49 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_49");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_50")) test("CR_TC_50 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_50");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_51")) test("CR_TC_51 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_51");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_52")) test("CR_TC_52 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_52");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_53")) test("CR_TC_53 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_53");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_54")) test("CR_TC_54 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_54");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_55")) test("CR_TC_55 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_55");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_56")) test("CR_TC_56 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_56");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_57")) test("CR_TC_57 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_57");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_58")) test("CR_TC_58 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_58");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_59")) test("CR_TC_59 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_59");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_60")) test("CR_TC_60 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_60");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_61")) test("CR_TC_61 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_61");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_62")) test("CR_TC_62 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_62");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_63")) test("CR_TC_63 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_63");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_64")) test("CR_TC_64 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_64");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_65")) test("CR_TC_65 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_65");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_66")) test("CR_TC_66 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_66");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_67")) test("CR_TC_67 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_67");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_68")) test("CR_TC_68 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_68");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_69")) test("CR_TC_69 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_69");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_70")) test("CR_TC_70 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_70");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_71")) test("CR_TC_71 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_71");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_72")) test("CR_TC_72 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_72");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_73")) test("CR_TC_73 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_73");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_74")) test("CR_TC_74 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_74");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_75")) test("CR_TC_75 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_75");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_76")) test("CR_TC_76 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_76");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_77")) test("CR_TC_77 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_77");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_78")) test("CR_TC_78 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_78");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_79")) test("CR_TC_79 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_79");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_80")) test("CR_TC_80 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_80");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_81")) test("CR_TC_81 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_81");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_82")) test("CR_TC_82 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_82");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_83")) test("CR_TC_83 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_83");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_84")) test("CR_TC_84 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_84");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_85")) test("CR_TC_85 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_85");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_86")) test("CR_TC_86 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_86");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_87")) test("CR_TC_87 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_87");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_88")) test("CR_TC_88 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_88");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_89")) test("CR_TC_89 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_89");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_90")) test("CR_TC_90 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_90");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_91")) test("CR_TC_91 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_91");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_92")) test("CR_TC_92 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_92");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_93")) test("CR_TC_93 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_93");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_94")) test("CR_TC_94 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_94");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_95")) test("CR_TC_95 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_95");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_96")) test("CR_TC_96 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_96");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_97")) test("CR_TC_97 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_97");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_98")) test("CR_TC_98 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_98");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_99")) test("CR_TC_99 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_99");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_100")) test("CR_TC_100 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_100");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_101")) test("CR_TC_101 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_101");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_102")) test("CR_TC_102 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_102");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_103")) test("CR_TC_103 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_103");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_104")) test("CR_TC_104 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_104");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_105")) test("CR_TC_105 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_105");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_106")) test("CR_TC_106 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_106");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_107")) test("CR_TC_107 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_107");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_108")) test("CR_TC_108 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_108");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_109")) test("CR_TC_109 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_109");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_110")) test("CR_TC_110 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_110");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_111")) test("CR_TC_111 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_111");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_112")) test("CR_TC_112 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_112");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_113")) test("CR_TC_113 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_113");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_114")) test("CR_TC_114 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_114");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_115")) test("CR_TC_115 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_115");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_116")) test("CR_TC_116 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_116");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_117")) test("CR_TC_117 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_117");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_118")) test("CR_TC_118 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_118");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_119")) test("CR_TC_119 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_119");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_120")) test("CR_TC_120 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_120");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_121")) test("CR_TC_121 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_121");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_122")) test("CR_TC_122 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_122");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_123")) test("CR_TC_123 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_123");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_124")) test("CR_TC_124 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_124");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_125")) test("CR_TC_125 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_125");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_126")) test("CR_TC_126 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_126");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_127")) test("CR_TC_127 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_127");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_128")) test("CR_TC_128 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_128");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_129")) test("CR_TC_129 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_129");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_130")) test("CR_TC_130 - Two char short name from short name code master", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_130");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_131")) test("CR_TC_131 - with apostrophe", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_131");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_132")) test("CR_TC_132 - STARTING WITH SPACE", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_132");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_133")) test("CR_TC_133 - ENDING WITH SPACE", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_133");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_134")) test("CR_TC_134 - only lower case", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_134");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_135")) test("CR_TC_135 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_135");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_136")) test("CR_TC_136 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_136");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_137")) test("CR_TC_137 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_137");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_138")) test("CR_TC_138 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_138");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_139")) test("CR_TC_139 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_139");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_140")) test("CR_TC_140 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_140");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_141")) test("CR_TC_141 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_141");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_142")) test("CR_TC_142 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_142");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_143")) test("CR_TC_143 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_143");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_144")) test("CR_TC_144 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_144");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_145")) test("CR_TC_145 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_145");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_146")) test("CR_TC_146 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_146");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_147")) test("CR_TC_147 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_147");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_148")) test("CR_TC_148 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_148");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_149")) test("CR_TC_149 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_149");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_150")) test("CR_TC_150 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_150");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_151")) test("CR_TC_151 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_151");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_152")) test("CR_TC_152 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_152");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_153")) test("CR_TC_153 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_153");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_154")) test("CR_TC_154 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_154");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_155")) test("CR_TC_155 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_155");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_156")) test("CR_TC_156 - Multiple words (two)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_156");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_157")) test("CR_TC_157 - Multiple words (Three)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_157");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_158")) test("CR_TC_158 - Initials of name", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_158");
+      expect(result).toHaveExpectedResult("Please enter valid (Albhabetic) characters in Applicants Last Name/Surname");
+    });
+
+    if (selected("CR_TC_159")) test("CR_TC_159 - Empty (Only space)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_159");
+      expect(result).toHaveExpectedResult("Please provide valid Last Name/Surname of Applicant. Only spaces are not allowed.");
+    });
+
+    if (selected("CR_TC_160")) test("CR_TC_160 - Two character short name from code master + other word", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_160");
+      expect(result).toHaveExpectedResult("Additional words including two character short names are not allowed in Applicant's Last Name for Individual category.");
+    });
+
+    if (selected("CR_TC_161")) test("CR_TC_161 - Two character short name from code master + other word", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_161");
+      expect(result).toHaveExpectedResult("Two character initials are not allowed in Applicants Last Name / First Name field other than those approved by Income Tax Department.");
+    });
+
+    if (selected("CR_TC_162")) test("CR_TC_162 - Other than two character short name", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_162");
+      expect(result).toHaveExpectedResult("Additional words including two character short names are not allowed in Applicant's Last Name for Individual category.");
+    });
+
+    if (selected("CR_TC_163")) test("CR_TC_163 - Other than two character short name", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_163");
+      expect(result).toHaveExpectedResult("Additional words including two character short names are not allowed in Applicant's Last Name for Individual category.");
+    });
+
+    if (selected("CR_TC_164")) test("CR_TC_164 - Other than two character short name", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_164");
+      expect(result).toHaveExpectedResult("Additional words including two character short names are not allowed in Applicant's Last Name for Individual category.");
+    });
+
+    if (selected("CR_TC_165")) test("CR_TC_165 - Multiple space between two words (2 spaces)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_165");
+      expect(result).toHaveExpectedResult("Additional words including two character short names are not allowed in Applicant's Last Name for Individual category.");
+    });
   });
+
+  test.describe("DOB", () => {
+    if (selected("CR_TC_166")) test("CR_TC_166 - Only Numbers with valid seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_166");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_167")) test("CR_TC_167 - DOB with (-) as seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_167");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_168")) test("CR_TC_168 - DOB with (.) as seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_168");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_169")) test("CR_TC_169 - DOB with (/) as seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_169");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_170")) test("CR_TC_170 - DOB with (\\) as seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_170");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_171")) test("CR_TC_171 - DOB in format DD/MM/YYYY", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_171");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_172")) test("CR_TC_172 - D/M/YYYY", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_172");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_173")) test("CR_TC_173 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_173");
+      expect(result).toHaveExpectedResult("Should not accept data");
+    });
+
+    if (selected("CR_TC_174")) test("CR_TC_174 - Only Alphabets with valid seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_174");
+      expect(result).toHaveExpectedResult("Date Of Birth is invalid. Please enter date in DD/MM/YYYY format only.");
+    });
+
+    if (selected("CR_TC_175")) test("CR_TC_175 - Only Special Character with valid seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_175");
+      expect(result).toHaveExpectedResult("Date Of Birth is invalid. Please enter date in DD/MM/YYYY format only.");
+    });
+
+    if (selected("CR_TC_176")) test("CR_TC_176 - Alpha +Special Character with valid seprator", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_176");
+      expect(result).toHaveExpectedResult("Date Of Birth is invalid. Please enter date in DD/MM/YYYY format only.");
+    });
+
+    if (selected("CR_TC_177")) test("CR_TC_177 - present day Date", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_177");
+      expect(result).toHaveExpectedResult("Date of birth is greater than PAN allotment date. Kindly provide correct date of birth");
+    });
+
+    if (selected("CR_TC_178")) test("CR_TC_178 - future Day date", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_178");
+      expect(result).toHaveExpectedResult("Date Of Birth/Incorporation cannot be greater than the System Date");
+    });
+
+    if (selected("CR_TC_179")) test("CR_TC_179 - DOB in format MM/DD/YYYY", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_179");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_180")) test("CR_TC_180 - D/M/YY", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_180");
+      expect(result).toHaveExpectedResult("Date Of Birth is invalid. Please enter date in DD/MM/YYYY format only.");
+    });
+
+    if (selected("CR_TC_181")) test("CR_TC_181 - DOB in format YYYY/MM/DD", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_181");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_182")) test("CR_TC_182 - minor", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_182");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+  });
+
+  test.describe("Email ID", () => {
+    if (selected("CR_TC_183")) test("CR_TC_183 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_183");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+
+    if (selected("CR_TC_184")) test("CR_TC_184 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_184");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+
+    if (selected("CR_TC_185")) test("CR_TC_185 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_185");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+
+    if (selected("CR_TC_186")) test("CR_TC_186 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_186");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+
+    if (selected("CR_TC_187")) test("CR_TC_187 - using this format @Gmail", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_187");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+
+    if (selected("CR_TC_188")) test("CR_TC_188 - using this format @Gmail.com", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_188");
+      expect(result).toHaveExpectedResult("filed should accept data");
+    });
+
+    if (selected("CR_TC_189")) test("CR_TC_189 - using this format @Gmail.co.in", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_189");
+      expect(result).toHaveExpectedResult("filed should accept data");
+    });
+
+    if (selected("CR_TC_190")) test("CR_TC_190 - using this format @Gmail.in", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_190");
+      expect(result).toHaveExpectedResult("filed should accept data");
+    });
+
+    if (selected("CR_TC_191")) test("CR_TC_191 - using this format @rediffmail.com", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_191");
+      expect(result).toHaveExpectedResult("filed should accept data");
+    });
+
+    if (selected("CR_TC_192")) test("CR_TC_192 - using this format @hotmail.com", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_192");
+      expect(result).toHaveExpectedResult("filed should accept data");
+    });
+
+    if (selected("CR_TC_193")) test("CR_TC_193 - mail id with space", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_193");
+      expect(result).toHaveExpectedResult("Invalid Email Id. Please provide a valid email ID.");
+    });
+  });
+
+  test.describe("Mobile number", () => {
+    if (selected("CR_TC_194")) test("CR_TC_194 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_194");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_195")) test("CR_TC_195 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_195");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_196")) test("CR_TC_196 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_196");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_197")) test("CR_TC_197 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_197");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_198")) test("CR_TC_198 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_198");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_199")) test("CR_TC_199 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_199");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_200")) test("CR_TC_200 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_200");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_201")) test("CR_TC_201 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_201");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_202")) test("CR_TC_202 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_202");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_203")) test("CR_TC_203 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_203");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_204")) test("CR_TC_204 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_204");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_205")) test("CR_TC_205 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_205");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_206")) test("CR_TC_206 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_206");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_207")) test("CR_TC_207 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_207");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_208")) test("CR_TC_208 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_208");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_209")) test("CR_TC_209 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_209");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_210")) test("CR_TC_210 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_210");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_211")) test("CR_TC_211 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_211");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_212")) test("CR_TC_212 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_212");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_213")) test("CR_TC_213 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_213");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_214")) test("CR_TC_214 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_214");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_215")) test("CR_TC_215 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_215");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_216")) test("CR_TC_216 - Enter 6 digit mobile number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_216");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_217")) test("CR_TC_217 - enter less that 6 digit number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_217");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_218")) test("CR_TC_218 - enter more than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_218");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+  });
+
+  test.describe("Area / STD Code", () => {
+    if (selected("CR_TC_219")) test("CR_TC_219 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_219");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_220")) test("CR_TC_220 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_220");
+      expect(result).toHaveExpectedResult("only numbers are allowed");
+    });
+
+    if (selected("CR_TC_221")) test("CR_TC_221 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_221");
+      expect(result).toHaveExpectedResult("only numbers are allowed");
+    });
+
+    if (selected("CR_TC_222")) test("CR_TC_222 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_222");
+      expect(result).toHaveExpectedResult("only numbers are allowed");
+    });
+
+    if (selected("CR_TC_223")) test("CR_TC_223 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_223");
+      expect(result).toHaveExpectedResult("only numbers are allowed");
+    });
+
+    if (selected("CR_TC_224")) test("CR_TC_224 - Min (Single digit)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_224");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_225")) test("CR_TC_225 - Less than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_225");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_226")) test("CR_TC_226 - More than 6 Char", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_226");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_227")) test("CR_TC_227 - starting with 0", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_227");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_228")) test("CR_TC_228 - starting with 1", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_228");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+  });
+
+  test.describe("Landline Number", () => {
+    if (selected("CR_TC_229")) test("CR_TC_229 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_229");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_230")) test("CR_TC_230 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_230");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_231")) test("CR_TC_231 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_231");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_232")) test("CR_TC_232 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_232");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_233")) test("CR_TC_233 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_233");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_234")) test("CR_TC_234 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_234");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_235")) test("CR_TC_235 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_235");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_236")) test("CR_TC_236 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_236");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_237")) test("CR_TC_237 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_237");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_238")) test("CR_TC_238 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_238");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_239")) test("CR_TC_239 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_239");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_240")) test("CR_TC_240 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_240");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_241")) test("CR_TC_241 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_241");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_242")) test("CR_TC_242 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_242");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_243")) test("CR_TC_243 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_243");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_244")) test("CR_TC_244 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_244");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_245")) test("CR_TC_245 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_245");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_246")) test("CR_TC_246 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_246");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_247")) test("CR_TC_247 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_247");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_248")) test("CR_TC_248 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_248");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_249")) test("CR_TC_249 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_249");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_250")) test("CR_TC_250 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_250");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers. Only numbers are allowed");
+    });
+
+    if (selected("CR_TC_251")) test("CR_TC_251 - Enter 6 digit mobile number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_251");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_252")) test("CR_TC_252 - enter less that 6 digit number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_252");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_253")) test("CR_TC_253 - enter more than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_253");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_254")) test("CR_TC_254 - enter 10 digit mobile number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_254");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+  });
+
+  test.describe("Place", () => {
+    if (selected("CR_TC_255")) test("CR_TC_255 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_255");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_256")) test("CR_TC_256 - Alphabets uppercase and lowercase combination", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_256");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_257")) test("CR_TC_257 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_257");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_258")) test("CR_TC_258 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_258");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_259")) test("CR_TC_259 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_259");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_260")) test("CR_TC_260 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_260");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_261")) test("CR_TC_261 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_261");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_262")) test("CR_TC_262 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_262");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_263")) test("CR_TC_263 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_263");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_264")) test("CR_TC_264 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_264");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_265")) test("CR_TC_265 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_265");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_266")) test("CR_TC_266 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_266");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_267")) test("CR_TC_267 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_267");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_268")) test("CR_TC_268 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_268");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_269")) test("CR_TC_269 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_269");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_270")) test("CR_TC_270 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_270");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_271")) test("CR_TC_271 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_271");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_272")) test("CR_TC_272 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_272");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_273")) test("CR_TC_273 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_273");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_274")) test("CR_TC_274 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_274");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_275")) test("CR_TC_275 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_275");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_276")) test("CR_TC_276 - Alpha +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_276");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_277")) test("CR_TC_277 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_277");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_278")) test("CR_TC_278 - Multiple Single Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_278");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_279")) test("CR_TC_279 - Empty (Only space)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_279");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_280")) test("CR_TC_280 - with apostrophe", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_280");
+      expect(result).toHaveExpectedResult("Invalid Place of verifier");
+    });
+
+    if (selected("CR_TC_281")) test("CR_TC_281 - STARTING WITH SPACE", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_281");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_282")) test("CR_TC_282 - only lower case", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_282");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence Flat", () => {
+    if (selected("CR_TC_283")) test("CR_TC_283 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_283");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_284")) test("CR_TC_284 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_284");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_285")) test("CR_TC_285 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_285");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_286")) test("CR_TC_286 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_286");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_287")) test("CR_TC_287 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_287");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_288")) test("CR_TC_288 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_288");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_289")) test("CR_TC_289 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_289");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_290")) test("CR_TC_290 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_290");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence Building", () => {
+    if (selected("CR_TC_291")) test("CR_TC_291 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_291");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_292")) test("CR_TC_292 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_292");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_293")) test("CR_TC_293 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_293");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_294")) test("CR_TC_294 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_294");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_295")) test("CR_TC_295 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_295");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_296")) test("CR_TC_296 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_296");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_297")) test("CR_TC_297 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_297");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_298")) test("CR_TC_298 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_298");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence Road", () => {
+    if (selected("CR_TC_299")) test("CR_TC_299 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_299");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_300")) test("CR_TC_300 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_300");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_301")) test("CR_TC_301 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_301");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_302")) test("CR_TC_302 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_302");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_303")) test("CR_TC_303 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_303");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_304")) test("CR_TC_304 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_304");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_305")) test("CR_TC_305 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_305");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_306")) test("CR_TC_306 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_306");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence Area", () => {
+    if (selected("CR_TC_307")) test("CR_TC_307 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_307");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_308")) test("CR_TC_308 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_308");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_309")) test("CR_TC_309 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_309");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_310")) test("CR_TC_310 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_310");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_311")) test("CR_TC_311 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_311");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_312")) test("CR_TC_312 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_312");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_313")) test("CR_TC_313 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_313");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_314")) test("CR_TC_314 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_314");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence City", () => {
+    if (selected("CR_TC_315")) test("CR_TC_315 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_315");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_316")) test("CR_TC_316 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_316");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_317")) test("CR_TC_317 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_317");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_318")) test("CR_TC_318 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_318");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_319")) test("CR_TC_319 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_319");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_320")) test("CR_TC_320 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_320");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_321")) test("CR_TC_321 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_321");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_322")) test("CR_TC_322 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_322");
+      expect(result).toHaveExpectedResult("Kindly fill Town , City , District.");
+    });
+  });
+
+  test.describe("Residence PIN Code", () => {
+    if (selected("CR_TC_323")) test("CR_TC_323 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_323");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_324")) test("CR_TC_324 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_324");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_325")) test("CR_TC_325 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_325");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_326")) test("CR_TC_326 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_326");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_327")) test("CR_TC_327 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_327");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_328")) test("CR_TC_328 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_328");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_329")) test("CR_TC_329 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_329");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_330")) test("CR_TC_330 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_330");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_331")) test("CR_TC_331 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_331");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_332")) test("CR_TC_332 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_332");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_333")) test("CR_TC_333 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_333");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_334")) test("CR_TC_334 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_334");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_335")) test("CR_TC_335 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_335");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_336")) test("CR_TC_336 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_336");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_337")) test("CR_TC_337 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_337");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_338")) test("CR_TC_338 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_338");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_339")) test("CR_TC_339 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_339");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_340")) test("CR_TC_340 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_340");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_341")) test("CR_TC_341 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_341");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_342")) test("CR_TC_342 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_342");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_343")) test("CR_TC_343 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_343");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_344")) test("CR_TC_344 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_344");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_345")) test("CR_TC_345 - pincode starting with zero", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_345");
+      expect(result).toHaveExpectedResult("First digit of pin code should not be zero");
+    });
+
+    if (selected("CR_TC_346")) test("CR_TC_346 - less than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_346");
+      expect(result).toHaveExpectedResult("PIN Code length must be 6");
+    });
+
+    if (selected("CR_TC_347")) test("CR_TC_347 - select country INDIA then pin code is mandatory", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_347");
+      expect(result).toHaveExpectedResult("Kindly fill PIN Code");
+    });
+
+    if (selected("CR_TC_348")) test("CR_TC_348 - select country Other Than INDIA then pincode is disabled", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_348");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Residence Zip Code", () => {
+    if (selected("CR_TC_349")) test("CR_TC_349 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_349");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_350")) test("CR_TC_350 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_350");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_351")) test("CR_TC_351 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_351");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_352")) test("CR_TC_352 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_352");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_353")) test("CR_TC_353 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_353");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_354")) test("CR_TC_354 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_354");
+      expect(result).toHaveExpectedResult("Kindly enter valid Zip Code.");
+    });
+
+    if (selected("CR_TC_355")) test("CR_TC_355 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_355");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_356")) test("CR_TC_356 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_356");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_357")) test("CR_TC_357 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_357");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_358")) test("CR_TC_358 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_358");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_359")) test("CR_TC_359 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_359");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_360")) test("CR_TC_360 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_360");
+      expect(result).toHaveExpectedResult("Kindly enter valid Zip Code.");
+    });
+
+    if (selected("CR_TC_361")) test("CR_TC_361 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_361");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_362")) test("CR_TC_362 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_362");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_363")) test("CR_TC_363 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_363");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_364")) test("CR_TC_364 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_364");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_365")) test("CR_TC_365 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_365");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_366")) test("CR_TC_366 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_366");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_367")) test("CR_TC_367 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_367");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_368")) test("CR_TC_368 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_368");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_369")) test("CR_TC_369 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_369");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_370")) test("CR_TC_370 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_370");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_371")) test("CR_TC_371 - zip code starting with zero", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_371");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_372")) test("CR_TC_372 - min char (2)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_372");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_373")) test("CR_TC_373 - enter single char", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_373");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+  });
+
+  test.describe("Office Flat", () => {
+    if (selected("CR_TC_374")) test("CR_TC_374 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_374");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_375")) test("CR_TC_375 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_375");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_376")) test("CR_TC_376 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_376");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_377")) test("CR_TC_377 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_377");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_378")) test("CR_TC_378 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_378");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_379")) test("CR_TC_379 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_379");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_380")) test("CR_TC_380 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_380");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_381")) test("CR_TC_381 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_381");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Office Building", () => {
+    if (selected("CR_TC_382")) test("CR_TC_382 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_382");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_383")) test("CR_TC_383 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_383");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_384")) test("CR_TC_384 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_384");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_385")) test("CR_TC_385 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_385");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_386")) test("CR_TC_386 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_386");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_387")) test("CR_TC_387 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_387");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_388")) test("CR_TC_388 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_388");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_389")) test("CR_TC_389 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_389");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Office Road", () => {
+    if (selected("CR_TC_390")) test("CR_TC_390 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_390");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_391")) test("CR_TC_391 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_391");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_392")) test("CR_TC_392 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_392");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_393")) test("CR_TC_393 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_393");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_394")) test("CR_TC_394 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_394");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_395")) test("CR_TC_395 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_395");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_396")) test("CR_TC_396 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_396");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_397")) test("CR_TC_397 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_397");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Office Area", () => {
+    if (selected("CR_TC_398")) test("CR_TC_398 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_398");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_399")) test("CR_TC_399 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_399");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_400")) test("CR_TC_400 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_400");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_401")) test("CR_TC_401 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_401");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_402")) test("CR_TC_402 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_402");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_403")) test("CR_TC_403 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_403");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_404")) test("CR_TC_404 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_404");
+      expect(result).toHaveExpectedResult("Address should be between 2 and 25 characters");
+    });
+
+    if (selected("CR_TC_405")) test("CR_TC_405 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_405");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Office City", () => {
+    if (selected("CR_TC_406")) test("CR_TC_406 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_406");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_407")) test("CR_TC_407 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_407");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_408")) test("CR_TC_408 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_408");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_409")) test("CR_TC_409 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_409");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_410")) test("CR_TC_410 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_410");
+      expect(result).toHaveExpectedResult("~ is not allowed.");
+    });
+
+    if (selected("CR_TC_411")) test("CR_TC_411 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_411");
+      expect(result).toHaveExpectedResult("^ is not allowed.");
+    });
+
+    if (selected("CR_TC_412")) test("CR_TC_412 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_412");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_413")) test("CR_TC_413 - Blank", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_413");
+      expect(result).toHaveExpectedResult("Kindly fill Town , City , District.");
+    });
+  });
+
+  test.describe("Office PIN Code", () => {
+    if (selected("CR_TC_414")) test("CR_TC_414 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_414");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_415")) test("CR_TC_415 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_415");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_416")) test("CR_TC_416 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_416");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_417")) test("CR_TC_417 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_417");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_418")) test("CR_TC_418 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_418");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_419")) test("CR_TC_419 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_419");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_420")) test("CR_TC_420 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_420");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_421")) test("CR_TC_421 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_421");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_422")) test("CR_TC_422 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_422");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_423")) test("CR_TC_423 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_423");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_424")) test("CR_TC_424 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_424");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_425")) test("CR_TC_425 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_425");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_426")) test("CR_TC_426 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_426");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_427")) test("CR_TC_427 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_427");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_428")) test("CR_TC_428 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_428");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_429")) test("CR_TC_429 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_429");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_430")) test("CR_TC_430 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_430");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_431")) test("CR_TC_431 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_431");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_432")) test("CR_TC_432 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_432");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_433")) test("CR_TC_433 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_433");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_434")) test("CR_TC_434 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_434");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_435")) test("CR_TC_435 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_435");
+      expect(result).toHaveExpectedResult("No alphabets allowed");
+    });
+
+    if (selected("CR_TC_436")) test("CR_TC_436 - pincode starting with zero", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_436");
+      expect(result).toHaveExpectedResult("First digit of pin code should not be zero");
+    });
+
+    if (selected("CR_TC_437")) test("CR_TC_437 - less than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_437");
+      expect(result).toHaveExpectedResult("PIN Code length must be 6");
+    });
+
+    if (selected("CR_TC_438")) test("CR_TC_438 - select country INDIA then pin code is mandatory", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_438");
+      expect(result).toHaveExpectedResult("Kindly fill PIN Code");
+    });
+
+    if (selected("CR_TC_439")) test("CR_TC_439 - select country Other Than INDIA then pincode is disabled", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_439");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+  });
+
+  test.describe("Office Zip Code", () => {
+    if (selected("CR_TC_440")) test("CR_TC_440 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_440");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_441")) test("CR_TC_441 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_441");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_442")) test("CR_TC_442 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_442");
+      expect(result).toHaveExpectedResult("field should accept data");
+    });
+
+    if (selected("CR_TC_443")) test("CR_TC_443 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_443");
+      expect(result).toHaveExpectedResult("Only special characters are not allowed in this field.");
+    });
+
+    if (selected("CR_TC_444")) test("CR_TC_444 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_444");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_445")) test("CR_TC_445 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_445");
+      expect(result).toHaveExpectedResult("Kindly enter valid Zip Code.");
+    });
+
+    if (selected("CR_TC_446")) test("CR_TC_446 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_446");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_447")) test("CR_TC_447 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_447");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_448")) test("CR_TC_448 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_448");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_449")) test("CR_TC_449 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_449");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_450")) test("CR_TC_450 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_450");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_451")) test("CR_TC_451 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_451");
+      expect(result).toHaveExpectedResult("Kindly enter valid Zip Code.");
+    });
+
+    if (selected("CR_TC_452")) test("CR_TC_452 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_452");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_453")) test("CR_TC_453 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_453");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_454")) test("CR_TC_454 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_454");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_455")) test("CR_TC_455 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_455");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_456")) test("CR_TC_456 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_456");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_457")) test("CR_TC_457 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_457");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_458")) test("CR_TC_458 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_458");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_459")) test("CR_TC_459 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_459");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_460")) test("CR_TC_460 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_460");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_461")) test("CR_TC_461 - alphabet +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_461");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_462")) test("CR_TC_462 - zip code starting with zero", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_462");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_463")) test("CR_TC_463 - min char (2)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_463");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+
+    if (selected("CR_TC_464")) test("CR_TC_464 - enter single char", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_464");
+      expect(result).toHaveExpectedResult("Invalid Residence Zipcode value.");
+    });
+  });
+
+  test.describe("Registration number", () => {
+    if (selected("CR_TC_465")) test("CR_TC_465 - Only Alphabets", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_465");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_466")) test("CR_TC_466 - Only Numbers", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_466");
+      expect(result).toHaveExpectedResult("Field should accept data");
+    });
+
+    if (selected("CR_TC_467")) test("CR_TC_467 - Alphanumeric", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_467");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_468")) test("CR_TC_468 - Only Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_468");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_469")) test("CR_TC_469 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_469");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_470")) test("CR_TC_470 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_470");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_471")) test("CR_TC_471 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_471");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_472")) test("CR_TC_472 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_472");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_473")) test("CR_TC_473 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_473");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_474")) test("CR_TC_474 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_474");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_475")) test("CR_TC_475 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_475");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_476")) test("CR_TC_476 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_476");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_477")) test("CR_TC_477 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_477");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_478")) test("CR_TC_478 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_478");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_479")) test("CR_TC_479 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_479");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_480")) test("CR_TC_480 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_480");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_481")) test("CR_TC_481 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_481");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_482")) test("CR_TC_482 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_482");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_483")) test("CR_TC_483 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_483");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_484")) test("CR_TC_484 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_484");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_485")) test("CR_TC_485 - number +Special Character", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_485");
+      expect(result).toHaveExpectedResult("Kindly fill only numbers.");
+    });
+
+    if (selected("CR_TC_486")) test("CR_TC_486 - Min (Single Character)", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_486");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_487")) test("CR_TC_487 - Enter 6 digit mobile number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_487");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_488")) test("CR_TC_488 - enter less that 6 digit number", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_488");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+
+    if (selected("CR_TC_489")) test("CR_TC_489 - enter more than 6 digit", async ({ page }) => {
+      const result = await runTestCase(page, "CR_TC_489");
+      expect(result).toHaveExpectedResult("Length of Contact Number has to be 10");
+    });
+  });
+  // </generated-test-cases>
+
+  coverRemainingRows();
 });
 
 // Flush results to Excel after each test so that any partial

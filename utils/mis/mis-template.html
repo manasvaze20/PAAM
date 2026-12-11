@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+/* Layout: one reading column; summary tiles, then run history, breakdowns, failure analysis, full test register. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #171a2b;
+  --ink-2: #5a6078;
+  --line: #e3e5ef;
+  --accent: #2f3a8f;
+  --accent-soft: #eceefb;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e3f5e6;
+  --bad: #dc3c3d;
+  --bad-ink: #b3261e;
+  --bad-soft: #fbe6e6;
+  --skip: #a3a8bb;
+  --skip-soft: #eef0f5;
+  --rerun: #257de0;
+  --warn-soft: #fff4d6;
+  --warn-ink: #7a5300;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12131c; --surface: #1b1d29; --ink: #eceef7; --ink-2: #a2a7bf; --line: #2e3142;
+    --accent: #9aa5ff; --accent-soft: #262a45;
+    --good: #0aac23; --good-ink: #53c556; --good-soft: #17301d;
+    --bad: #dc3c3d; --bad-ink: #ff8a80; --bad-soft: #3a1e22;
+    --skip: #6b7088; --skip-soft: #262836; --rerun: #338ced;
+    --warn-soft: #3a3020; --warn-ink: #f5c86a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12131c; --surface: #1b1d29; --ink: #eceef7; --ink-2: #a2a7bf; --line: #2e3142;
+  --accent: #9aa5ff; --accent-soft: #262a45;
+  --good: #0aac23; --good-ink: #53c556; --good-soft: #17301d;
+  --bad: #dc3c3d; --bad-ink: #ff8a80; --bad-soft: #3a1e22;
+  --skip: #6b7088; --skip-soft: #262836; --rerun: #338ced;
+  --warn-soft: #3a3020; --warn-ink: #f5c86a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 0.95rem; }
+p { margin: 0; }
+.muted { color: var(--ink-2); }
+.eyebrow { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+code, .mono { font-family: var(--mono); font-size: 0.85em; }
+
+header.top { display: grid; gap: 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink-2); font-size: 0.86rem; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+.verdict { display: flex; gap: 14px; align-items: flex-start; background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); border-radius: 10px; padding: 14px 16px; }
+.verdict .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--good); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.verdict p { max-width: 75ch; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; }
+.tile .v { font-size: 1.7rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile .k { font-size: 0.8rem; color: var(--ink-2); }
+.tile .s { font-size: 0.78rem; color: var(--ink-2); }
+.tile.good .v { color: var(--good-ink); }
+.tile.bad .v { color: var(--bad-ink); }
+
+section.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.card-head { display: grid; gap: 4px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 28px; }
+.two > * { min-width: 0; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 650; border-top: 2px solid var(--line); }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-pass { background: var(--good-soft); color: var(--good-ink); }
+.p-fail { background: var(--bad-soft); color: var(--bad-ink); }
+.p-skip { background: var(--skip-soft); color: var(--ink-2); }
+.p-none { color: var(--ink-2); font-weight: 400; }
+.p-none::before { display: none; }
+.cause { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.cause.uat { background: var(--warn-soft); color: var(--warn-ink); }
+.cause.app { background: var(--bad-soft); color: var(--bad-ink); }
+
+/* Run history bars */
+.runs { display: grid; gap: 14px; }
+.run { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 6px 16px; align-items: center; }
+.run .lbl { display: grid; }
+.run .lbl b { font-size: 0.92rem; }
+.run .lbl span { font-size: 0.78rem; color: var(--ink-2); }
+.track { display: flex; gap: 2px; height: 26px; min-width: 0; }
+.seg { height: 100%; border-radius: 4px; min-width: 3px; cursor: default; outline-offset: 2px; }
+.seg.pass { background: var(--good); }
+.seg.fail { background: var(--bad); }
+.seg.skip { background: var(--skip); }
+.seg.rerun { background: var(--rerun); }
+.seg:focus-visible { outline: 2px solid var(--ink); }
+.run .val { grid-column: 2; font-size: 0.8rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 560px) { .run { grid-template-columns: 1fr; } .run .val { grid-column: 1; } }
+
+.funnel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.funnel .step { display: grid; justify-items: center; background: var(--bad-soft); color: var(--bad-ink); border-radius: 8px; padding: 6px 14px; min-width: 76px; }
+.funnel .step.zero { background: var(--good-soft); color: var(--good-ink); }
+.funnel .step b { font-size: 1.25rem; line-height: 1.2; }
+.funnel .step span { font-size: 0.72rem; }
+.funnel .arrow { color: var(--ink-2); }
+
+ul.list { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 95ch; }
+
+/* Test register */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.82rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="search"], select { font: inherit; font-size: 0.85rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.register { max-height: 640px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.register table { min-width: 1400px; }
+.register thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; box-shadow: 0 1px 0 var(--line); }
+.register td.t { min-width: 320px; }
+.register td.r { min-width: 260px; color: var(--ink-2); font-size: 0.8rem; }
+.count { font-size: 0.82rem; color: var(--ink-2); }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); padding: 6px 9px; border-radius: 6px; font-size: 0.78rem; max-width: 260px; }
+footer { color: var(--ink-2); font-size: 0.8rem; display: grid; gap: 4px; }
+@media (prefers-reduced-motion: no-preference) { .seg { transition: filter .12s; } .seg:hover { filter: brightness(1.1); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="heading"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<div class="verdict" id="verdictBox">
+  <div class="dot" aria-hidden="true" id="verdictDot">✓</div>
+  <p id="verdict"></p>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Run history</h2>
+    <p class="muted">Each rerun ran only the tests that failed in the run before it, unless its scope in the table below says otherwise. Hover or focus a bar for its numbers.</p>
+  </div>
+  <div class="legend"><span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span id="legSkip1"><i style="background:var(--skip)"></i>Skipped</span></div>
+  <div class="runs" id="runBars"></div>
+  <div>
+    <h3 style="margin-bottom:8px">Open failures after each run</h3>
+    <div class="funnel" id="funnel"></div>
+  </div>
+  <div class="scroll"><table id="runTable"></table></div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Final position</h2>
+    <p class="muted">Final = passed if the test passed in any run. “Passed after rerun” means it did not pass on the full run (failed or skipped) and passed on a later one.</p>
+  </div>
+  <div class="legend"><span><i style="background:var(--good)"></i>Passed first time</span><span><i style="background:var(--rerun)"></i>Passed after rerun</span><span><i style="background:var(--bad)"></i>Still failing</span><span id="legSkip2"><i style="background:var(--skip)"></i>Skipped</span></div>
+  <div class="two">
+    <div class="runs" id="specBars"></div>
+    <div class="runs" id="segBars"></div>
+  </div>
+  <div class="two">
+    <div class="scroll"><table id="specTable"></table></div>
+    <div class="scroll"><table id="segTable"></table></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Failure analysis</h2>
+    <p class="muted" id="failIntro"></p>
+  </div>
+  <div class="scroll"><table id="reasonTable"></table></div>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:8px">Failed test runs by likely cause</h3>
+      <div class="scroll"><table id="causeTable"></table></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px" id="lastTitle"></h3>
+      <div class="scroll"><table id="lastTable"></table></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.8rem">Likely cause: <span class="cause uat">UAT</span> environment or backend instability · <span class="cause">App / Test data</span> the application and the Excel expectation disagree (app defect or wrong expected value) · <span class="cause">Test data</span> incomplete Excel row · <span class="cause">Investigate</span> needs a look at the screenshot.<span id="causeNote"></span></p>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Test register</h2>
+    <p class="muted" id="registerIntro"></p>
+  </div>
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Filter by outcome" id="chips"></div>
+    <select id="specSel" aria-label="Spec file"></select>
+    <input type="search" id="q" placeholder="Search test case, field, title, expected or actual result" aria-label="Search tests">
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="register"><table id="register"></table></div>
+</section>
+
+<footer id="footer"></footer>
+</div>
+<div id="tip" hidden></div>
+
+<script id="data" type="application/json">__RESULTS__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const meta = D.meta; const RUNS = D.runs; const rows = D.rows;
+  const N = RUNS.length; const LAST = N - 1;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + '%' : '–');
+  const at = (r, i) => r.results[i] || '';
+  const pill = (v) => v === 'Passed' ? '<span class="pill p-pass">Passed</span>' : v === 'Failed' ? '<span class="pill p-fail">Failed</span>' : v === 'Skipped' ? '<span class="pill p-skip">Skipped</span>' : v === 'NA' ? '<span class="pill p-skip">NA</span>' : '<span class="pill p-none">–</span>';
+  const causeTag = (k) => k ? `<span class="cause ${/^UAT/.test(k) ? 'uat' : /^App$/.test(k) ? 'app' : ''}">${esc(k)}</span>` : '';
+  const fmtDur = (min) => min >= 60 ? (min / 60).toFixed(1) + ' h' : Math.round(min * 10) / 10 + ' min';
+
+  // Header
+  $('eyebrow').textContent = meta.eyebrow;
+  $('heading').textContent = meta.title;
+  document.title = meta.pageTitle || meta.title;
+  $('meta').innerHTML = [['Period', meta.period], ['Environment', meta.environment], ['Scope', meta.scope], ['Execution', meta.execution]]
+    .filter((x) => x[1]).map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join('');
+
+  const inScope = rows.length;
+  // FINAL = Passed if it passed in any run, otherwise the result of the latest run that included it.
+  // NA = marked "NA" in the test data (does not apply), so not executed; shown apart from Skipped.
+  const skipped = rows.filter((r) => r.final === 'Skipped').length;
+  const naCount = rows.filter((r) => r.final === 'NA').length;
+  const hasNA = rows.some((r) => r.results.includes('NA'));
+  const executed = inScope - skipped - naCount;
+  const noteOf = (list) => [...new Set(list.map((r) => r.skipNote || meta.skipNote || 'skipped'))].map(esc).join('; ');
+  const finalPass = rows.filter((r) => r.final === 'Passed').length;
+  const finalFail = rows.filter((r) => r.final === 'Failed').length;
+  const firstPass = rows.filter((r) => at(r, 0) === 'Passed').length;
+  const firstExec = rows.filter((r) => at(r, 0) === 'Passed' || at(r, 0) === 'Failed').length;
+  const laterRun = rows.filter((r) => at(r, 0) === 'Skipped' && r.final === 'Passed').length;
+  const runStats = RUNS.map((r, i) => ({ ...r, i, name: r.label || (i === 0 ? 'Full run' : `Rerun ${i}`),
+    p: rows.filter((x) => at(x, i) === 'Passed').length, f: rows.filter((x) => at(x, i) === 'Failed').length, s: rows.filter((x) => at(x, i) === 'Skipped').length, na: rows.filter((x) => at(x, i) === 'NA').length }));
+  const totalExec = runStats.reduce((a, r) => a + r.p + r.f, 0);
+  const totalFailExec = runStats.reduce((a, r) => a + r.f, 0);
+  const totalMin = RUNS.reduce((a, r) => a + (r.durationMin || 0), 0);
+  const recovered = finalPass - firstPass - laterRun;
+
+  // Verdict
+  if (finalFail) { $('verdictBox').style.background = 'var(--bad-soft)'; $('verdictBox').style.borderColor = 'color-mix(in srgb, var(--bad) 35%, transparent)'; $('verdictDot').style.background = 'var(--bad)'; $('verdictDot').textContent = '!'; }
+  $('verdict').innerHTML = (finalFail
+    ? `<b>${finalPass}</b> of <b>${executed}</b> executed tests have passed (<b>${pct(finalPass, executed)}</b>) and <b>${finalFail}</b> are still failing after ${N === 1 ? 'the full run' : `${N - 1} rerun${N > 2 ? 's' : ''}`}. `
+    : `All <b>${executed}</b> executed tests have passed (<b>${pct(finalPass, executed)}</b>) and <b>0</b> remain open. `) +
+    `${firstPass} passed on the full run${recovered ? `${laterRun ? ',' : ' and'} ${recovered} passed on a rerun` : ''}${laterRun ? ` and ${laterRun} skipped on the full run passed in a later run` : ''}.` +
+    (skipped ? ` ${skipped} tests are skipped and not counted as executed (${noteOf(rows.filter((r) => r.final === 'Skipped'))}).` : '') +
+    (naCount ? ` ${naCount} tests are marked NA and not counted as executed (${noteOf(rows.filter((r) => r.final === 'NA'))}).` : '') + (meta.verdictNote ? ' ' + esc(meta.verdictNote) : '');
+
+  const tiles = [
+    ['In scope', inScope, meta.scopeShort || 'tests in scope', ''],
+    ['Executed', executed, [skipped || !naCount ? `${skipped} skipped` : '', naCount ? `${naCount} NA` : ''].filter(Boolean).join(' · '), ''],
+    ['Passed (final)', finalPass, pct(finalPass, executed) + ' of executed', 'good'],
+    ['Failed (final)', finalFail, 'open failures', finalFail ? 'bad' : 'good'],
+    ['Final pass rate', pct(finalPass, executed), `${finalPass} of ${executed} executed, after ${N} run${N > 1 ? 's' : ''}`, finalFail ? '' : 'good'],
+  ];
+  $('tiles').innerHTML = tiles.map(([k, v, s, c]) => `<div class="tile ${c}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${esc(s)}</span></div>`).join('');
+
+  if (hasNA) ['legSkip1', 'legSkip2'].forEach((id) => { $(id).lastChild.textContent = 'Skipped / NA'; });
+  // Bars
+  const bar = (label, sub, parts, total, valText, widthPct) => {
+    const segs = parts.filter((p) => p.n > 0).map((p) => `<span class="seg ${p.cls}" tabindex="0" style="flex:${p.n} 1 0" data-tip="${esc(label)}: ${esc(p.name)} ${p.n} of ${total} (${pct(p.n, total)})" aria-label="${esc(label)}: ${esc(p.name)} ${p.n} of ${total}"></span>`).join('');
+    return `<div class="run"><div class="lbl"><b>${esc(label)}</b><span>${esc(sub)}</span></div><div class="track"${widthPct ? ` style="width:${widthPct}%"` : ''}>${segs}</div><div class="val">${valText}</div></div>`;
+  };
+  const maxRun = runStats[0].p + runStats[0].f + runStats[0].s + runStats[0].na;
+  $('runBars').innerHTML = runStats.map((r) => {
+    const tot = r.p + r.f + r.s + r.na;
+    return bar(r.name, `${r.started} · ${fmtDur(r.durationMin || 0)}`, [
+      { n: r.p, cls: 'pass', name: 'passed' }, { n: r.f, cls: 'fail', name: 'failed' }, { n: r.s, cls: 'skip', name: 'skipped' }, { n: r.na, cls: 'skip', name: 'NA' },
+    ], tot, `${tot} tests · ${r.p} passed · ${r.f} failed${r.s ? ` · ${r.s} skipped` : ''}${r.na ? ` · ${r.na} NA` : ''} · pass rate ${pct(r.p, r.p + r.f)}`, Math.max(4, 100 * tot / maxRun));
+  }).join('');
+
+  $('funnel').innerHTML = runStats.map((r, i) => `${i ? '<span class="arrow" aria-hidden="true">→</span>' : ''}<div class="step ${r.f ? '' : 'zero'}"><b>${r.f}</b><span>after ${i ? r.name.toLowerCase() : 'full run'}</span></div>`).join('');
+
+  $('runTable').innerHTML = `<thead><tr><th>Run</th><th>Started</th><th>Duration</th><th>Tests</th><th class="n">Run</th><th class="n">Passed</th><th class="n">Failed</th><th class="n">Skipped</th>${hasNA ? '<th class="n">NA</th>' : ''}<th class="n">Pass rate</th><th>Command</th></tr></thead><tbody>` +
+    runStats.map((r) => `<tr><td><b>${r.name}</b></td><td>${esc(r.started)}</td><td class="num">${fmtDur(r.durationMin || 0)}</td><td>${esc(r.scope || (r.i ? `The ${runStats[r.i - 1].f} failures of the run before` : 'All tests in scope'))}</td><td class="n">${r.p + r.f + r.s + r.na}</td><td class="n">${r.p}</td><td class="n">${r.f}</td><td class="n">${r.s}</td>${hasNA ? `<td class="n">${r.na}</td>` : ''}<td class="n">${pct(r.p, r.p + r.f)}</td><td class="mono">${esc(r.log)}</td></tr>`).join('') +
+    `<tr class="total"><td>Total</td><td></td><td class="num">${fmtDur(totalMin)}</td><td></td><td class="n">${runStats.reduce((a, r) => a + r.p + r.f + r.s + r.na, 0)}</td><td class="n">${runStats.reduce((a, r) => a + r.p, 0)}</td><td class="n">${totalFailExec}</td><td class="n">${runStats.reduce((a, r) => a + r.s, 0)}</td>${hasNA ? `<td class="n">${runStats.reduce((a, r) => a + r.na, 0)}</td>` : ''}<td class="n"></td><td></td></tr></tbody>`;
+
+  // Final position
+  const finalParts = (list) => [
+    { n: list.filter((r) => at(r, 0) === 'Passed').length, cls: 'pass', name: 'passed first time' },
+    { n: list.filter((r) => at(r, 0) !== 'Passed' && r.final === 'Passed').length, cls: 'rerun', name: 'passed after rerun' },
+    { n: list.filter((r) => r.final === 'Failed').length, cls: 'fail', name: 'still failing' },
+    { n: list.filter((r) => r.final === 'Skipped').length, cls: 'skip', name: 'skipped' },
+    { n: list.filter((r) => r.final === 'NA').length, cls: 'skip', name: 'NA' },
+  ];
+  const order = (fn) => [...new Set(rows.map(fn))].filter(Boolean);
+  const specNames = order((r) => r.spec);
+  const segOrder = [];
+  const segKey = (r) => [r.login, r.customer].filter(Boolean).join(' · ');
+  const segNames = order(segKey).sort((a, b) => (segOrder.indexOf(a) + 99 * (segOrder.indexOf(a) < 0)) - (segOrder.indexOf(b) + 99 * (segOrder.indexOf(b) < 0)));
+  const specs = specNames.map((g) => [g, rows.filter((r) => r.spec === g)]);
+  const segs = segNames.map((g) => [g, rows.filter((r) => segKey(r) === g)]);
+  const barsFor = (groups) => groups.map(([g, list]) => {
+    const parts = finalParts(list);
+    return bar(g, `${list.length} tests`, parts, list.length, parts.filter((p) => p.n).map((p) => `${p.n} ${p.name}`).join(' · '));
+  }).join('');
+  $('specBars').innerHTML = barsFor(specs);
+  $('segBars').innerHTML = barsFor(segs);
+  const finalTable = (label, groups) => {
+    const line = (list) => {
+      const p = finalParts(list); const ex = list.length - p[3].n - p[4].n;
+      return `<td class="n">${list.length}</td><td class="n">${p[0].n}</td><td class="n">${p[1].n}</td><td class="n">${p[2].n}</td><td class="n">${p[3].n}</td>${hasNA ? `<td class="n">${p[4].n}</td>` : ''}<td class="n">${pct(p[0].n, ex)}</td><td class="n">${pct(p[0].n + p[1].n, ex)}</td>`;
+    };
+    return `<thead><tr><th>${label}</th><th class="n">Tests</th><th class="n">First time</th><th class="n">After rerun</th><th class="n">Failing</th><th class="n">Skipped</th>${hasNA ? '<th class="n">NA</th>' : ''}<th class="n">First-run %</th><th class="n">Final %</th></tr></thead><tbody>` +
+      groups.map(([g, list]) => `<tr><td>${esc(g)}</td>${line(list)}</tr>`).join('') + `<tr class="total"><td>Total</td>${line(rows)}</tr></tbody>`;
+  };
+  $('specTable').innerHTML = finalTable('Spec file', specs);
+  if (segs.length) $('segTable').innerHTML = finalTable('Block (Excel Field)', segs); else { $('segBars').hidden = true; $('segTable').parentElement.hidden = true; }
+
+  // Failure analysis
+  const failed0 = rows.filter((r) => at(r, 0) === 'Failed');
+  $('failIntro').textContent = `The ${failed0.length} failures from the full run, grouped by what went wrong, and the run in which each group was cleared.`;
+  const groups = {};
+  for (const r of failed0) (groups[r.reasons[0]] ??= []).push(r);
+  const clearedIn = (r) => { for (let i = 1; i < N; i++) if (at(r, i) === 'Passed') return i; return 0; };
+  const rr = Array.from({ length: N - 1 }, (_, k) => k + 1);
+  $('reasonTable').innerHTML = `<thead><tr><th>Failure on full run (${esc(RUNS[0].day || '')})</th><th>Likely cause</th><th class="n">Tests</th>${rr.map((k) => `<th class="n">${k === 1 ? `Cleared in ${esc(runStats[1].name.toLowerCase())}` : esc(runStats[k].name)}</th>`).join('')}<th class="n">Open</th><th>Test cases</th></tr></thead><tbody>` +
+    Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([reason, list]) => {
+      const c = rr.concat([0]).map((k) => list.filter((r) => clearedIn(r) === k).length);
+      return `<tr><td>${esc(reason)}</td><td>${causeTag(list[0].causes[0])}</td><td class="n">${list.length}</td>${c.map((x) => `<td class="n">${x || ''}</td>`).join('')}<td class="mono" style="font-size:.74rem;min-width:220px">${list.map((r) => esc(r.id)).join(', ')}</td></tr>`;
+    }).join('') +
+    `<tr class="total"><td>Total</td><td></td><td class="n">${failed0.length}</td>${rr.concat([0]).map((k) => `<td class="n">${failed0.filter((r) => clearedIn(r) === k).length}</td>`).join('')}<td></td></tr></tbody>`;
+
+  const kindOrder = ['UAT', 'App / Test data', 'Test data', 'App', 'Investigate'];
+  const kinds = [...new Set(rows.flatMap((r) => r.causes.filter(Boolean)))].sort((a, b) => (kindOrder.indexOf(a) + 99 * (kindOrder.indexOf(a) < 0)) - (kindOrder.indexOf(b) + 99 * (kindOrder.indexOf(b) < 0)));
+  const kc = (i, k) => rows.filter((r) => at(r, i) === 'Failed' && r.causes[i] === k).length;
+  $('causeTable').innerHTML = `<thead><tr><th>Likely cause</th>${runStats.map((r) => `<th class="n">${r.name}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>` +
+    kinds.map((k) => { const v = runStats.map((r) => kc(r.i, k)); return `<tr><td>${causeTag(k)}</td>${v.map((x) => `<td class="n">${x || ''}</td>`).join('')}<td class="n">${v.reduce((a, b) => a + b, 0)}</td></tr>`; }).join('') +
+    `<tr class="total"><td>Total failed runs</td>${runStats.map((r) => `<td class="n">${r.f}</td>`).join('')}<td class="n">${totalFailExec}</td></tr></tbody>`;
+
+  // Last run: the tests it ran (or, with one run only, the open failures)
+  const prev = N > 1 ? LAST - 1 : 0;
+  const last = N > 1 ? rows.filter((r) => at(r, LAST)) : rows.filter((r) => r.final === 'Failed');
+  $('lastTitle').textContent = finalFail ? `Still failing (${finalFail})` : N > 1 && runStats[LAST].p + runStats[LAST].f === 0 ? `${runStats[LAST].name} (${last.length} ${runStats[LAST].na === last.length ? 'NA' : 'skipped'})` : `Last ${last.length} to clear`;
+  const lastList = finalFail ? rows.filter((r) => r.final === 'Failed') : last;
+  const lastIdx = (r) => { for (let i = N - 1; i >= 0; i--) if (at(r, i) === 'Failed') return i; return -1; };
+  // Result of a test in the most recent run before the last one in which it appears
+  const beforeLast = (r) => { for (let i = LAST - 1; i >= 0; i--) if (at(r, i)) return i; return -1; };
+  const sameBefore = lastList.map(beforeLast).every((i, _, a) => i === a[0]);
+  const beforeHead = N > 1 && sameBefore && lastList.length ? `${runStats[beforeLast(lastList[0])]?.name || 'Earlier'} result` : 'Result before this run';
+  const beforeCell = (r) => { const i = beforeLast(r); if (i < 0) return ''; return at(r, i) === 'Failed' ? `${causeTag(r.causes[i])} ${esc(r.reasons[i])}` : at(r, i) === 'Skipped' || at(r, i) === 'NA' ? `${at(r, i)} on ${esc(runStats[i].name.toLowerCase())}: ${esc(RUNS[i].skipNote || meta.skipNote || 'not run')}` : esc(at(r, i)); };
+  $('lastTable').innerHTML = `<thead><tr><th>Test</th><th>${finalFail ? 'Latest failure' : (N > 1 ? beforeHead : 'Full run failure')}</th><th>${finalFail ? 'Runs failed' : (N > 1 ? runStats[LAST].name : 'Result')}</th></tr></thead><tbody>` +
+    lastList.map((r) => `<tr><td><b>${r.id}</b><div class="muted" style="font-size:.76rem">${esc(segKey(r))}</div></td><td style="font-size:.8rem">${finalFail ? `${causeTag(r.causes[lastIdx(r)])} ${esc(r.reasons[lastIdx(r)])}` : (N > 1 ? beforeCell(r) : `${causeTag(r.causes[0])} ${esc(r.reasons[0])}`)}</td><td>${finalFail ? `<span class="num">${r.results.filter((x) => x === 'Failed').length} of ${r.results.filter(Boolean).length}</span>` : pill(at(r, LAST))}</td></tr>`).join('') + '</tbody>';
+  if (meta.causeNote) $('causeNote').textContent = ' ' + meta.causeNote;
+
+  // Register
+  $('registerIntro').textContent = `All ${inScope} test cases with the result of every run. Each test asserts the Excel “Expected Error message”; “Latest actual” is what the application showed in the latest run.`;
+  const FILTERS = [
+    ['all', 'All', () => true],
+    ['first', 'Passed first time', (r) => at(r, 0) === 'Passed'],
+    ['rerun', 'Needed a rerun', (r) => at(r, 0) === 'Failed'],
+    ['open', 'Still failing', (r) => r.final === 'Failed'],
+    ['skip', 'Skipped', (r) => r.final === 'Skipped'],
+  ].concat(hasNA ? [['na', 'NA', (r) => r.final === 'NA']] : []);
+  let filter = 'all';
+  $('chips').innerHTML = FILTERS.map(([k, l, fn]) => `<button type="button" class="chip" id="chip-${k}" data-k="${k}" aria-pressed="${k === filter}">${l} <span class="num">(${rows.filter(fn).length})</span></button>`).join('');
+  $('specSel').innerHTML = '<option value="">All spec files</option>' + specNames.map((s) => `<option>${esc(s)}</option>`).join('');
+  const lastReason = (r) => { if (r.final === 'Skipped' || r.final === 'NA') return r.skipNote || meta.skipNote || 'Skipped'; for (let i = N - 1; i >= 0; i--) if (r.reasons[i]) return r.reasons[i]; return ''; };
+  const head = `<thead><tr><th>Test</th><th>Spec</th><th>Block</th><th>Title</th><th>Expected</th>${runStats.map((r) => `<th>${r.name}</th>`).join('')}<th>Final</th><th>Latest actual</th><th>Last failure / skip${hasNA ? ' / NA' : ''} reason</th><th>Evidence</th></tr></thead>`;
+  const render = () => {
+    const fn = FILTERS.find((f) => f[0] === filter)[2];
+    const spec = $('specSel').value;
+    const q = $('q').value.trim().toLowerCase();
+    const list = rows.filter((r) => fn(r) && (!spec || r.spec === spec) && (!q || `${r.id} ${r.block} ${r.title} ${r.expected} ${r.lastActual} ${lastReason(r)}`.toLowerCase().includes(q)));
+    $('count').textContent = `${list.length} of ${rows.length} tests`;
+    $('register').innerHTML = head + '<tbody>' + list.map((r) => `<tr><td><b>${esc(r.id)}</b></td><td>${esc(r.spec)}</td><td style="white-space:nowrap">${esc(r.block || '–')}</td><td class="t">${esc(r.title)}</td><td class="r">${esc(r.expected || '')}</td>${runStats.map((x) => `<td>${pill(at(r, x.i))}</td>`).join('')}<td>${pill(r.final)}</td><td class="r">${esc(r.lastActual || '')}</td><td class="r">${esc(lastReason(r))}</td><td>${(r.evidence || []).filter(Boolean).length ? `<a href="${esc(encodeURI((r.evidence || []).filter(Boolean).pop()))}">screenshots</a>` : ''}</td></tr>`).join('') + '</tbody>';
+  };
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    filter = b.dataset.k;
+    document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    render();
+  });
+  $('specSel').addEventListener('change', render);
+  $('q').addEventListener('input', render);
+  render();
+
+  // Footer
+  $('footer').innerHTML = [`Commands: <span class="mono">${RUNS.map((r) => esc(r.log)).join(' · ')}</span>`]
+    .concat((meta.footer || []).map(esc)).map((x) => `<div>${x}</div>`).join('');
+
+  // Tooltip
+  const tip = $('tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.min(x + 12, innerWidth - w - 8) + 'px'; tip.style.top = (y + 14) + 'px'; };
+  document.addEventListener('mousemove', (e) => { const s = e.target.closest('.seg'); if (s) show(s, e.clientX, e.clientY); else tip.hidden = true; });
+  document.addEventListener('focusin', (e) => { const s = e.target.closest('.seg'); if (s) { const b = s.getBoundingClientRect(); show(s, b.left, b.bottom - 10); } });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+})();
+</script>
+</body>
+</html>

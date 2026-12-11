@@ -15,8 +15,8 @@ const ExcelTestDataManager = require("../pages/ExcelTestDataManager");
 
 // ==================== CONFIGURATION ====================
 // Point these to your test data Excel files
-const INPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
-const OUTPUT_EXCEL_FILE = './data/FullForm_Non_Individual_Results.xlsx';
+const INPUT_EXCEL_FILE = './testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx';
+const OUTPUT_EXCEL_FILE = './output excel/FullForm_Non_Individual_Results.xlsx';
 
 // Initialize Excel manager
 const dataManager = new ExcelTestDataManager(INPUT_EXCEL_FILE, OUTPUT_EXCEL_FILE);

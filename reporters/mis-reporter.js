@@ -2,9 +2,10 @@
 //
 // Where a run is stored:
 //   specs in tests/SanityFlows/  ->  test-results-sanityflow/<yyyy-mm-dd_HH-MM>/   one folder per run (utils/mis/sanity.js)
+//   Form 93 e-KYC / e-Sign specs ->  test-results/<yyyy-mm-dd_HH-MM>/              same reports, not SanityFlow
 //   every other spec             ->  output excel/MIS/<spec>_<yyyy-mm-dd>/         one campaign per spec per day:
 //                                    first run = full run, later runs = reruns
-// A run that mixes both is split between the two.
+// A run that mixes them is split between them (STORES in utils/mis/lib.js).
 //
 // Campaign folder (output excel/MIS/<spec>_<date>/):
 //   runs.json                         the runs of the campaign (first = full run, then reruns)
@@ -20,7 +21,8 @@
 // Stopped or killed runs: while a run is going, its results so far are kept in output excel/MIS/.pending/
 // (evidence is copied as each test ends, because the next run wipes test-results/).
 // Acknowledgement PDFs of a SanityFlow run are saved straight into its run folder: the reporter picks the folder
-// when the run starts and passes it to the workers in PAAM_SANITY_RUN_DIR (utils/mis/lib.js ackPdfDir()).
+// when the run starts and passes it to the workers in PAAM_SANITY_RUN_DIR (utils/mis/lib.js ackPdfDir()). The Form 93
+// e-KYC / e-Sign specs save the OTP pages the same way (PAAM_FORM93_RUN_DIR, otpPageDir()).
 // Ctrl+C: the reports are built for the tests that finished. Run killed (terminal closed, process ended): the
 // next run builds them first, or right away with: node scripts/mis-report.js --recover
 //
@@ -29,18 +31,21 @@
 //   MIS_NEW_CAMPAIGN=1     start a new campaign instead of adding this run to today's one
 //   MIS_RUN_LABEL=<text>   name this run in the reports (default: Full run / Rerun k / SanityFlow run)
 //   MIS_SCOPE=<text>       describe this run's scope in the reports
+//   MIS_ENVIRONMENT=<text> environment shown in SanityFlow / Form 93 reports, e.g. "VT (<address>)" (default: UAT)
 //   MIS_DISABLE=1          do not record this run
 const fs = require("fs");
 const path = require("path");
 const {
-  PROJECT, OUTPUT_DIR, SANITY_SPECS, SANITY_RUN_ENV, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, dayOf, startedOf,
+  PROJECT, OUTPUT_DIR, STORES, storeOfSpec, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, dayOf, startedOf,
 } = require("../utils/mis/lib");
 const { generate } = require("../utils/mis/generate");
 const sanity = require("../utils/mis/sanity");
 
 const STATUS = { passed: "Passed", failed: "Failed", timedOut: "Failed", interrupted: "Skipped", skipped: "Skipped" };
 const safe = (s) => String(s).replace(/[^\w.-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80);
-const isSanity = (t) => (t.specPath || "").startsWith(SANITY_SPECS);
+// Scratch folders the specs write in test-results/: emptied when a run starts, as Playwright did while its own output
+// folder was test-results/ itself. The report folders next to them are kept.
+const SCRATCH = ["error-screenshots", "screenshots", "run-state", "downloads"];
 const isInside = (file, dir) => { const r = path.relative(path.resolve(dir), path.resolve(file)); return !!r && !r.startsWith("..") && !path.isAbsolute(r); };
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 
@@ -74,6 +79,11 @@ class MisReporter {
     this.started = new Date();
     this.args = process.argv.slice(2).filter((a) => a !== "test");
     this.off = process.env.MIS_DISABLE === "1" || this.args.includes("--list");
+    if (!this.args.includes("--list")) {
+      for (const d of SCRATCH) {
+        try { fs.rmSync(path.join(PROJECT, "test-results", d), { recursive: true, force: true }); } catch { /* a file is open: leave it */ }
+      }
+    }
     if (this.off) return;
     const project = config.projects[0] || {};
     this.headed = !!(project.use && project.use.headless === false);
@@ -85,14 +95,16 @@ class MisReporter {
     fs.mkdirSync(this.pending, { recursive: true });
     const planned = suite.allTests().map(describeTest);
     writeJson(path.join(this.pending, "planned.json"), planned);
-    // SanityFlow run folder, created now so the specs save the acknowledgement PDFs in it
-    // (the workers start after onBegin and inherit this environment variable)
-    this.sanityDir = "";
-    delete process.env[SANITY_RUN_ENV];
-    if (planned.some(isSanity)) {
-      this.sanityDir = sanity.runDirFor(runStampOf(this.started));
-      fs.mkdirSync(path.join(this.sanityDir, "acknowledgements"), { recursive: true });
-      process.env[SANITY_RUN_ENV] = this.sanityDir;
+    // Run folders, created now so the specs save the acknowledgement PDFs / OTP pages in them
+    // (the workers start after onBegin and inherit these environment variables)
+    this.dirs = {};
+    for (const store of Object.values(STORES)) {
+      delete process.env[store.env];
+      if (!planned.some((t) => storeOfSpec(t.specPath) === store)) continue;
+      const dir = sanity.runDirFor(store, runStampOf(this.started));
+      fs.mkdirSync(store === STORES.sanity ? path.join(dir, "acknowledgements") : dir, { recursive: true });
+      this.dirs[store.key] = dir;
+      process.env[store.env] = dir;
     }
     this.save();
   }
@@ -100,9 +112,9 @@ class MisReporter {
   /** The run so far, so a killed run can still be reported (recoverPending). */
   save() {
     writeJson(path.join(this.pending, "journal.json"), {
-      pid: process.pid, started: this.started.toISOString(), updated: new Date().toISOString(), sanityDir: this.sanityDir,
+      pid: process.pid, started: this.started.toISOString(), updated: new Date().toISOString(), dirs: this.dirs,
       headed: this.headed, workers: this.workers, args: this.args,
-      env: Object.fromEntries(["MIS_CAMPAIGN", "MIS_NEW_CAMPAIGN", "MIS_RUN_LABEL", "MIS_SCOPE"].filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
+      env: Object.fromEntries(["MIS_CAMPAIGN", "MIS_NEW_CAMPAIGN", "MIS_RUN_LABEL", "MIS_SCOPE", "MIS_ENVIRONMENT"].filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
       tests: [...this.tests.values()],
     });
   }
@@ -150,8 +162,8 @@ class MisReporter {
           });
         }
       }
-      // Acknowledgement PDF: already in the SanityFlow run folder, or copied now (test-results/ is wiped by the next run)
-      if (notes.PDF && fs.existsSync(notes.PDF) && this.sanityDir && isInside(notes.PDF, this.sanityDir)) {
+      // Acknowledgement PDF: already in the run folder, or copied now (test-results/ is wiped by the next run)
+      if (notes.PDF && fs.existsSync(notes.PDF) && Object.values(this.dirs).some((d) => isInside(notes.PDF, d))) {
         t.pdfFile = notes.PDF;
       } else if (notes.PDF && fs.existsSync(notes.PDF)) {
         const dir = path.join(this.pending, "acknowledgements");
@@ -171,7 +183,7 @@ class MisReporter {
     await this.recovering;
     try {
       await finalize({
-        started: this.started, ended: new Date(), sanityDir: this.sanityDir, headed: this.headed, workers: this.workers, args: this.args, env: process.env,
+        started: this.started, ended: new Date(), dirs: this.dirs, headed: this.headed, workers: this.workers, args: this.args, env: process.env,
         planned: readJson(path.join(this.pending, "planned.json")), tests: [...this.tests.values()],
       }, result.status);
       fs.rmSync(this.pending, { recursive: true, force: true });
@@ -192,29 +204,32 @@ async function recoverPending({ all = false } = {}) {
     let j;
     try { j = readJson(jf); } catch { continue; } // being written right now
     if (j.pid === process.pid || (!all && alive(j.pid))) continue; // still running
+    const dirs = j.dirs || (j.sanityDir ? { sanity: j.sanityDir } : {});
     const plannedFile = path.join(dir, "planned.json");
     const planned = fs.existsSync(plannedFile) ? readJson(plannedFile) : [];
     if (j.tests.some((t) => t.status !== "Skipped")) {
       console.log(`\n🛠️ Building the reports of an earlier run that was stopped before it finished (started ${startedOf(new Date(j.started))}, ${j.tests.length} tests ended)`);
-      await finalize({ started: new Date(j.started), ended: new Date(j.updated), sanityDir: j.sanityDir || "", headed: j.headed, workers: j.workers, args: j.args, env: j.env || {}, planned, tests: j.tests }, "interrupted");
+      await finalize({ started: new Date(j.started), ended: new Date(j.updated), dirs, headed: j.headed, workers: j.workers, args: j.args, env: j.env || {}, planned, tests: j.tests }, "interrupted");
       n++;
-    } else removeIfEmpty(j.sanityDir);
+    } else Object.values(dirs).forEach(removeIfEmpty);
     fs.rmSync(dir, { recursive: true, force: true });
   }
   return n;
 }
 
-/** Record one run: SanityFlow tests into their own run folder, the rest into the spec's campaign. */
+/** Record one run: SanityFlow and Form 93 tests into their own run folders, the rest into the spec's campaign. */
 async function finalize(state, status) {
   const ended = new Map(state.tests.map((t) => [t.key, t]));
   // Tests in scope that never ended (run stopped) are shown as not run
   const all = state.planned.map((p) => ended.get(p.key) || { ...p, status: "Skipped", expected: "", actual: "", err: "", where: "", files: [] });
   for (const t of state.tests) if (!state.planned.some((p) => p.key === t.key)) all.push(t);
-  if (!all.some((t) => t.status !== "Skipped")) return removeIfEmpty(state.sanityDir); // nothing ran
-  const sanityTests = all.filter(isSanity);
-  const otherTests = all.filter((t) => !isSanity(t));
-  if (sanityTests.some((t) => t.status !== "Skipped")) await recordSanity(sanityTests, state, status);
-  else removeIfEmpty(state.sanityDir);
+  if (!all.some((t) => t.status !== "Skipped")) return Object.values(state.dirs).forEach(removeIfEmpty); // nothing ran
+  for (const store of Object.values(STORES)) {
+    const tests = all.filter((t) => storeOfSpec(t.specPath) === store);
+    if (tests.some((t) => t.status !== "Skipped")) await recordSanity(store, tests, state, status);
+    else removeIfEmpty(state.dirs[store.key]);
+  }
+  const otherTests = all.filter((t) => !storeOfSpec(t.specPath));
   if (otherTests.some((t) => t.status !== "Skipped")) await recordCampaign(otherTests, state, status);
 }
 
@@ -288,21 +303,22 @@ function removeIfEmpty(dir) {
 const executionOf = (state) => `Playwright, Chromium ${state.headed ? "headed" : "headless"}, ${state.workers} worker${state.workers > 1 ? "s" : ""}, started from the terminal`;
 const counts = (tests) => ["Passed", "Failed", "Skipped"].map((s) => tests.filter((t) => t.status === s).length);
 
-async function recordSanity(tests, state, status) {
-  // The folder chosen when the run started (holds the acknowledgement PDFs already)
-  const dir = state.sanityDir || sanity.runDirFor(runStampOf(state.started));
+/** A run with its own folder: SanityFlow, or Form 93 e-KYC / e-Sign (same files, other folder and names). */
+async function recordSanity(store, tests, state, status) {
+  // The folder chosen when the run started (holds the acknowledgement PDFs / OTP pages already)
+  const dir = state.dirs[store.key] || sanity.runDirFor(store, runStampOf(state.started));
   fs.mkdirSync(dir, { recursive: true });
-  const { tests: parsed, entry } = writeRun(dir, 0, tests, state, status, "SanityFlow run");
-  writeJson(path.join(dir, "runs.json"), { meta: sanity.sanityMeta(parsed, executionOf(state)), runs: [entry] });
+  const { tests: parsed, entry } = writeRun(dir, 0, tests, state, status, `${store.name} run`);
+  writeJson(path.join(dir, "runs.json"), { meta: sanity.runMeta(store, parsed, executionOf(state), state.env), runs: [entry] });
   writeJson(path.join(dir, "reason-rules.json"), []); // rules for this run only (defaults: utils/mis/reason-rules.json)
   const [p, f, s] = counts(parsed);
-  console.log(`\n📝 Recorded SanityFlow run in ${fwd(path.relative(PROJECT, dir))}: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min`);
-  const lines = [`Recorded SanityFlow run: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min${entry.note ? ` (${entry.note})` : ""}`, `Command: ${entry.log}`];
+  console.log(`\n📝 Recorded ${store.name} run in ${fwd(path.relative(PROJECT, dir))}: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min`);
+  const lines = [`Recorded ${store.name} run: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min${entry.note ? ` (${entry.note})` : ""}`, `Command: ${entry.log}`];
   try {
     await generate(dir, { lines });
     await sanity.finishSanityRun(dir, lines);
   } catch (e) {
-    sanity.note(`SanityFlow reports for ${path.basename(dir)} could not be built: ${e.stack || e.message}`);
+    sanity.note(store, `${store.name} reports for ${path.basename(dir)} could not be built: ${e.stack || e.message}`);
   }
 }
 

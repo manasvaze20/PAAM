@@ -17,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const PANApplicationForm = require("../../pages/PANApplicationForm");
 const ExcelTestDataManager = require("../../pages/ExcelTestDataManager");
-const { SANITY_RUN_ENV, otpPageDir } = require("../mis/lib");
+const { STORES, otpPageDir } = require("../mis/lib");
 const {
   captureTokenNumber,
   getBlankMandatoryFields,
@@ -430,8 +430,18 @@ async function registerAndOpenForm(ctx) {
   token = token || (await captureTokenNumber(page));
   if (token) saveToken(token);
   if (!(await page.locator("#eVerfication1").count())) {
-    throw new StopCase(`ENV: the applicant form did not open after the token page. URL: ${page.url()}`, "form-not-opened");
+    const said = (await page.locator("h5").allInnerTexts().catch(() => [])).map((t) => t.trim()).find((t) => /cannot be processed|try after|error|unavailable/i.test(t));
+    throw new StopCase(`ENV: the applicant form did not open.${said ? ` The portal says: "${said}"` : ""} URL: ${page.url()}`, "form-not-opened");
   }
+}
+
+/** The DigiLocker announcement covers the form when it opens (UAT, seen 2026-12-14): close it whenever it is in the way. */
+async function closeAnnouncements(page) {
+  const popup = page.locator("#digilockerPopup");
+  await page.addLocatorHandler(popup, async () => {
+    await popup.getByRole("button", { name: /back to application/i }).click({ timeout: 10000 });
+    console.log("ℹ️ DigiLocker announcement closed");
+  });
 }
 
 /** The messages next to the fields marked red on submit, on every tab ("Kindly fill all the mandatory fields" does not name them). */
@@ -469,6 +479,7 @@ function createExecutor(mode, dataManager) {
     const form = new PANApplicationForm(page);
     const id = data.testCaseNo;
     const dialog = watchDialogs(page, form, id);
+    await closeAnnouncements(page);
     const record = (status, errorMessage) => dataManager.updateTestResult(rowIndex, { status, errorMessage });
 
     const ctx = {
@@ -523,7 +534,7 @@ function createExecutor(mode, dataManager) {
 /** Output workbook of this run: the same name in every worker, a new one for every run. */
 function outputFileOf(name) {
   if (text(process.env.ACK_OUTPUT_FILE)) return text(process.env.ACK_OUTPUT_FILE);
-  const run = process.env[SANITY_RUN_ENV];
+  const run = process.env[STORES.form93.env];
   return `./output excel/${name}_Results_Run_${run ? path.basename(run) : `PPID${process.ppid}`}.xlsx`;
 }
 

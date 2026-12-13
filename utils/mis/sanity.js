@@ -18,12 +18,15 @@
 //       rerun-failures.txt                       command to rerun the failures (the rerun gets its own folder)
 //
 // Used by reporters/mis-reporter.js for every run of the specs in tests/SanityFlows/, started from any terminal.
+// The Form 93 e-KYC / e-Sign specs get the same files in test-results/<yyyy-mm-dd_HH-MM>/, named Form93_... (STORES in
+// utils/mis/lib.js), plus otp-pages/.
+// MIS_ENVIRONMENT names the environment in the reports; its first word goes into the file names (default: UAT).
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const xlsx = require("xlsx");
 const ExcelJS = require("exceljs");
-const { PROJECT, SANITY_DIR, fwd, readJson } = require("./lib");
+const { PROJECT, STORES, storeOfDir, fwd, readJson } = require("./lib");
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const pad = (n) => String(n).padStart(2, "0");
@@ -34,45 +37,48 @@ const when = (iso) => {
 const fmtDur = (sec) => (sec < 60 ? `${sec.toFixed(1)}s` : sec < 3600 ? `${(sec / 60).toFixed(1)}m` : `${(sec / 3600).toFixed(1)}h`);
 const formOf = (suite) => String(suite || "").replace(/\s*-\s*Acknowledgement generation\s*$/i, "").trim();
 
-function note(msg) {
+function note(store, msg) {
   const line = `[${new Date().toLocaleString()}] ${msg}`;
   console.log(line);
-  fs.mkdirSync(SANITY_DIR, { recursive: true });
-  fs.appendFileSync(path.join(SANITY_DIR, "sanityflow.log"), line + "\n");
+  fs.mkdirSync(store.root, { recursive: true });
+  fs.appendFileSync(path.join(store.root, `${store.log}.log`), line + "\n");
 }
 
 /** A free run folder for this stamp (a second run in the same minute gets "-2", "-3", ...). */
-function runDirFor(stamp) {
-  let dir = path.join(SANITY_DIR, stamp);
-  for (let i = 2; fs.existsSync(dir); i += 1) dir = path.join(SANITY_DIR, `${stamp}-${i}`);
+function runDirFor(store, stamp) {
+  let dir = path.join(store.root, stamp);
+  for (let i = 2; fs.existsSync(dir); i += 1) dir = path.join(store.root, `${stamp}-${i}`);
   return dir;
 }
 
-/** runs.json meta of a SanityFlow run. */
-function sanityMeta(tests, execution) {
+/** runs.json meta of a run. */
+function runMeta(store, tests, execution, env = process.env) {
+  const environment = env.MIS_ENVIRONMENT || "UAT (172.19.75.207/paam)";
+  const envName = (environment.match(/^\w+/) || ["UAT"])[0];
+  const form93 = store === STORES.form93;
   const forms = [...new Set(tests.map((t) => formOf(t.suite)).filter(Boolean))];
   const perSpec = [...new Set(tests.map((t) => t.spec))].map((s) => `${s} ${tests.filter((t) => t.spec === s).length}`);
   return {
-    title: `SanityFlow Run: ${forms.join(", ") || "PAN acknowledgement generation"}`,
-    pageTitle: "SanityFlow UAT Run MIS",
-    eyebrow: "NSDL PAAM · PAN application · SanityFlow · UAT",
-    environment: "UAT (172.19.75.207/paam)",
-    scope: `${tests.length} SanityFlow test cases (${perSpec.join(", ")})`,
-    scopeShort: "SanityFlow test cases",
+    title: `${store.name} Run: ${forms.join(", ") || "PAN acknowledgement generation"}`,
+    pageTitle: `${store.name} ${envName} Run MIS`,
+    eyebrow: `NSDL PAAM · PAN application · ${store.name} · ${envName}`,
+    environment,
+    scope: `${tests.length} ${store.name} test cases (${perSpec.join(", ")})`,
+    scopeShort: `${store.name} test cases`,
     execution,
     skipNote: "Not run (the run was stopped before this test)",
     verdictNote: "",
-    causeNote: "Each test asserts its Excel \"Expected Error message\" (acknowledgement number generated).",
-    reportBase: "SanityFlow_UAT",
-    rerunNote: "(the rerun is stored in its own folder in test-results-sanityflow)",
+    causeNote: `Each test asserts its Excel "Expected Error message" (${form93 ? "OTP page reached, or the validation message shown" : "acknowledgement number generated"}).`,
+    reportBase: `${store.file}_${envName}`,
+    rerunNote: `(the rerun is stored in its own folder in ${fwd(path.relative(PROJECT, store.root)) || "."})`,
     footer: [],
   };
 }
 
 /** Run log in the style of Playwright's list reporter. */
-function writeRunLog(runDir, run, tests) {
+function writeRunLog(runDir, run, tests, store, base) {
   const stamp = path.basename(runDir);
-  const logPath = path.join(runDir, `sanityflow-uat-${stamp}.log`);
+  const logPath = path.join(runDir, `${base.toLowerCase().replace(/_/g, "-")}-${stamp}.log`);
   const ran = tests.filter((t) => t.status !== "Skipped");
   const head = (t) => `${t.specPath}:${t.line || 0} › ${[t.suite, t.block].filter(Boolean).join(" › ")} › ${t.id} - ${t.title}`;
   const out = ["", `Command: ${run.log}`, `Started: ${run.started}`, "", `Running ${tests.length} tests`, ""];
@@ -94,7 +100,7 @@ function writeRunLog(runDir, run, tests) {
 }
 
 /** SanityFlow output Excel: sheet "SanityFlow" (one row per test) + one sheet per form with its output workbook rows. */
-async function writeOutputExcel(runDir) {
+async function writeOutputExcel(runDir, store) {
   const cfg = readJson(path.join(runDir, "runs.json"));
   const run = cfg.runs[0];
   const tests = readJson(path.join(runDir, run.parsed)).tests;
@@ -146,7 +152,7 @@ async function writeOutputExcel(runDir) {
   const paint = (cell) => { const f = fills[cell.value]; if (f) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: f } }; };
 
   const wb = new ExcelJS.Workbook();
-  const s1 = wb.addWorksheet("SanityFlow");
+  const s1 = wb.addWorksheet(store.name);
   s1.columns = [
     ["Test case", "id", 14], ["Form", "form", 30], ["Spec file", "spec", 34], ["Category", "block", 10], ["Scenario", "title", 55],
     ["Expected result", "expected", 30], ["Status", "status", 9], ["Actual result", "actual", 55], ["Acknowledgement number", "ack", 18],
@@ -180,7 +186,7 @@ async function writeOutputExcel(runDir) {
   const out = path.join(runDir, `${cfg.meta.reportBase || "SanityFlow_UAT"}_Output_${date}.xlsx`);
   await wb.xlsx.writeFile(out);
   const n = (s) => lines.filter((l) => l.status === s).length;
-  return { out, text: `SanityFlow output Excel: ${fwd(path.relative(PROJECT, out))} | ${lines.length} tests | PASS ${n("PASS")} FAIL ${n("FAIL")} NOT RUN ${n("NOT RUN")}` };
+  return { out, text: `${store.name} output Excel: ${fwd(path.relative(PROJECT, out))} | ${lines.length} tests | PASS ${n("PASS")} FAIL ${n("FAIL")} NOT RUN ${n("NOT RUN")}` };
 }
 
 /**
@@ -189,31 +195,32 @@ async function writeOutputExcel(runDir) {
  */
 async function finishSanityRun(runDir, reportLines, { history = true } = {}) {
   const cfg = readJson(path.join(runDir, "runs.json"));
+  const store = storeOfDir(runDir) || STORES.sanity;
   const run = cfg.runs[0];
   const tests = readJson(path.join(runDir, run.parsed)).tests;
   const lines = [...reportLines];
-  const logPath = writeRunLog(runDir, run, tests);
+  const logPath = writeRunLog(runDir, run, tests, store, cfg.meta.reportBase || `${store.file}_UAT`);
   try {
-    const xl = await writeOutputExcel(runDir);
+    const xl = await writeOutputExcel(runDir, store);
     for (const f of fs.readdirSync(runDir)) if (/_Merged_Final\.xlsx$/.test(f)) fs.unlinkSync(path.join(runDir, f));
-    lines.push("", "(The merged copies of the output workbooks listed above are replaced by the SanityFlow output Excel.)", xl.text);
+    lines.push("", `(The merged copies of the output workbooks listed above are replaced by the ${store.name} output Excel.)`, xl.text);
     console.log(`   ${xl.text}`);
   } catch (e) {
-    lines.push("", `SanityFlow output Excel not built: ${e.stack || e.message}`);
-    console.error(`⚠️ SanityFlow output Excel not built: ${e.message}`);
+    lines.push("", `${store.name} output Excel not built: ${e.stack || e.message}`);
+    console.error(`⚠️ ${store.name} output Excel not built: ${e.message}`);
   }
   fs.writeFileSync(path.join(runDir, "report-output.txt"), lines.join("\n") + "\n");
 
   const count = (s) => tests.filter((t) => t.status === s).length;
   const html = fs.readdirSync(runDir).find((f) => f.endsWith(".html"));
   if (history) {
-    const hist = path.join(SANITY_DIR, "history.csv");
+    const hist = path.join(store.root, "history.csv");
     if (!fs.existsSync(hist)) fs.writeFileSync(hist, "started,tests,passed,failed,skipped,minutes,failed tests,log,report\n");
     const failed = tests.filter((t) => t.status === "Failed").map((t) => t.id).join(" ");
     fs.appendFileSync(hist, [path.basename(runDir), tests.length, count("Passed"), count("Failed"), count("Skipped"), run.durationMin, failed,
       path.relative(PROJECT, logPath), html ? path.relative(PROJECT, path.join(runDir, html)) : ""].map((v) => (/[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(",") + "\n");
   }
-  note(`${history ? "Reports built" : "Reports rebuilt"} for SanityFlow run ${path.basename(runDir)}: ${tests.length} tests, ${count("Passed")} passed, ${count("Failed")} failed, ${count("Skipped")} not run, ${run.durationMin} min${run.note ? ` (${run.note})` : ""}. ${fwd(path.relative(PROJECT, runDir))}`);
+  note(store, `${history ? "Reports built" : "Reports rebuilt"} for ${store.name} run ${path.basename(runDir)}: ${tests.length} tests, ${count("Passed")} passed, ${count("Failed")} failed, ${count("Skipped")} not run, ${run.durationMin} min${run.note ? ` (${run.note})` : ""}. ${fwd(path.relative(PROJECT, runDir))}`);
 }
 
-module.exports = { note, runDirFor, sanityMeta, finishSanityRun, formOf };
+module.exports = { note, runDirFor, runMeta, finishSanityRun, formOf };

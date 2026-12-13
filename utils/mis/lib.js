@@ -7,6 +7,19 @@ const OUTPUT_DIR = path.join(PROJECT, "output excel");
 // SanityFlow runs (specs in tests/SanityFlows/): one folder per run, test-results-sanityflow/<yyyy-mm-dd_HH-MM>/
 const SANITY_DIR = process.env.MIS_SANITY_DIR ? path.resolve(process.env.MIS_SANITY_DIR) : path.join(PROJECT, "test-results-sanityflow");
 const SANITY_SPECS = process.env.MIS_SANITY_SPECS || "tests/SanityFlows/";
+// Form 93 e-KYC / e-Sign specs: same reports, but not SanityFlow: test-results/<yyyy-mm-dd_HH-MM>/ (user request 2026-12-14).
+// Playwright empties its output folder before every run, so playwright.config.js points it at test-results/artifacts/.
+const RESULTS_DIR = process.env.MIS_RESULTS_DIR ? path.resolve(process.env.MIS_RESULTS_DIR) : path.join(PROJECT, "test-results");
+const FORM93_SPECS = /\/AckGen-Fullform49AIndividual(EKYC|ESign)\.spec\.js$/;
+// Where the runs with one folder per run are stored. env = variable that passes the run folder to the test workers.
+const STORES = {
+  sanity: { key: "sanity", root: SANITY_DIR, env: "PAAM_SANITY_RUN_DIR", name: "SanityFlow", file: "SanityFlow", log: "sanityflow" },
+  form93: { key: "form93", root: RESULTS_DIR, env: "PAAM_FORM93_RUN_DIR", name: "Form 93", file: "Form93", log: "form93" },
+};
+/** The store of a spec file (path from the project folder), or null: a campaign in output excel/MIS/. */
+const storeOfSpec = (specPath = "") => (FORM93_SPECS.test(specPath) ? STORES.form93 : specPath.startsWith(SANITY_SPECS) ? STORES.sanity : null);
+/** The store a run folder is in, or null. */
+const storeOfDir = (dir) => Object.values(STORES).find((s) => path.resolve(path.dirname(dir)) === path.resolve(s.root)) || null;
 // Runs in progress (journal + evidence copied as each test ends): a run that is stopped or killed still gets its reports
 const PENDING_DIR = process.env.MIS_PENDING_DIR ? path.resolve(process.env.MIS_PENDING_DIR) : path.join(OUTPUT_DIR, "MIS", ".pending");
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -40,22 +53,19 @@ function classify(f, rules) {
   return ["Investigate", (f.err || "Unknown error").split("\n")[0].slice(0, 200)];
 }
 
-// The SanityFlow run folder of the current run: chosen by reporters/mis-reporter.js when the run starts and
-// passed to the test workers in this environment variable.
-const SANITY_RUN_ENV = "PAAM_SANITY_RUN_DIR";
-
-// A folder of the current SanityFlow run, created when needed (test-results/downloads/<name>/ when the MIS reporter
-// is off, e.g. MIS_DISABLE=1 or --reporter=...).
-function runFolder(name) {
-  const run = process.env[SANITY_RUN_ENV];
+// A folder of the current run, created when needed. The run folder is chosen by reporters/mis-reporter.js when the run
+// starts and passed to the test workers in store.env (test-results/downloads/<name>/ when the MIS reporter is off,
+// e.g. MIS_DISABLE=1 or --reporter=...).
+function runFolder(name, store) {
+  const run = process.env[store.env];
   const dir = run ? path.join(run, name) : path.join(PROJECT, "test-results", "downloads", name);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
 
 /** Folder the AckGen specs save the acknowledgement PDFs in: <SanityFlow run folder>/acknowledgements/ */
-const ackPdfDir = () => runFolder("acknowledgements");
-/** Folder the e-KYC / e-Sign specs save the OTP pages they reached in: <SanityFlow run folder>/otp-pages/ */
-const otpPageDir = () => runFolder("otp-pages");
+const ackPdfDir = () => runFolder("acknowledgements", STORES.sanity);
+/** Folder the e-KYC / e-Sign specs save the OTP pages they reached in: test-results/<run>/otp-pages/ */
+const otpPageDir = () => runFolder("otp-pages", STORES.form93);
 
-module.exports = { SANITY_RUN_ENV, ackPdfDir, otpPageDir, PROJECT, OUTPUT_DIR, SANITY_DIR, SANITY_SPECS, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, timeOf, dayOf, startedOf, loadRules, classify };
+module.exports = { STORES, storeOfSpec, storeOfDir, ackPdfDir, otpPageDir, PROJECT, OUTPUT_DIR, RESULTS_DIR, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, timeOf, dayOf, startedOf, loadRules, classify };

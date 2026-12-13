@@ -2,12 +2,12 @@
 // This script lists them, rebuilds one (e.g. after editing its runs.json "meta" or reason-rules.json),
 // or builds the reports of a run that was killed before it could (terminal closed, process ended).
 //
-//   node scripts/mis-report.js                 list the SanityFlow runs and the MIS campaigns
-//   node scripts/mis-report.js <folder>        rebuild the reports of one SanityFlow run or campaign (folder name or path)
+//   node scripts/mis-report.js                 list the SanityFlow runs, the Form 93 runs and the MIS campaigns
+//   node scripts/mis-report.js <folder>        rebuild the reports of one run or campaign (folder name or path)
 //   node scripts/mis-report.js --recover       build the reports of stopped runs now (otherwise the next run does it)
 const fs = require("fs");
 const path = require("path");
-const { OUTPUT_DIR, SANITY_DIR, readJson } = require("../utils/mis/lib");
+const { PROJECT, OUTPUT_DIR, STORES, storeOfDir, fwd, readJson } = require("../utils/mis/lib");
 const { generate } = require("../utils/mis/generate");
 const { finishSanityRun } = require("../utils/mis/sanity");
 const { recoverPending } = require("../reporters/mis-reporter");
@@ -19,12 +19,14 @@ const listIn = (root) => (fs.existsSync(root) ? fs.readdirSync(root).filter((d) 
 
 async function main() {
   if (!arg) {
-    const sanityRuns = listIn(SANITY_DIR);
-    console.log(`SanityFlow runs (test-results-sanityflow/): ${sanityRuns.length ? "" : "none yet"}`);
-    for (const d of sanityRuns) {
-      const tests = readJson(path.join(SANITY_DIR, d, "run-0", "parsed.json")).tests;
-      const n = (s) => tests.filter((t) => t.status === s).length;
-      console.log(`  ${d}  ${tests.length} tests, ${n("Passed")} passed, ${n("Failed")} failed, ${n("Skipped")} not run`);
+    for (const store of Object.values(STORES)) {
+      const storeRuns = listIn(store.root);
+      console.log(`${store.name} runs (${fwd(path.relative(PROJECT, store.root))}/): ${storeRuns.length ? "" : "none yet"}`);
+      for (const d of storeRuns) {
+        const tests = readJson(path.join(store.root, d, "run-0", "parsed.json")).tests;
+        const n = (s) => tests.filter((t) => t.status === s).length;
+        console.log(`  ${d}  ${tests.length} tests, ${n("Passed")} passed, ${n("Failed")} failed, ${n("Skipped")} not run`);
+      }
     }
     const campaigns = listIn(misDir);
     console.log(`\nMIS campaigns (output excel/MIS/): ${campaigns.length ? "" : "none yet"}`);
@@ -39,11 +41,11 @@ async function main() {
     console.log(n ? `\nBuilt the reports of ${n} stopped run${n === 1 ? "" : "s"}.` : "No stopped runs waiting for reports (a run that is still going is left alone).");
     return;
   }
-  const dir = fs.existsSync(arg) ? path.resolve(arg) : [path.join(SANITY_DIR, arg), path.join(misDir, arg)].find((d) => fs.existsSync(d));
-  if (!dir || !fs.existsSync(path.join(dir, "runs.json"))) throw new Error(`No SanityFlow run or MIS campaign named "${arg}"`);
+  const dir = fs.existsSync(arg) ? path.resolve(arg) : [...Object.values(STORES).map((s) => path.join(s.root, arg)), path.join(misDir, arg)].find((d) => fs.existsSync(d));
+  if (!dir || !fs.existsSync(path.join(dir, "runs.json"))) throw new Error(`No run or MIS campaign named "${arg}"`);
   const lines = [];
   await generate(dir, { lines });
-  if (path.resolve(path.dirname(dir)) === path.resolve(SANITY_DIR)) await finishSanityRun(dir, lines, { history: false });
+  if (storeOfDir(dir)) await finishSanityRun(dir, lines, { history: false });
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });

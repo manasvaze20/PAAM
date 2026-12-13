@@ -3,6 +3,8 @@ const { defineConfig } = require("@playwright/test");
 
 module.exports = defineConfig({
   testDir: "./tests",
+  // Playwright empties this folder before every run. Not test-results/ itself: the Form 93 reports are kept there.
+  outputDir: "./test-results/artifacts",
   timeout: 30 * 60 * 1000, // 30 minutes per test case (full PAN flow incl. payment)
   expect: {
     timeout: 40 * 1000,

@@ -44,13 +44,18 @@ function classify(f, rules) {
 // passed to the test workers in this environment variable.
 const SANITY_RUN_ENV = "PAAM_SANITY_RUN_DIR";
 
-/** Folder the AckGen specs save the acknowledgement PDFs in: <SanityFlow run folder>/acknowledgements/
- *  (test-results/downloads/acknowledgements/ when the MIS reporter is off, e.g. MIS_DISABLE=1 or --reporter=...). */
-function ackPdfDir() {
+// A folder of the current SanityFlow run, created when needed (test-results/downloads/<name>/ when the MIS reporter
+// is off, e.g. MIS_DISABLE=1 or --reporter=...).
+function runFolder(name) {
   const run = process.env[SANITY_RUN_ENV];
-  const dir = run ? path.join(run, "acknowledgements") : path.join(PROJECT, "test-results", "downloads", "acknowledgements");
+  const dir = run ? path.join(run, name) : path.join(PROJECT, "test-results", "downloads", name);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
 
-module.exports = { SANITY_RUN_ENV, ackPdfDir, PROJECT, OUTPUT_DIR, SANITY_DIR, SANITY_SPECS, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, timeOf, dayOf, startedOf, loadRules, classify };
+/** Folder the AckGen specs save the acknowledgement PDFs in: <SanityFlow run folder>/acknowledgements/ */
+const ackPdfDir = () => runFolder("acknowledgements");
+/** Folder the e-KYC / e-Sign specs save the OTP pages they reached in: <SanityFlow run folder>/otp-pages/ */
+const otpPageDir = () => runFolder("otp-pages");
+
+module.exports = { SANITY_RUN_ENV, ackPdfDir, otpPageDir, PROJECT, OUTPUT_DIR, SANITY_DIR, SANITY_SPECS, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, timeOf, dayOf, startedOf, loadRules, classify };

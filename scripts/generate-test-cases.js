@@ -93,7 +93,7 @@ for (const spec of specs) {
   if (a < 0 || b < 0) continue;
   const indent = src.slice(src.lastIndexOf("\n", a) + 1, a);
   const out = build(spec, src);
-  const text = out.text.split("\n").map((l, i) => (i === 0 || !l ? l : indent + l)).join("\n");
+  const text = out.text.split("\n").map((l, i) => (i === 0 || !l ? l : indent + l)).join(src.includes("\r\n") ? "\r\n" : "\n"); // keep the spec's line endings
   const next = src.slice(0, a) + text + src.slice(b + END.length);
   const name = path.basename(spec);
   if (next === src) { console.log(`up to date  ${name}: ${out.count} test cases in ${out.blocks} blocks`); continue; }

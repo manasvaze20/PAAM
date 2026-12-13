@@ -15,6 +15,7 @@
 //   - "... should accept data"                          -> no validation error was raised
 //   - "Acknowledg(e)ment number should be generated"    -> an acknowledgement number was captured
 //   - "Token number should be generated"                -> a token number was captured
+//   - "OTP page should be displayed"                   -> the flow reached the Aadhaar OTP page
 //   - any other text                                    -> that error message was shown (dialog or inline)
 // The verdict is written to the output workbook: TestResult (PASS/FAIL), Expected_Result, Assertion.
 const { test, expect: baseExpect } = require("@playwright/test");
@@ -42,6 +43,7 @@ function expectationKind(expected) {
   if (!e || e === "na") return "none";
   if (/acknowledg\w*\s+(number\s+|no\s+)?should\s+be\s+generated/.test(e)) return "ack";
   if (/token\s+(number\s+|no\s+)?should\s+be\s+generated/.test(e)) return "token";
+  if (/otp\s+(page\s+|screen\s+)?should\s+be\s+(displayed|shown)/.test(e)) return "otp";
   if (/should\s+accept|accepts?\s+(the\s+)?data/.test(e)) return "accept";
   return "error";
 }
@@ -68,6 +70,10 @@ function evaluate(expected, result) {
       return token
         ? out(true, `Token number generated: ${token}`)
         : out(false, `No token number generated. Actual: ${actual}`);
+    case "otp":
+      return /^OTP page displayed/i.test(message)
+        ? out(true, message)
+        : out(false, `OTP page not displayed. Actual: ${actual}`);
     case "accept":
       return !isValidationMessage(message) && /accept|generated/i.test(message)
         ? out(true, "Field accepted the data (no validation error)")

@@ -1,0 +1,2 @@
+- Live RA section order: Choose? -> PAN/Aadhaar input -> First Name -> Middle Name -> Last Name -> Flat/Building/Post Office -> Area/Town/Country -> State -> Pin Code -> Zip Code -> Country code -> Mobile -> Area/STD -> Landline -> Email -> RA Proof of identity/address.
+- Default RA radio is PAN; script must switch to Aadhaar when column AM Choose? contains Aadhaar Number immediately after main landline fill.

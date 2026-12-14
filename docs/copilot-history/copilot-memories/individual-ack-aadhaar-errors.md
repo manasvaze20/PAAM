@@ -1,0 +1,1 @@
+- Individual 49A ACK flow can stop on an Aadhaar auth page with a visible red banner like 'Demographic verification error, Please try after some time...'; tests should capture that banner text and write it to ActualError instead of reporting a generic PDF download failure.

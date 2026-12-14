@@ -1,0 +1,3 @@
+- AckGen 49AA non-individual single-worker run (2026-03-28): recurring failures in HUF/LLP/GOV/FIRM blocks came from advancePastConfirmationStep when confirmation page exposed only Save Draft, Back, Next and never showed a usable confirm control.
+- Observed stack location: tests/AckGen-Fullform49AANonIndividual.spec.js around line 864.
+- Separate earlier 49AA failures also showed capacityVerifier dropdown mismatch when code tried "Self" but options available were Representative Assessee / Authorized Representative.

@@ -7,3 +7,15 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /docs/
+
+# Local environment (copy .env.example to .env)
+.env
+
+# Run logs
+/MCAlogs/
+
+# Excel/Office lock files
+~$*
+
+# Nested repository
+/PAAM/

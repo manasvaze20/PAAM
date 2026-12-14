@@ -1,0 +1,20 @@
+{
+  "name": "pan_automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "49AASanityFlow.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:mcapan": "playwright test MCA_PAN/MCAPAN.spec.js --workers=1",
+    "test:mcatan": "playwright test MCA_TAN/MCATAN.spec.js --workers=1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "dotenv": "^18.0.10",
+    "xlsx": "^0.18.5"
+  }
+}

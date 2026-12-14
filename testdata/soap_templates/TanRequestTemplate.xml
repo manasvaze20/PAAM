@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns4:mcaL1Request
+	xmlns:ns4=""
+	xmlns:ns2=""
+	xmlns:ns3="">
+	<ns4:mcaService>
+		<ns4:mca-reference-number></ns4:mca-reference-number>
+		<ns4:interaction-stage>INITIAL-REQUEST</ns4:interaction-stage>
+		<ns4:submission-date>2021-07-06+05:30</ns4:submission-date>
+		<ns4:service-type></ns4:service-type>
+		<ns4:service-application-id></ns4:service-application-id>
+		<ns4:cin_number></ns4:cin_number>
+		<ns4:date-of-incorporation>2023-07-06+05:30</ns4:date-of-incorporation>
+	</ns4:mcaService>
+	<ns4:form>
+		<ns4:data>
+			<formdata>
+				<ns3:MainForm>
+					<meta>
+						<form-code>Central_NsdlTan_0001_Form</form-code>
+						<service-code>Central_NsdlTan_0001</service-code>
+					</meta>
+					<name>
+						<applicant-title>
+							<title-code/>
+						</applicant-title>
+					</name>
+					<area-code>PNE</area-code>
+					<ao-type>WT</ao-type>
+					<range-code>66</range-code>
+					<ao-number>3</ao-number>
+					<address>
+						<location-details>
+							<number-building>FLAT NO-603, BILDING NO-9</number-building>
+							<street>SUVANTI APT, SURVODAY NAG</street>
+							<name-building>, B-WING</name-building>
+							<locality>AR</locality>
+							<village-town-city>BADALAPUR, Thane</village-town-city>
+							<state-ut>19</state-ut>
+							<pin>421503</pin>
+						</location-details>
+						<present-contact-details>
+							<std-code>22</std-code>
+							<telephone-number>9545265782</telephone-number>
+							<email1>RUPESH.GHADSHI@yahoo.com</email1>
+						</present-contact-details>
+					</address>
+					<designationOfpayee>Director</designationOfpayee>
+					<company-name>STATIC ENGINEERING EQUIPMENTS PRIVATE LIMITED</company-name>
+					<nationalityOfDeductor>
+						<deductor-nationality-code>0</deductor-nationality-code>
+					</nationalityOfDeductor>
+					<categoryOfDeductor>
+						<deductor-category-code>c</deductor-category-code>
+					</categoryOfDeductor>
+					<subCategoryOfDeductor>
+						<deductor-subcategory-code>8</deductor-subcategory-code>
+					</subCategoryOfDeductor>
+					<verificationSign>
+						<name>Hemant Prakash Bhatia</name>
+						<designation>Director</designation>
+						<place>MH</place>
+					</verificationSign>
+				</ns3:MainForm>
+				<attachments>
+					<attachment>
+						<file-name>CBDT_TAN.PDF</file-name>
+						<attachmentData></attachmentData>
+					</attachment>
+				</attachments>
+			</formdata>
+			<signatures>
+				<Signature
+					xmlns="">
+					<SignedInfo>
+						<CanonicalizationMethod Algorithm=""/>
+						<SignatureMethod Algorithm=>
+						<Reference URI="">
+							<Transforms>
+								<Transform Algorithm=>
+							</Transforms>
+							<DigestMethod Algorithm=/>
+							<DigestValue>4kuWgBIdX8nEaSkg1snhrFrrVas=</DigestValue>
+						</Reference>
+					</SignedInfo>
+					<SignatureValue></SignatureValue>
+					<KeyInfo>
+						<X509Data>
+							<X509SubjectName></X509SubjectName>
+							<X509Certificate></X509Certificate>
+						</X509Data>
+					</KeyInfo>
+				</Signature>
+			</signatures>
+		</ns4:data>
+	</ns4:form>
+</ns4:mcaL1Request>

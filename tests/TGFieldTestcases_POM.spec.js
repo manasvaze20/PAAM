@@ -3,11 +3,11 @@ const PANApplicationForm = require("../pages/PANApplicationForm");
 const ExcelTestDataManager = require("../pages/ExcelTestDataManager");
 
 // ==================== CONFIGURATION ====================
-const INPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
+const INPUT_EXCEL_FILE = './testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx';
 
 // If FILTER_FIELDS is set, suffix the results Excel file with the field name(s)
 const FILTER_FIELDS = process.env.FILTER_FIELDS;
-let OUTPUT_EXCEL_FILE = './data/FullForm_Non_Individual_Results.xlsx';
+let OUTPUT_EXCEL_FILE = './output excel/FullForm_Non_Individual_Results.xlsx';
 if (FILTER_FIELDS && typeof FILTER_FIELDS === 'string' && FILTER_FIELDS.trim()) {
   const safeSuffix = FILTER_FIELDS
     .split(',')
@@ -16,7 +16,7 @@ if (FILTER_FIELDS && typeof FILTER_FIELDS === 'string' && FILTER_FIELDS.trim()) 
     .replace(/[^a-z0-9_]+/gi, '_')
     .replace(/^_+|_+$/g, '');
   if (safeSuffix) {
-    OUTPUT_EXCEL_FILE = `./data/FullForm_Non_Individual_Results_${safeSuffix}.xlsx`;
+    OUTPUT_EXCEL_FILE = `./output excel/FullForm_Non_Individual_Results_${safeSuffix}.xlsx`;
   }
 }
 

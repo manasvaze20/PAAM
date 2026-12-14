@@ -1,7 +1,7 @@
 const xlsx = require('xlsx');
 
 // Adjust this path if you used a FILTER_FIELDS-specific output name
-const path = './data/FullForm_Non_Individual_AOP_Results.xlsx';
+const path = './output excel/FullForm_Non_Individual_AOP_Results.xlsx';
 
 try {
   const wb = xlsx.readFile(path);

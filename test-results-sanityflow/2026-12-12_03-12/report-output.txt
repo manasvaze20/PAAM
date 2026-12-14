@@ -1,0 +1,12 @@
+Recorded SanityFlow run: 72 tests, 12 passed, 2 failed, 58 not run, 21.4 min (Run stopped after 14 of 72 test cases (interrupted))
+Command: npx playwright test tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js --headed --workers=1
+
+📊 MIS reports (2026-12-12_03-12)
+   HTML report : test-results-sanityflow/2026-12-12_03-12/SanityFlow_UAT_MIS_Report_2026-12-12.html
+   Summary xlsx: test-results-sanityflow/2026-12-12_03-12/SanityFlow_UAT_Run_Summary_2026-12-12.xlsx
+   Merged Excel: test-results-sanityflow/2026-12-12_03-12/FullFormACKGEN_Non_Individual_AOP_49AA_Results_Merged_Final.xlsx {"PASS":12,"FAIL":2,"(not run)":58}
+   In scope 72 | FINAL passed 12 | FINAL failed 2 | FINAL skipped 58 | final pass 85.7%
+   SanityFlow run (12 Dec 2026, 03:12) | 14 executed | 12 passed | 2 failed | 85.7% | 21.4 min
+   Still failing: 2. Rerun command: test-results-sanityflow/2026-12-12_03-12/rerun-failures.txt
+
+SanityFlow output Excel: test-results-sanityflow/2026-12-12_03-12/SanityFlow_UAT_Output_2026-12-12.xlsx | 72 tests | PASS 12 FAIL 2 NOT RUN 58

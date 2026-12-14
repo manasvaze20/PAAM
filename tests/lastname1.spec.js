@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import * as XLSX from 'xlsx';
 import * as path from 'path';
 
-const excelPath = "data/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
-const outputPath = "data/FullForm_Individual_Results_with_Errors.xlsx";
+const excelPath = "testdata/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
+const outputPath = "output excel/FullForm_Individual_Results_with_Errors.xlsx";
 
 async function loadExcelData(filePath) {
   const workbook = XLSX.readFile(filePath);
@@ -62,7 +62,7 @@ test.describe('Fullform Tests with Error Reporting', () => {
       });
 
       // Fresh page load
-      await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html", {
+      await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html", {
         waitUntil: 'networkidle'
       });
 

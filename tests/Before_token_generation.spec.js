@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import * as XLSX from 'xlsx';
 
 
-  const excelPath = "data/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
+  const excelPath = "testdata/FullForm_Individual_New_e-EKYC_TestSuite_V1.0- AUTOMATION1.xlsx";
   
   // Read the workbook
   const workbook = XLSX.readFile(excelPath);
@@ -20,7 +20,7 @@ import * as XLSX from 'xlsx';
 
     test('Fullform non-individual', async ({page}) =>
 {
-        await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html")
+        await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html")
         console.log(await page.title());
         await page.getByText('Allow all').click();
         await page.locator('#type').selectOption("New PAN - Indian Citizen (Form 49A)");

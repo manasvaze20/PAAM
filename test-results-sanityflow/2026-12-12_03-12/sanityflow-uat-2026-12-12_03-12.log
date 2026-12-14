@@ -1,0 +1,36 @@
+
+Command: npx playwright test tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js --headed --workers=1
+Started: 12 Dec 2026, 03:12
+
+Running 72 tests
+
+  ✓   1 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2394 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession (1.7m)
+  ✓   2 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2399 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_02 - RA-PAN and Source of income - House property (1.4m)
+  ✓   3 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2404 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_03 - RA-Aadhaar and Source of income - No Income (1.4m)
+  ✓   4 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2409 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession (1.4m)
+  ✘   5 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2414 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN (2.3m)
+  ✓   6 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2419 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_06 - Address of communication is RA (Indian)/ RA_PAN (1.5m)
+  ✓   7 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2424 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_07 - Address of communication is Communication(Foreign) (1.4m)
+  ✓   8 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2429 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_08 - Address of communication is Office (Foreign) (1.4m)
+  ✓   9 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2436 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_01 - RA-Aadhaar and Source of Income - Income from Business / Profession (1.5m)
+  ✓  10 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2441 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_02 - RA-PAN and Source of income - House property (1.4m)
+  ✓  11 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2446 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_03 - RA-Aadhaar and Source of income - No Income (1.4m)
+  ✘  12 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2451 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession (1.7m)
+  ✓  13 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2456 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN (1.4m)
+  ✓  14 tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2461 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_06 - Address of communication is RA (Indian)/ RA_PAN (1.5m)
+
+  Not run (58): BOI_TC_07, BOI_TC_08, TRUST_TC_01, TRUST_TC_02, TRUST_TC_03, TRUST_TC_04, TRUST_TC_05, TRUST_TC_06, TRUST_TC_07, TRUST_TC_08, HUF_TC_01, HUF_TC_02, HUF_TC_03, HUF_TC_04, HUF_TC_05, HUF_TC_06, HUF_TC_07, HUF_TC_08, AJP_TC_01, AJP_TC_02, AJP_TC_03, AJP_TC_04, AJP_TC_05, AJP_TC_06, AJP_TC_07, AJP_TC_08, LA_TC_01, LA_TC_02, LA_TC_03, LA_TC_04, LA_TC_05, LA_TC_06, LA_TC_07, LA_TC_08, LLP_TC_01, LLP_TC_02, LLP_TC_03, LLP_TC_04, LLP_TC_05, LLP_TC_06, LLP_TC_07, LLP_TC_08, GOV_TC_01 (row 58), GOV_TC_01 (row 59), GOV_TC_01 (row 60), GOV_TC_01 (row 61), GOV_TC_01 (row 62), GOV_TC_01 (row 63), GOV_TC_01 (row 64), GOV_TC_01 (row 65), FIRM_TC_01, FIRM_TC_02, FIRM_TC_03, FIRM_TC_04, FIRM_TC_05, FIRM_TC_06, FIRM_TC_07, FIRM_TC_08
+
+  1) tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2414 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › AOP › AOP_TC_05 - Address of communication is Office (Indian) Capital Gains - RA-PAN
+     Expected: Acknowledge number should be generated
+     Actual  : Exception: Confirmation page loaded without usable confirm control. URL: https://172.19.75.207/paam/fullFormSave.html?ID=-400550643 Visible controls: [{"id":"saveForm","name":"formAction","type":"submit","text":"Save Draft"},{"id":"","name":"","type":"a","text":"Back"},{"id":"","name":"","type":"a","text":"Next"}]
+     The flow stopped before the expected result could be checked: Exception: Confirmation page loaded without usable confirm control. URL: https://172.19.75.207/paam/fullFormSave.html?ID=-400550643 Visible controls: [{"id":"saveForm","name":"formAction","type":"submit","text":"Save Draft"},{"id":"","name":"","type":"a","text":"Back"},{"id":"","name":"","type":"a","text":"Next"}]
+     at tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2416
+
+  2) tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2451 › New Non-Individual Foreign 49AA (Form 96) - Acknowledgement generation › BOI › BOI_TC_04 - Address of communication is Residence (Indian)/ RA_aadhaar/Income from Business / Profession
+     Expected: Acknowledge number should be generated
+     Actual  : Exception: locator.click: Timeout 20000ms exceeded.
+     The flow stopped before the expected result could be checked: Exception: locator.click: Timeout 20000ms exceeded.
+     at tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js:2453
+
+  12 passed, 2 failed, 58 not run (21.4 min) | Run stopped after 14 of 72 test cases (interrupted)

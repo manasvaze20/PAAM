@@ -1,5 +1,5 @@
 const xlsx = require('xlsx');
-const path = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
+const path = './testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx';
 const wb = xlsx.readFile(path);
 const ws = wb.Sheets[wb.SheetNames[0]];
 const data = xlsx.utils.sheet_to_json(ws);

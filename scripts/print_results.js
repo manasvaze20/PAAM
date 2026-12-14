@@ -1,5 +1,5 @@
 const xlsx = require('xlsx');
-const path = './data/FullForm_Non_Individual_Results.xlsx';
+const path = './output excel/FullForm_Non_Individual_Results.xlsx';
 try {
   const wb = xlsx.readFile(path);
   const sheet = wb.Sheets[wb.SheetNames[0]];

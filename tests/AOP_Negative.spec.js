@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const xlsx = require('xlsx');
 
-const INPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP-(49A).xlsx';
-let OUTPUT_EXCEL_FILE = './data/FullForm_Non_Individual_AOP_Results.xlsx';
+const INPUT_EXCEL_FILE = './testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx';
+let OUTPUT_EXCEL_FILE = './output excel/FullForm_Non_Individual_AOP_Results.xlsx';
 
 // Load Excel data
 const workbook = xlsx.readFile(INPUT_EXCEL_FILE);
@@ -360,7 +360,7 @@ test.describe('AOP Negative Flow - Data Driven', () => {
         });
         console.log('---------------------------');
 
-        await page.goto('https://172.19.75.158/paam/endUserRegisterContact.html');
+        await page.goto('https://172.19.75.207/paam/endUserRegisterContact.html');
         if (dialogError) return;
 
         const AllowAll = page.locator('button:has-text("Allow all")');

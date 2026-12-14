@@ -1,6 +1,6 @@
 const xlsx = require('xlsx');
 
-const wb = xlsx.readFile('./data/FullForm_Non_Individual_Results.xlsx');
+const wb = xlsx.readFile('./output excel/FullForm_Non_Individual_Results.xlsx');
 const ws = wb.Sheets[wb.SheetNames[0]];
 const data = xlsx.utils.sheet_to_json(ws);
 

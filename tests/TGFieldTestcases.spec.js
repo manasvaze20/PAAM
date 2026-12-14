@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const xlsx = require('xlsx');
 const path = require('path');
 
-const workbook = xlsx.readFile('./data/FullForm_Non_Individual_AOP-(49A).xlsx');
+const workbook = xlsx.readFile('./testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx');
 const sheetName = workbook.SheetNames[0];
 const sheet = workbook.Sheets[sheetName];
 const data = xlsx.utils.sheet_to_json(sheet);
@@ -20,7 +20,7 @@ test('Fullform Flow', async ({ page }) => {
     const Email_ID = row['Email_ID'];
     //const dob = row['DateOfBirth'];
 
-    await page.goto("https://172.19.75.158/paam/endUserRegisterContact.html");
+    await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html");
     console.log(await page.title());
     //await page.getByText('Allow all').click();
     const AllowAll = page.locator('button:has-text("Allow all")');

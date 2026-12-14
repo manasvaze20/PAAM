@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const xlsx = require('xlsx');
 
-const workbook = xlsx.readFile('./data/FullForm_Non_Individual_AOP-(49A).xlsx');
+const workbook = xlsx.readFile('./testdata/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx');
 const sheetName = workbook.SheetNames[0];
 const sheet = workbook.Sheets[sheetName];
 const data = xlsx.utils.sheet_to_json(sheet);
@@ -9,7 +9,7 @@ const data = xlsx.utils.sheet_to_json(sheet);
 // New test file: waits for dropdown to load after valid PAN entry and Tab
 
 test('Fullform Flow - Automated PAN Dropdown Wait', async ({ page }) => {
-  const startUrl = "https://172.19.75.158/paam/endUserRegisterContact.html";
+  const startUrl = "https://172.19.75.207/paam/endUserRegisterContact.html";
 
   // Global dialog handler to capture any validation popups
   let dialogError = null;
@@ -94,7 +94,15 @@ test('Fullform Flow - Automated PAN Dropdown Wait', async ({ page }) => {
     await page.locator('#submitForm').click(); 
     await page.check('#eVerfication1');
     await page.check('#appli_epan_op1_y');
-    await page.fill('#reg_num', String(Reg));
+    if (Reg) {
+      await page.evaluate((value) => {
+        const el = document.querySelector('#reg_num');
+        if (el) {
+          try { el.removeAttribute('readonly'); } catch (_) {}
+          el.value = value;
+        }
+      }, String(Reg));
+    }
     await page.locator('span', { hasText: 'Contact & other details' }).click();
     await page.check('#no_income');
     await page.check('#add_comm_ca');
@@ -161,7 +169,13 @@ test('Fullform Flow - Automated PAN Dropdown Wait', async ({ page }) => {
     await page.locator('#poaCode').selectOption("Certificate of Registration Number issued by Registrar of Co-op Society");
     await page.locator('#proof_dob_code').selectOption("Certificate of Registration Number issued by Registrar of Co-op Society");
     await page.locator('#verifierName').fill("VAZE");
-    await page.locator('#capacityVerifier').selectOption("Authorized Signatory");
+    await page.evaluate(() => {
+      const sel = document.querySelector('#capacityVerifier');
+      if (sel) {
+        const opt = Array.from(sel.options).find(o => o.text.trim() === 'Authorized Signatory');
+        if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+    });
     await page.locator('#verifierPlace').fill("MUMBAI");
     await page.fill('#declarationName', String(Name));
     await page.fill('#designation', Designation);

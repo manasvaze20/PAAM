@@ -1,0 +1,35 @@
+{
+ "meta": {
+  "title": "SanityFlow Run: New Non-Individual Foreign 49AA (Form 96)",
+  "pageTitle": "SanityFlow UAT Run MIS",
+  "eyebrow": "NSDL PAAM · PAN application · SanityFlow · UAT",
+  "environment": "UAT (172.19.75.207/paam)",
+  "scope": "72 SanityFlow test cases (AckGen-Fullform49AANonIndividual 72)",
+  "scopeShort": "SanityFlow test cases",
+  "execution": "Playwright, Chromium headed, 1 worker, started from the terminal",
+  "skipNote": "Not run (the run was stopped before this test)",
+  "verdictNote": "",
+  "causeNote": "Each test asserts its Excel \"Expected Error message\" (acknowledgement number generated).",
+  "reportBase": "SanityFlow_UAT",
+  "rerunNote": "(the rerun is stored in its own folder in test-results-sanityflow)",
+  "footer": []
+ },
+ "runs": [
+  {
+   "log": "npx playwright test tests/SanityFlows/AckGen-Fullform49AANonIndividual.spec.js --headed --workers=1",
+   "started": "12 Dec 2026, 03:12",
+   "startedISO": "2026-12-11T21:42:22.000Z",
+   "day": "12 Dec",
+   "stamp": "2026-12-12",
+   "durationMin": 21.4,
+   "scope": "All 72 test cases in scope",
+   "label": "SanityFlow run",
+   "note": "Run stopped after 14 of 72 test cases (interrupted)",
+   "parsed": "run-0/parsed.json",
+   "outputExcel": [
+    "run-0/output-excel/FullFormACKGEN_Non_Individual_AOP_49AA_Results_Run_PPID26580.xlsx"
+   ],
+   "evidence": "run-0/evidence/"
+  }
+ ]
+}

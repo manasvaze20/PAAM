@@ -1,0 +1,537 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title></title>
+
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+
+<meta property="og:url" content=""/>
+<meta property="og:title" content=""/>
+<meta property="og:description" content=""/>
+<meta property="og:image" content=""/>
+<meta property="og:site_name" content="Protean eGov Technologies"/>
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@ProteanTech" />
+<meta name="twitter:title" content="" />
+<meta name="twitter:description" content="" />
+<meta name="twitter:image" content="" />
+</head>
+<body>
+
+	<div>
+	<div>
+		<div>
+<HTML>
+<HEAD>
+
+</HEAD>
+
+<BODY >
+          
+</BODY>
+</HTML>
+
+		</div>
+	</div>
+	<div>
+		<div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-TWMPZHR');</script>
+	
+<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>PAN - Login</title>
+
+	<link href="assets/css/icons/icomoon/styles.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/core.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/components.min.css" rel="stylesheet" type="text/css">
+	<!-- /global stylesheets -->
+
+	
+	
+	
+	<script src="/paam/SCRIPT/jquery-3.7.0.min.js"></script> 
+
+<style>
+.loader-mask{position:fixed;top:0;left:0;right:0;bottom:0;background-color:#fff;z-index:99999999}.loader{position:absolute;left:50%;top:50%;font-size:5px;width:5em;height:5em;margin:-25px 0 0 -25px;text-indent:-9999em;border-top:.5em solid rgba(18,18,18,1);border-right:.5em solid rgba(245,245,245,.5);border-bottom:.5em solid rgba(245,245,245,.5);border-left:.5em solid rgba(245,245,245,.5);-webkit-transform:translateZ(0);-ms-transform:translateZ(0);transform:translateZ(0);-webkit-animation:load8 1.1s infinite linear;animation:load8 1.1s infinite linear}.loader,.loader:after{-webkit-border-radius:50%;-moz-border-radius:50%;-ms-border-radius:50%;-o-border-radius:50%;border-radius:50%;width:10em;height:10em}@-webkit-keyframes load8{0%{-webkit-transform:rotate(0deg);transform:rotate(0deg)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+</style>
+
+<style>
+
+	.button-wrapper{
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		gap: 20px !important;
+		margin-top: 10px !important;
+		width:100% !important;
+	}
+	
+</style>
+
+	 
+	 
+	 
+<script type="text/javascript" src="/paam/assets/js/core/libraries/AESUtil.js"></script>
+<script type="text/javascript" src="/paam/assets/js/core/libraries/CryptoAes.js"></script>
+<script type="text/javascript" src="/paam/assets/js/core/libraries/pbkdf2.js"></script> 
+
+<script type="text/javascript">
+$(document).ready(function(){
+	 //Added for CR#86787 :: Start
+	
+	var dataEmailId = document.getElementById("emailId").value;
+	
+	if(dataEmailId.length>0 ){
+		var iterationCount = 1000;
+		var keySize = 128;
+		var param1='9c92-71e6ee40747' ; //UNIQ KEY
+		var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+		var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+		
+		var aesUtil = new AesUtil(keySize, iterationCount);
+		var ciphertextEmail = aesUtil.encrypt(param2, param3, param1, dataEmailId);	
+		
+		$("#emailId").val(ciphertextEmail);
+		
+	}
+  //Added for CR#86787 :: End
+	
+});
+
+</script>
+
+ <script >
+ 
+ 
+let selectedTokenButton = null;
+ 
+ 
+function handleToken(token,buttonElement){
+	
+	if (selectedTokenButton === null) {
+        // Set the hidden input value with the selected token number
+        document.getElementById("tokenNumber").value = token;
+	
+        // Add the 'selected' class to the clicked button
+        buttonElement.classList.add("selected");
+        selectedTokenButton = buttonElement;
+
+        // Enable the Continue button
+        enableContinueButton("submitForm11");
+        enableContinueButton("resetSelection");
+        disableContinueButton("NewToken");
+    }  
+} 
+
+
+function enableContinueButton(button) {
+    var continueButton = document.getElementById(button);
+    continueButton.disabled = false;
+    continueButton.classList.remove("disabled");
+    continueButton.classList.add("active");
+}
+
+
+function disableContinueButton(button) {
+    var continueButton = document.getElementById(button);
+    continueButton.disabled = true;
+    continueButton.classList.remove("active");
+    continueButton.classList.add("disabled");
+}
+
+
+function ContinueProcess(event){
+	var continueButton = document.getElementById("submitForm11");
+	if(continueButton.disabled){
+		event.preventDefault();
+		alert("Please select a Token Before Continuing");
+		return;
+	}
+	document.getElementById("submitform").submit();
+} 
+
+
+function continueWithNewToken(event){
+
+var dataEmailId = document.getElementById("emailId1").value;
+var middleNameId = document.getElementById("middleName").value;
+var firstNameId = document.getElementById("firstName").value;
+var lastNameId = document.getElementById("lastName").value;
+var ContactNumber = document.getElementById("ContactNo").value;
+var PanNumber = document.getElementById("rvPanNum").value;
+
+
+	if(ContactNumber.length>0 ){
+		var iterationCount = 1000;
+		var keySize = 128;
+		var param1='9c92-71e6ee40747' ; //UNIQ KEY
+		var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+		var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+		var aesUtil = new AesUtil(keySize, iterationCount);
+		var ciphertextEmail = aesUtil.encrypt(param2, param3, param1, ContactNumber);	
+		$("#ContactNo").val(ciphertextEmail);
+	}
+	
+	if(PanNumber.length>0 ){
+		var iterationCount = 1000;
+		var keySize = 128;
+		var param1='9c92-71e6ee40747' ; //UNIQ KEY
+		var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+		var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+		var aesUtil = new AesUtil(keySize, iterationCount);
+		var ciphertextEmail = aesUtil.encrypt(param2, param3, param1, PanNumber);	
+		$("#rvPanNum").val(ciphertextEmail);
+	}
+	
+
+	if(dataEmailId.length>0 ){
+		
+		var iterationCount = 1000;
+		var keySize = 128;
+		var param1='9c92-71e6ee40747' ; //UNIQ KEY
+		var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+		var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+		var aesUtil = new AesUtil(keySize, iterationCount);
+		var ciphertextEmail = aesUtil.encrypt(param2, param3, param1, dataEmailId);	
+		
+		$("#emailId1").val(ciphertextEmail);
+		
+	}
+	
+
+if(middleNameId.length>0 ){
+		
+		var iterationCount = 1000;
+		var keySize = 128;
+		var param1='9c92-71e6ee40747' ; //UNIQ KEY
+		var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+		var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+		var aesUtil = new AesUtil(keySize, iterationCount);
+		var ciphertextmiddleName = aesUtil.encrypt(param2, param3, param1, middleNameId);	
+		
+		$("#middleName").val(ciphertextmiddleName);
+		
+	}
+	
+	
+if(firstNameId.length>0 ){
+	
+	var iterationCount = 1000;
+	var keySize = 128;
+	var param1='9c92-71e6ee40747' ; //UNIQ KEY
+	var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+	var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+	var aesUtil = new AesUtil(keySize, iterationCount);
+	var ciphertextfirstName = aesUtil.encrypt(param2, param3, param1, firstNameId);	
+	
+	$("#firstName").val(ciphertextfirstName);
+	
+}
+
+if(lastNameId.length>0 ){
+	
+	var iterationCount = 1000;
+	var keySize = 128;
+	var param1='9c92-71e6ee40747' ; //UNIQ KEY
+	var param2 ='b46a1B6f18F9c739e97D6dde5919D98F' ;
+	var param3 ='2136713BD07132addfdBaCD328d087bb' ;
+	var aesUtil = new AesUtil(keySize, iterationCount);
+	var ciphertextlastName = aesUtil.encrypt(param2, param3, param1, lastNameId);	
+	
+	$("#lastName").val(ciphertextlastName);
+	
+	}
+	document.getElementById("continueWithNewToken").submit();
+} 
+
+function resetSelection(){
+	const radios = document.getElementsByName("choices");
+	for(let radio of radios){
+		radio.checked = false;
+	}
+	selectedTokenButton = null;
+	disableContinueButton("submitForm11");
+	disableContinueButton("resetSelection");
+	enableContinueButton("NewToken");
+}
+
+</script> 
+</head>
+
+<body class="layout-boxed">
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWMPZHR"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	
+	<div class="loader-mask"><div class="loader-1"><img src="/paam/assets/css/images/clock.gif" alt=""><div class="note">Loading...</div></div></div>
+
+	<!-- Main navbar -->
+	<div class="navbar navbar-inverse navbar-fixed-top">
+		<div class="navbar-boxed">
+			<div class="navbar-header">
+				<a class="navbar-brand" href="index.html"><img src="assets/images/logo_light.png" alt=""></a>
+			</div>		
+		</div>
+	</div>
+	<!-- /main navbar -->
+
+
+	<!-- Page header -->
+	<div class="page-header">
+		<div class="breadcrumb-line breadcrumb-line-wide">
+			<div class="breadcrumb-boxed">
+				<ul class="breadcrumb">
+					<li><a href="endUserRegisterContact.html"><i class="icon-home2 position-left"></i> Home</a></li>
+					<li class="active">Login</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="page-header-content">
+			<div class="page-title">
+				<h1>
+					<span class="text-semibold">Online PAN application</span>
+				</h1>
+			</div>			
+			<hr class="custom">
+		</div>
+	</div>
+	<!-- /page header -->
+
+	<!-- Page container -->
+	<div class="page-container">
+
+		<!-- Page content -->
+		<div class="page-content">
+
+			<!-- Main content -->
+			<div class="content-wrapper">
+
+				<div class="light-bg">
+
+					<div class="row justify-content-center">
+					
+					
+					<form id="submitform" name="afterRegisteration" action="endUserLogin.html?type=B&amp;g-recaptcha-response=" method="post">
+						
+							<div class="form-group text-center">
+							<div class="col-md-12">
+							<br><br><h5 class="panel-title"><b>5) Token Numbers with similar user details are pending. Please select one to proceed.</b></h5><br><br>
+
+								
+									
+										<div class ="token-item" >
+											<input type="radio" class="tokenButton" id="0054261200" name ="choices" value="0054261200" onclick="handleToken('0054261200', this)">
+											<label for="0054261200"> <b>0054261200</b> - Created as on 3rd February 2026</label>
+										</div>
+								
+									
+										<div class ="token-item" >
+											<input type="radio" class="tokenButton" id="0054261199" name ="choices" value="0054261199" onclick="handleToken('0054261199', this)">
+											<label for="0054261199"> <b>0054261199</b> - Created as on 3rd February 2026</label>
+										</div>
+								
+									
+										<div class ="token-item" >
+											<input type="radio" class="tokenButton" id="0054261198" name ="choices" value="0054261198" onclick="handleToken('0054261198', this)">
+											<label for="0054261198"> <b>0054261198</b> - Created as on 3rd February 2026</label>
+										</div>
+								
+									
+										<div class ="token-item" >
+											<input type="radio" class="tokenButton" id="0054261197" name ="choices" value="0054261197" onclick="handleToken('0054261197', this)">
+											<label for="0054261197"> <b>0054261197</b> - Created as on 3rd February 2026</label>
+										</div>
+								
+									
+										<div class ="token-item" >
+											<input type="radio" class="tokenButton" id="0054261196" name ="choices" value="0054261196" onclick="handleToken('0054261196', this)">
+											<label for="0054261196"> <b>0054261196</b> - Created as on 3rd February 2026</label>
+										</div>
+								
+
+								<br>
+							</div> 
+								
+							
+					    	<div><br></div>
+					    
+							
+								
+							
+							
+							 
+					    	
+							<input id="tokenNumber" name="tokenNumber" type="hidden" value=""/>
+	 						<input id="category" name="category" type="hidden" value="A"/>
+							<input id="requestType" name="requestType" type="hidden" value="49A"/>
+							<input id="dateOfBirth" name="dateOfBirth" type="hidden" value="08/02/1993"/>
+	 						<input id="emailId" name="emailId" type="hidden" value="rahulpawar04@hotmail.com"/>
+	 						<input id="checkboxCitizen" name="checkboxCitizen" type="hidden" value=""/>
+	 						<input id="efilingIndicator" name="efilingIndicator" type="hidden" value=""/>
+						</div>
+					</form>
+					<div class ="button-wrapper">
+					<button type="button" onclick="ContinueProcess(event)" class="btn btn-primary btn-xlg" id="submitForm11" disabled>Use above Token</button>
+					
+					
+					
+					<div class="form-container1">
+						<form id="continueWithNewToken" name="afterRegisteration" action="registerEndUser.html" method="post">
+	 						<input id="firstName" name="firstName" type="hidden" value=""/>
+	 						<input id="middleName" name="middleName" type="hidden" value=""/>
+	 						<input id="lastName" name="lastName" type="hidden" value="VAZE"/>
+	 						<input id="category" name="category" type="hidden" value="A"/>
+							<input id="requestType" name="requestType" type="hidden" value="49A"/>
+							<input id="dateOfBirth" name="dateOfBirth" type="hidden" value="08/02/1993"/>
+	 						<input id="emailId1" name="emailId" type="hidden" value="rahulpawar04@hotmail.com"/>
+	 						<input id="checkboxCitizen" name="checkboxCitizen" type="hidden" value=""/>
+	 						<input id="efilingIndicator" name="efilingIndicator" type="hidden" value=""/>
+	 						<input id="fullformConsent" name="fullformConsent" type="hidden" value="Y"/>
+	 						<input id="rvNameInitials" name="rvNameInitials" type="hidden" value="none"/>
+	 						<input id="ContactNo" name="rvContactNo" type="hidden" value="8097548687"/>
+	 						<input id="rvPanNum" name="rvPanNum" type="hidden" value=""/>
+	  						<input type = "hidden" id="reCaptcha" name="g-recaptcha-response" value=""></input>
+	  						<input type = "hidden" id="requestFrom" name="requestFrom" value=""></input>
+	  						<input type = "hidden" id="transactionId" name="transactionId" value=""></input>
+	 						<input type="hidden" value="DuplicateTokenPage" id="valueforpage" name ="valueforpage"/>
+	 						
+	 						<!--CR#88537-->
+	 						<input type="hidden" name="utmSource" value=""/>
+							<input type="hidden" name="utmMedium" value=""/>
+							<input type="hidden" name="utmCampaign" value=""/>
+							<input type="hidden" name="utmTerm" value=""/>
+							<input type="hidden" name="utmContent" value=""/>
+							<!--CR#88537-->
+	 						
+							<button type="button" onclick="continueWithNewToken(event)" class="btn btn-primary btn-xlg" id="NewToken">Continue with new Token</button>
+					    	
+					    	
+					    </form>
+					    </div>
+					   
+						
+					
+					
+					
+				<button type="button" onclick="resetSelection()" class="btn btn-primary btn-xlg" name="Reset" value="Reset" id="resetSelection" disabled>Reset</button><br/><br/>															
+			
+				</div>
+				</div>
+
+					<br>					
+			</div>
+			
+			
+
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /page content -->
+		
+
+	</div>
+	</div>
+	
+	
+	
+	<!-- /page container -->
+	<div style = "text-align: center; padding-top: 30px;">
+    
+<div class="customercareinfo">
+			<div class="footer_content">
+				<div class="align_center">
+				<p class="large-text" >Got a question or need assistance? Our dedicated customer care team is ready to help! 
+				Just give us a call at <strong>020-27218080</strong> any day between <strong> 7 am to 11 pm </strong>. We're here for you!</p>				
+				</div>
+			</div> <!-- end of footer_content -->
+			<style>
+			 /* .footer_content{
+			all:unset;
+			margin:40px !important;
+			padding:0px !important;
+			box-sizing:border-box;
+			display:block;
+			} */ 
+			.customercareinfo {
+			all:unset;
+			margin:0px !important;
+			padding:15px !important;
+			box-sizing:border-box;
+			display:block;
+			} 
+			.large-text {
+			font-size:15.5px; !important;
+			font-weight:normal; !important;
+			color:black; !important;
+			} 
+			</style>
+</div>
+
+    </div>
+    
+	<!-- Footer -->
+	<div class="center m-b-0 back"><a href="#top" onclick="$('html,body').animate({scrollTop:0},'slow');return false;"><i class="icon-arrow-up-left2"></i></a></div>
+	<div class="footer text-muted">
+	<!-- Changes for CR#83026 -->
+		<!-- Copyright &copy; 2016  |  NSDL e-Governance Infrastructure Limited (NSDL e-Gov ).<br>Page last modified on: February 26, 2016 </a> -->
+		<!-- &nbsp; Copyright &copy; 2016  |  Protean eGov Technologies Limited (formerly NSDL e-Governance Infrastructure Limited).<br>Page last modified on: February 26, 2016 </a> -->
+		Copyright 2024 | Powered by <a href="https://www.proteantech.in/" target="_blank" rel="nofollow noopener">Protean eGov Technologies Limited</a> &ndash; Building nationally critical and population scale Digital Public Infrastructure for the nation.
+	</div>
+	<!-- /footer -->
+	
+	
+	<!-- Core JS files -->
+	<script type="text/javascript" src="/assets/js/plugins/loaders/pace.min.js"></script>
+	
+	
+	<script type="text/javascript" src="/paam/assets/js/core/libraries/bootstrap.min_5.0.2.js"></script>
+	<script type="text/javascript" src="/assets/js/plugins/loaders/blockui.min.js"></script>
+	<!-- /core JS files -->
+	<script type="text/javascript" src="/assets/js/core/app.js"></script>	
+	<!-- /theme JS files -->
+	<!-- application js file -->
+	
+<script type="text/javascript" src="/paam/assets/js/scripts.js"></script>
+</body>
+</html>
+
+		</div>
+	</div>
+	<div>
+		<div>
+		</div>
+	</div>
+
+</div>
+
+</body>
+</html>

@@ -7,14 +7,33 @@
     "test": "playwright test",
     "test:mcapan": "playwright test MCA_PAN/MCAPAN.spec.js --workers=1",
     "test:mcatan": "playwright test MCA_TAN/MCATAN.spec.js --workers=1"
+  "name": "playwright-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:sanity": "playwright test tests/SanityFlows --workers=1 --headed",
+    "mis": "node scripts/mis-report.js",
+    "mis:recover": "node scripts/mis-report.js --recover",
+    "test-cases": "node scripts/generate-test-cases.js",
+    "test-cases:check": "node scripts/generate-test-cases.js --check"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+<<<<<<< HEAD
     "@playwright/test": "^1.66.0",
     "dotenv": "^18.0.10",
+=======
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^5.5.207",
+>>>>>>> origin/main
     "xlsx": "^0.18.5"
   }
 }

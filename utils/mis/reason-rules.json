@@ -1,0 +1,16 @@
+[
+ { "on": "err", "match": "flow did not reach it: ENV: browser closed", "cause": "UAT", "reason": "Browser closed during token navigation; the field was not validated" },
+ { "on": "err", "match": "flow did not reach it: ENV", "cause": "UAT", "reason": "Environment issue: the flow did not reach the field under test" },
+ { "on": "err", "match": "flow did not reach it: Skipped: blank mapped value", "cause": "Test data", "reason": "Blank value in the mapped Excel column, so there was nothing to validate" },
+ { "on": "any", "match": "Server unavailable|no token page", "cause": "UAT", "reason": "Server unavailable: no token page after submit" },
+ { "on": "any", "match": "Target page, context or browser has been closed|Page closed after", "cause": "UAT", "reason": "Browser or page closed during the flow (session or server issue)" },
+ { "on": "any", "match": "net::ERR_|ERR_CONNECTION|page[.]goto: Timeout", "cause": "UAT", "reason": "UAT page did not load" },
+ { "on": "err", "match": "Expected error .* but got: (Field accepts|Acknowledgement generated)", "cause": "App / Test data", "reason": "Expected validation error was not shown: the field accepted the value" },
+ { "on": "err", "match": "Expected the field to accept the data, but got: (Dialog|Inline):", "cause": "App / Test data", "reason": "Valid value was rejected with a validation error" },
+ { "on": "err", "match": "Expected error .* but got: (Dialog|Inline):", "cause": "App / Test data", "reason": "A different validation error was shown than the one expected" },
+ { "on": "err", "match": "No acknowledgement number generated", "cause": "Investigate", "reason": "Acknowledgement number was not generated" },
+ { "on": "err", "match": "No token number generated", "cause": "Investigate", "reason": "Token number was not generated" },
+ { "on": "err", "match": "Test timeout of \\d+ms exceeded", "cause": "Investigate", "reason": "Test timed out" },
+ { "on": "any", "match": "[Tt]imeout \\d+ms exceeded", "cause": "Investigate", "reason": "Timed out waiting for a page element" },
+ { "on": "err", "match": "No expected result in the", "cause": "Test data", "reason": "No expected result in the Excel row" }
+]

@@ -1,0 +1,2 @@
+- Excel result workbooks can be overwritten across Playwright worker restarts if specs reload source Excel and write json_to_sheet(this.testData) directly.
+- Mitigation implemented in pages/ExcelTestDataManager.js: merge existing output workbook rows before each write and preserve TestResult, ActualError, ExecutedAt, Acknowledgement_Number, Downloaded_PDF_Path columns.

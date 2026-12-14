@@ -8,11 +8,12 @@ node_modules/
 /playwright/.auth/
 /docs/
 
-# Local environment (copy .env.example to .env)
+# Local environment: config/Fullform/.env and config/MCA/.env (copy the .env.example next to each)
 .env
 
 # Run logs
 /MCAlogs/
+/test-results-sanityflow/
 
 # Excel/Office lock files
 ~$*

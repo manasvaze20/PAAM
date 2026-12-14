@@ -8,7 +8,7 @@
 			"args": [
 				"playwright",
 				"test",
-				"tests/SanityFlows/AckGen-Fullform_CR_NonIndividual.spec.js",
+				"tests/Fullform/SanityFlows/AckGen-Fullform_CR_NonIndividual.spec.js",
 				"--headed",
 				"--workers=1"
 			],

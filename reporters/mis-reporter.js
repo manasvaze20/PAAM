@@ -24,7 +24,7 @@
 // when the run starts and passes it to the workers in PAAM_SANITY_RUN_DIR (utils/mis/lib.js ackPdfDir()). The Form 93
 // e-KYC / e-Sign specs save the OTP pages the same way (PAAM_FORM93_RUN_DIR, otpPageDir()).
 // Ctrl+C: the reports are built for the tests that finished. Run killed (terminal closed, process ended): the
-// next run builds them first, or right away with: node scripts/mis-report.js --recover
+// next run builds them first, or right away with: node scripts/Fullform/mis-report.js --recover
 //
 // Environment variables:
 //   MIS_CAMPAIGN=<name>    use output excel/MIS/<name> as the campaign folder (not for SanityFlow runs)
@@ -36,10 +36,10 @@
 const fs = require("fs");
 const path = require("path");
 const {
-  PROJECT, OUTPUT_DIR, STORES, storeOfSpec, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, dayOf, startedOf,
-} = require("../utils/mis/lib");
-const { generate } = require("../utils/mis/generate");
-const sanity = require("../utils/mis/sanity");
+  PROJECT, misDirOf, STORES, storeOfSpec, PENDING_DIR, strip, fwd, readJson, writeJson, stampOf, runStampOf, dayOf, startedOf,
+} = require("../utils/Fullform/mis/lib");
+const { generate } = require("../utils/Fullform/mis/generate");
+const sanity = require("../utils/Fullform/mis/sanity");
 
 const STATUS = { passed: "Passed", failed: "Failed", timedOut: "Failed", interrupted: "Skipped", skipped: "Skipped" };
 const safe = (s) => String(s).replace(/[^\w.-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80);
@@ -81,7 +81,7 @@ class MisReporter {
     this.off = process.env.MIS_DISABLE === "1" || this.args.includes("--list");
     if (!this.args.includes("--list")) {
       for (const d of SCRATCH) {
-        try { fs.rmSync(path.join(PROJECT, "test-results", d), { recursive: true, force: true }); } catch { /* a file is open: leave it */ }
+        try { fs.rmSync(path.join(PROJECT, "test-results", "Fullform", d), { recursive: true, force: true }); } catch { /* a file is open: leave it */ }
       }
     }
     if (this.off) return;
@@ -146,7 +146,7 @@ class MisReporter {
     try {
       // Evidence of a failed test, copied now: the next run wipes test-results/
       if (status === "Failed") {
-        const errShots = path.join(PROJECT, "test-results", "error-screenshots");
+        const errShots = path.join(PROJECT, "test-results", "Fullform", "error-screenshots");
         const tcNo = t.id.replace(/\s*\(row \d+\)$/, "");
         const files = [
           ...(result.attachments || []).filter((a) => a.path && !/trace|video/i.test(a.name)).map((a) => a.path),
@@ -188,7 +188,7 @@ class MisReporter {
       }, result.status);
       fs.rmSync(this.pending, { recursive: true, force: true });
     } catch (e) {
-      console.error(`⚠️ MIS report not generated: ${e.stack || e.message}\n   The run is kept in ${fwd(path.relative(PROJECT, this.pending))}; build it with: node scripts/mis-report.js --recover`);
+      console.error(`⚠️ MIS report not generated: ${e.stack || e.message}\n   The run is kept in ${fwd(path.relative(PROJECT, this.pending))}; build it with: node scripts/Fullform/mis-report.js --recover`);
     }
   }
 }
@@ -325,9 +325,10 @@ async function recordSanity(store, tests, state, status) {
 async function recordCampaign(tests, state, status) {
   const specs = [...new Set(tests.map((t) => t.spec))];
   const name = state.env.MIS_CAMPAIGN || `${specs.length === 1 ? specs[0] : "Multi-spec"}_${stampOf(state.started)}`;
-  let dir = path.join(OUTPUT_DIR, "MIS", safe(name));
+  const misDir = misDirOf(tests); // output excel/MCA/MIS/ for MCA specs, output excel/Fullform/MIS/ otherwise
+  let dir = path.join(misDir, safe(name));
   if (state.env.MIS_NEW_CAMPAIGN === "1") {
-    for (let k = 2; fs.existsSync(dir); k++) dir = path.join(OUTPUT_DIR, "MIS", `${safe(name)}_${k}`);
+    for (let k = 2; fs.existsSync(dir); k++) dir = path.join(misDir, `${safe(name)}_${k}`);
   }
   fs.mkdirSync(dir, { recursive: true });
   const runsPath = path.join(dir, "runs.json");

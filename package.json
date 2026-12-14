@@ -5,13 +5,13 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:sanity": "playwright test tests/SanityFlows --workers=1 --headed",
-    "test:mcapan": "playwright test tests/MCA_PAN/MCAPAN.spec.js --workers=1",
-    "test:mcatan": "playwright test tests/MCA_TAN/MCATAN.spec.js --workers=1",
-    "mis": "node scripts/mis-report.js",
-    "mis:recover": "node scripts/mis-report.js --recover",
-    "test-cases": "node scripts/generate-test-cases.js",
-    "test-cases:check": "node scripts/generate-test-cases.js --check"
+    "test:sanity": "playwright test tests/Fullform/SanityFlows --workers=1 --headed",
+    "test:mcapan": "playwright test tests/MCA/MCAPAN.spec.js --workers=1",
+    "test:mcatan": "playwright test tests/MCA/MCATAN.spec.js --workers=1",
+    "mis": "node scripts/Fullform/mis-report.js",
+    "mis:recover": "node scripts/Fullform/mis-report.js --recover",
+    "test-cases": "node scripts/Fullform/generate-test-cases.js",
+    "test-cases:check": "node scripts/Fullform/generate-test-cases.js --check"
   },
   "keywords": [],
   "author": "",

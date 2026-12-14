@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { config } = require("../../config/config.js");
 const xlsx = require('xlsx');
 
 const workbook = xlsx.readFile('./testdata/Fullform/New Non-individual (Form 94)/FullForm_Non_Individual_AOP-(49A).xlsx');
@@ -9,7 +10,7 @@ const data = xlsx.utils.sheet_to_json(sheet);
 // New test file: waits for dropdown to load after valid PAN entry and Tab
 
 test('Fullform Flow - Automated PAN Dropdown Wait', async ({ page }) => {
-  const startUrl = "https://172.19.75.207/paam/endUserRegisterContact.html";
+  const startUrl = config.baseURL;
 
   // Global dialog handler to capture any validation popups
   let dialogError = null;

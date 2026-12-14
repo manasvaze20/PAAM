@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { config } = require("../../config/config.js");
 
 class PANApplicationForm {
   constructor(page) {
@@ -266,7 +267,7 @@ class PANApplicationForm {
 
   // ==================== NAVIGATION & PAGE SETUP ====================
   async navigateToForm() {
-    const url = "https://172.19.75.207/paam/endUserRegisterContact.html";
+    const url = config.baseURL;
 
     // Use a small retry loop to make navigation more resilient
     // to transient network/server slowness. First attempt waits

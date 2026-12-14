@@ -1,5 +1,9 @@
 // @ts-check
 const { defineConfig } = require("@playwright/test");
+const path = require("path");
+
+// Same common env file as config/config.js (variables already set in the shell win).
+require("dotenv").config({ path: path.join(__dirname, "config", ".env"), quiet: true });
 
 module.exports = defineConfig({
   testDir: "./tests",
@@ -15,7 +19,8 @@ module.exports = defineConfig({
   reporter: [["list"], ["html", { open: "never" }], ["./reporters/mis-reporter.js"]],
   use: {
     browserName: "chromium",
-    baseURL: "https://172.19.75.207/paam/endUserRegisterContact.html",
+    // Fullform (PAAM) URL from config/.env. Left unset when missing, so MCA-only runs are not blocked.
+    baseURL: process.env.BASE_URL || undefined,
     ignoreHTTPSErrors: true, // self-signed UAT certificate
     trace: "off",
     screenshot: "only-on-failure",

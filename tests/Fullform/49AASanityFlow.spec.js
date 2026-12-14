@@ -3,7 +3,7 @@ import * as XLSX from 'xlsx';
 import path from 'path';
 import fs from 'fs'; // Node.js File System module
 import { PANForeign } from '../../pages/Fullform/49AASanityFlow.js';
-import { config } from '../../config/Fullform/config.js';
+import { config } from '../../config/config.js';
 
 // ==========================================
 //   DEFINE SINGLE SCREENSHOTS FOLDER 

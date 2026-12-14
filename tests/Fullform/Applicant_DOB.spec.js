@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { config } from '../../config/config.js';
 import * as XLSX from 'xlsx';
 import * as path from 'path';
 
@@ -59,7 +60,7 @@ test.describe('Fullform Tests with Error Reporting', () => {
       });
 
       // Fresh page load
-      await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html", {
+      await page.goto(config.baseURL, {
         waitUntil: 'networkidle'
       });
 

@@ -3,7 +3,7 @@ import * as XLSXModule from 'xlsx';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import '../../config/MCA/config.js';
+import { config } from '../../config/config.js';
 
 // Under native Node ESM the full SheetJS API (readFile etc.) is only on `default`
 const XLSX = typeof XLSXModule.readFile === 'function' ? XLSXModule : XLSXModule.default;
@@ -12,7 +12,7 @@ const XLSX = typeof XLSXModule.readFile === 'function' ? XLSXModule : XLSXModule
 //   SETTINGS – adjust to your application
 // ==========================================
 
-// URL of the SOAP tester front end, from config/MCA/.env.
+// URL of the SOAP tester front end, from config/.env (checked in navigate()).
 export const SOAP_UI_URL = process.env.SOAP_UI_URL;
 
 // Folder where request/response .txt files are written
@@ -341,8 +341,8 @@ export class SoapRequestPage {
     }
 
     async navigate() {
-        if (!SOAP_UI_URL) throw new Error('Set SOAP_UI_URL (or BASE_URL) in the .env file.');
-        await this.page.goto(SOAP_UI_URL);
+        // Throws a clear error when SOAP_UI_URL is missing from config/.env
+        await this.page.goto(config.soapUiURL);
     }
 
     /** Builds the request XML for one Excel row and returns it with the resolved TraceID. */

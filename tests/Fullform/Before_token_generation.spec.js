@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { config } from '../../config/config.js';
 import * as XLSX from 'xlsx';
 
 
@@ -20,7 +21,7 @@ import * as XLSX from 'xlsx';
 
     test('Fullform non-individual', async ({page}) =>
 {
-        await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html")
+        await page.goto(config.baseURL)
         console.log(await page.title());
         await page.getByText('Allow all').click();
         await page.locator('#type').selectOption("New PAN - Indian Citizen (Form 49A)");

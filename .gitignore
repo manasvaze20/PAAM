@@ -8,7 +8,7 @@ node_modules/
 /playwright/.auth/
 /docs/
 
-# Local environment: config/Fullform/.env and config/MCA/.env (copy the .env.example next to each)
+# Local environment: config/.env, common to all modules (copy config/.env.example)
 .env
 
 # Run logs

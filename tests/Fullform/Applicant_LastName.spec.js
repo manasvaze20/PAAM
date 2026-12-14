@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { config } from '../../config/config.js';
 import * as XLSX from 'xlsx';
 
 async function loadExcelData(filePath) {
@@ -26,7 +27,7 @@ test.describe('Fullform Tests', () => {
       console.log(`Test data - Last Name: ${data.Last_name}`);
 
       // Fresh page load each test
-      await page.goto("https://172.19.75.207/paam/endUserRegisterContact.html", {
+      await page.goto(config.baseURL, {
         waitUntil: 'networkidle'
       });
 

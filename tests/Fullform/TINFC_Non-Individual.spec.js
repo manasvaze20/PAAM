@@ -1,8 +1,9 @@
 const {test,expect} = require('@playwright/test')
+const { config } = require("../../config/config.js");
 
 test('TINFC non-individual', async ({page})=>
 {
-        await page.goto("https://172.19.75.207/paam/login.html")
+        await page.goto(new URL("login.html", config.baseURL).href)
         console.log(await page.title());
         await page.getByText('Allow all').click();
 

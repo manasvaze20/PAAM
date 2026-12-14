@@ -1,6 +1,7 @@
 
 
 const { test, expect } = require('@playwright/test');
+const { config } = require("../../config/config.js");
 const fs = require('fs');
 const path = require('path');
 const xlsx = require('xlsx');
@@ -360,7 +361,7 @@ test.describe('AOP Negative Flow - Data Driven', () => {
         });
         console.log('---------------------------');
 
-        await page.goto('https://172.19.75.207/paam/endUserRegisterContact.html');
+        await page.goto(config.baseURL);
         if (dialogError) return;
 
         const AllowAll = page.locator('button:has-text("Allow all")');

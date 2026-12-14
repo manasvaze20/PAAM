@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
-import { config } from '../../config/Fullform/config.js';
+import { config } from '../../config/config.js';
 
 export class PANForeign {
     constructor(page) {

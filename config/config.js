@@ -1,7 +1,7 @@
 import path from 'path';
 import dotenv from 'dotenv';
 
-// Common settings for every module (Fullform and MCA) come from config/.env
+// Common settings for every module (Fullform, MCA and Assisted) come from config/.env
 // (copy config/.env.example to config/.env and adjust the values).
 // Variables already set in the shell take precedence over the file.
 dotenv.config({ path: path.join(process.cwd(), 'config', '.env'), quiet: true });
@@ -23,4 +23,7 @@ export const config = {
 
     // MCA
     get soapUiURL() { return requireEnv('SOAP_UI_URL', 'MCA'); },
+
+    // Assisted (assisted-service portal)
+    get assistedURL() { return requireEnv('ASSISTED_URL', 'Assisted'); },
 };

@@ -3,6 +3,7 @@
 // Where a run is stored:
 //   specs in tests/SanityFlows/  ->  test-results-sanityflow/<yyyy-mm-dd_HH-MM>/   one folder per run (utils/mis/sanity.js)
 //   Form 93 e-KYC / e-Sign specs ->  test-results/<yyyy-mm-dd_HH-MM>/              same reports, not SanityFlow
+//   specs in tests/Assisted/     ->  test-results/Assisted/sanityflow/<yyyy-mm-dd_HH-MM>/   same reports, named Assisted_...
 //   every other spec             ->  output excel/MIS/<spec>_<yyyy-mm-dd>/         one campaign per spec per day:
 //                                    first run = full run, later runs = reruns
 // A run that mixes them is split between them (STORES in utils/mis/lib.js).
@@ -79,7 +80,9 @@ class MisReporter {
     this.started = new Date();
     this.args = process.argv.slice(2).filter((a) => a !== "test");
     this.off = process.env.MIS_DISABLE === "1" || this.args.includes("--list");
-    if (!this.args.includes("--list")) {
+    // A run of only Assisted specs leaves the Fullform folders alone
+    const onlyAssisted = suite.allTests().every((t) => storeOfSpec(describeTest(t).specPath) === STORES.assisted);
+    if (!this.args.includes("--list") && !onlyAssisted) {
       for (const d of SCRATCH) {
         try { fs.rmSync(path.join(PROJECT, "test-results", "Fullform", d), { recursive: true, force: true }); } catch { /* a file is open: leave it */ }
       }
@@ -310,7 +313,7 @@ async function recordSanity(store, tests, state, status) {
   fs.mkdirSync(dir, { recursive: true });
   const { tests: parsed, entry } = writeRun(dir, 0, tests, state, status, `${store.name} run`);
   writeJson(path.join(dir, "runs.json"), { meta: sanity.runMeta(store, parsed, executionOf(state), state.env), runs: [entry] });
-  writeJson(path.join(dir, "reason-rules.json"), []); // rules for this run only (defaults: utils/mis/reason-rules.json)
+  writeJson(path.join(dir, "reason-rules.json"), store.rules || []); // rules for this run only (defaults: utils/mis/reason-rules.json)
   const [p, f, s] = counts(parsed);
   console.log(`\n📝 Recorded ${store.name} run in ${fwd(path.relative(PROJECT, dir))}: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min`);
   const lines = [`Recorded ${store.name} run: ${parsed.length} tests, ${p} passed, ${f} failed, ${s} not run, ${entry.durationMin} min${entry.note ? ` (${entry.note})` : ""}`, `Command: ${entry.log}`];

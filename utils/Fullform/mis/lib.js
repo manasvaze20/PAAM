@@ -21,9 +21,19 @@ const FORM93_SPECS = /\/AckGen-Fullform49AIndividual(EKYC|ESign)\.spec\.js$/;
 const STORES = {
   sanity: { key: "sanity", root: SANITY_DIR, env: "PAAM_SANITY_RUN_DIR", name: "SanityFlow", file: "SanityFlow", log: "sanityflow" },
   form93: { key: "form93", root: RESULTS_DIR, env: "PAAM_FORM93_RUN_DIR", name: "Form 93", file: "Form93", log: "form93" },
+  // Assisted module (tests/Assisted/): its own folder, environment and failure rules
+  assisted: {
+    key: "assisted", root: path.join(PROJECT, "test-results", "Assisted", "sanityflow"), env: "PAAM_ASSISTED_RUN_DIR", name: "Assisted", file: "Assisted", log: "assisted",
+    environment: "Preprod (preprod.assisted-service.egov.proteantech.in)", eyebrow: "Protean Assisted Service · PAN application",
+    rules: [
+      { on: "err", match: "flow did not reach it: ENV: FRM051", cause: "Environment", reason: "Portal error FRM051 (ADV authentication) after the Aadhaar page: the rest of the flow was not tested" },
+      { on: "err", match: "flow did not reach it: ENV", cause: "Environment", reason: "Portal error or no answer: the flow did not reach the expected result" },
+      { on: "err", match: "OTP page not displayed", cause: "Investigate", reason: "The OTP page was not reached" },
+    ],
+  },
 };
 /** The store of a spec file (path from the project folder), or null: a campaign in output excel/MIS/. */
-const storeOfSpec = (specPath = "") => (FORM93_SPECS.test(specPath) ? STORES.form93 : specPath.startsWith(SANITY_SPECS) ? STORES.sanity : null);
+const storeOfSpec = (specPath = "") => (specPath.startsWith("tests/Assisted/") ? STORES.assisted : FORM93_SPECS.test(specPath) ? STORES.form93 : specPath.startsWith(SANITY_SPECS) ? STORES.sanity : null);
 /** The store a run folder is in, or null. */
 const storeOfDir = (dir) => Object.values(STORES).find((s) => path.resolve(path.dirname(dir)) === path.resolve(s.root)) || null;
 // Runs in progress (journal + evidence copied as each test ends): a run that is stopped or killed still gets its reports

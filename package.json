@@ -6,6 +6,7 @@
   "scripts": {
     "test": "playwright test",
     "test:sanity": "playwright test tests/Fullform/SanityFlows --workers=1 --headed",
+    "test:assisted": "playwright test tests/Assisted/SanityFlows --workers=1 --headed",
     "test:mcapan": "playwright test tests/MCA/MCAPAN.spec.js --workers=1",
     "test:mcatan": "playwright test tests/MCA/MCATAN.spec.js --workers=1",
     "mis": "node scripts/Fullform/mis-report.js",

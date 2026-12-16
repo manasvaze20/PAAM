@@ -53,22 +53,22 @@ function runDirFor(store, stamp) {
 
 /** runs.json meta of a run. */
 function runMeta(store, tests, execution, env = process.env) {
-  const environment = env.MIS_ENVIRONMENT || "UAT (172.19.75.207/paam)";
+  const environment = env.MIS_ENVIRONMENT || store.environment || "UAT (172.19.75.207/paam)";
   const envName = (environment.match(/^\w+/) || ["UAT"])[0];
-  const form93 = store === STORES.form93;
+  const stopsAtOtp = store !== STORES.sanity; // Form 93 e-KYC / e-Sign and Assisted
   const forms = [...new Set(tests.map((t) => formOf(t.suite)).filter(Boolean))];
   const perSpec = [...new Set(tests.map((t) => t.spec))].map((s) => `${s} ${tests.filter((t) => t.spec === s).length}`);
   return {
     title: `${store.name} Run: ${forms.join(", ") || "PAN acknowledgement generation"}`,
     pageTitle: `${store.name} ${envName} Run MIS`,
-    eyebrow: `NSDL PAAM · PAN application · ${store.name} · ${envName}`,
+    eyebrow: `${store.eyebrow || "NSDL PAAM · PAN application"} · ${store.name} · ${envName}`,
     environment,
     scope: `${tests.length} ${store.name} test cases (${perSpec.join(", ")})`,
     scopeShort: `${store.name} test cases`,
     execution,
     skipNote: "Not run (the run was stopped before this test)",
     verdictNote: "",
-    causeNote: `Each test asserts its Excel "Expected Error message" (${form93 ? "OTP page reached, or the validation message shown" : "acknowledgement number generated"}).`,
+    causeNote: `Each test asserts its Excel "Expected Error message" (${stopsAtOtp ? "OTP page reached, or the validation message shown" : "acknowledgement number generated"}).`,
     reportBase: `${store.file}_${envName}`,
     rerunNote: `(the rerun is stored in its own folder in ${fwd(path.relative(PROJECT, store.root)) || "."})`,
     footer: [],
